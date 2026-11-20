@@ -29,13 +29,28 @@ function HeroSection() {
               BANKING KNOWLEDGE, CONNECTED
             </motion.span>
             <motion.h1
+              className="mx-auto !max-w-[920px] text-center !text-[clamp(32px,4.5vw,52px)] !leading-[1.18] tracking-tight"
+              style={{ maxWidth: "920px" }}
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                duration: 0.65,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              Banking operations,connected
-              <br />
-              <span className="text-orange-400">with intelligence..</span>
+              <span className="block whitespace-nowrap mobile:whitespace-normal">
+                Banking operations,
+              </span>
+              <span className="block whitespace-nowrap mobile:whitespace-normal">
+                connected with{" "}
+                <span
+                  className="text-gov-accent"
+                  style={{ color: "var(--gov-accent, #ff6636)" }}
+                >
+                  intelligence.
+                </span>
+              </span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 18 }}
