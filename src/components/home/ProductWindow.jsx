@@ -184,15 +184,15 @@ function ProductWindow() {
       <aside className="relative z-10 flex flex-col border-r border-gov-border bg-[color-mix(in_oklab,var(--gov-surface)_98%,#000)] p-3 text-left mobile:hidden">
         {/* Brand Header */}
         <div className="flex items-center justify-between pb-3 border-b border-gov-border">
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-[20px] w-[20px] items-center justify-center rounded-[4px] bg-gov-accent text-white shadow-2xs">
+          <div className="flex items-center gap-2">
+            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[4px] bg-gov-accent text-white shadow-2xs">
               <span className="flex items-end gap-[1px]">
                 <span className="h-[6px] w-[1.5px] rounded-[0.5px] bg-white opacity-80" />
-                <span className="h-[10px] w-[1.5px] rounded-[0.5px] bg-white" />
+                <span className="h-[11px] w-[1.5px] rounded-[0.5px] bg-white" />
                 <span className="h-[8px] w-[1.5px] rounded-[0.5px] bg-white opacity-90" />
               </span>
             </span>
-            <span className="text-[11px] font-bold tracking-[0.12em] text-gov-text uppercase">
+            <span className="text-[12px] font-bold tracking-[0.1em] text-gov-text uppercase">
               GOVERNIX<span className="text-gov-accent">.AI</span>
             </span>
           </div>
@@ -208,32 +208,33 @@ function ProductWindow() {
             setActiveId("kyc");
             setCustomMessages([]);
           }}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-[5px] border border-gov-border/70 bg-gov-surface px-2 py-1.5 text-[10px] font-medium text-gov-text shadow-2xs transition-all hover:border-gov-accent hover:text-gov-accent"
+          className="mt-2.5 flex h-[32px] w-full items-center justify-center gap-1.5 rounded-[6px] border border-gov-border/80 bg-gov-surface px-2.5 text-[11px] font-medium text-gov-text shadow-2xs transition-all hover:border-gov-accent hover:text-gov-accent outline-none focus:outline-none focus-visible:outline-none"
         >
-          <Plus size={11} className="text-gov-accent" />
+          <Plus size={12} className="text-gov-accent" />
           <span>New conversation</span>
         </button>
 
-        {/* Chat History List with Smaller, Balanced Font */}
+        {/* Chat History List with Balanced Mid-Level Typography */}
         <div className="mt-3.5 flex flex-1 flex-col overflow-y-auto no-scrollbar">
-          <span className="px-1 text-[8px] font-semibold tracking-[0.08em] text-gov-muted uppercase">
+          <span className="px-1 text-[9px] font-semibold tracking-[0.08em] text-gov-muted uppercase">
             Recent queries
           </span>
-          <div className="mt-1 space-y-0.5">
+          <div className="mt-1.5 space-y-1">
             {chatSessions.map((session) => {
               const isActive = session.id === activeId;
               return (
                 <button
                   key={session.id}
                   onClick={() => handleSelectSession(session.id)}
-                  className={`group flex w-full items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-left text-[10px] transition-all ${
+                  className={`group flex w-full items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[11px] transition-all outline-none focus:outline-none focus-visible:outline-none ${
                     isActive
-                      ? "bg-gov-soft text-gov-accent font-medium border-l-[3px] border-gov-accent shadow-2xs"
-                      : "text-gov-secondary hover:bg-gov-soft/50 hover:text-gov-text border-l-[3px] border-transparent"
+                      ? "bg-gov-soft text-gov-accent font-medium shadow-none"
+                      : "text-gov-secondary hover:bg-gov-soft/50 hover:text-gov-text"
                   }`}
+                  style={{ outline: "none", border: "none" }}
                 >
                   <MessageSquare
-                    size={11}
+                    size={12}
                     className={`flex-none ${
                       isActive
                         ? "text-gov-accent"
@@ -249,14 +250,14 @@ function ProductWindow() {
 
         {/* User Profile Footer */}
         <div className="mt-auto pt-2.5 border-t border-gov-border flex items-center gap-2 text-left">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gov-soft text-[9px] font-bold text-gov-accent">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gov-soft text-[10px] font-bold text-gov-accent">
             AM
           </span>
-          <div className="flex flex-col leading-none">
-            <span className="text-[10px] font-medium text-gov-text">
+          <div className="flex flex-col leading-tight">
+            <span className="text-[11px] font-medium text-gov-text">
               Alex Morgan
             </span>
-            <span className="text-[8px] text-gov-muted mt-0.5">
+            <span className="text-[9px] text-gov-muted">
               Northstar Bank
             </span>
           </div>
