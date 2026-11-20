@@ -21,8 +21,8 @@ function Home() {
       <BankMarquee />
       <PlatformSection />
       <OrganizationSection />
-      <DocumentsSection />
       <WorkflowSection />
+      <DocumentsSection />
       <IntelligenceSection />
       <AccessSection />
       <CapabilitiesSection />
