@@ -257,9 +257,7 @@ function ProductWindow() {
             <span className="text-[11px] font-medium text-gov-text">
               Alex Morgan
             </span>
-            <span className="text-[9px] text-gov-muted">
-              Northstar Bank
-            </span>
+            <span className="text-[9px] text-gov-muted">Northstar Bank</span>
           </div>
         </div>
       </aside>
@@ -382,10 +380,6 @@ function ProductWindow() {
             onSubmit={handleSend}
             className="flex items-center gap-2.5 rounded-[9px] border border-gov-border bg-gov-surface px-3.5 py-2 shadow-2xs focus-within:border-gov-accent focus-within:ring-2 focus-within:ring-gov-accent/15 transition-all"
           >
-            <Paperclip
-              size={13}
-              className="text-gov-muted hover:text-gov-accent cursor-pointer flex-none"
-            />
             <input
               type="text"
               value={inputValue}

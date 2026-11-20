@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import HeroSection from "../components/home/HeroSection";
+import BankMarquee from "../components/home/BankMarquee";
 import PlatformSection from "../components/home/PlatformSection";
 import OrganizationSection from "../components/home/OrganizationSection";
 import DocumentsSection from "../components/home/DocumentsSection";
@@ -17,6 +18,7 @@ function Home() {
   return (
     <main id="top" className="governix-site">
       <HeroSection />
+      <BankMarquee />
       <PlatformSection />
       <OrganizationSection />
       <DocumentsSection />

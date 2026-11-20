@@ -297,6 +297,21 @@ button { font: inherit; }
   width: 0 !important;
   height: 0 !important;
 }
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
 .workspace-sidebar { display: flex; min-width: 0; flex-direction: column; padding: 18px 12px 12px; border-right: 1px solid var(--gov-border); background: oklch(0.991 0.001 264); }
 .workspace-brand { display: flex; align-items: center; gap: 7px; margin: 0 0 23px 3px; font-size: 14px; font-weight: 600; }
 .mini-brand-mark { width: 17px; height: 18px; gap: 1.5px; }.mini-brand-mark span:nth-child(1) { height: 9px; }.mini-brand-mark span:nth-child(2) { height: 15px; }.mini-brand-mark span:nth-child(3) { height: 12px; }
