@@ -1,25 +1,29 @@
 import { cn } from "@/utils/utils";
 
-const bar = "block rounded-[2px_2px_1px_1px] bg-gov-accent";
-
 function Brand({ nameClassName = "" }) {
   return (
-    <a className="inline-flex flex-none items-center gap-[10px]" href="#top" aria-label="Governix home">
+    <a
+      className="inline-flex flex-none items-center gap-[9px]"
+      href="#top"
+      aria-label="Governix home"
+    >
       <span
-        className="relative grid h-[26px] w-[24px] grid-cols-[repeat(3,1fr)] items-end gap-[2px] phone:h-[24px] phone:w-[22px]"
+        className="flex h-[28px] w-[28px] items-center justify-center rounded-[6px] bg-gov-accent shadow-sm"
         aria-hidden="true"
       >
-        <span className={cn(bar, "h-[13px] opacity-[.65]")} />
-        <span className={cn(bar, "h-[21px]")} />
-        <span className={cn(bar, "h-[17px] opacity-[.82]")} />
+        <span className="flex items-end gap-[2px]">
+          <span className="h-[10px] w-[2.5px] rounded-[1px] bg-white opacity-80" />
+          <span className="h-[16px] w-[2.5px] rounded-[1px] bg-white" />
+          <span className="h-[13px] w-[2.5px] rounded-[1px] bg-white opacity-90" />
+        </span>
       </span>
       <span
         className={cn(
-          "font-display text-[20px] font-semibold tracking-[0] phone:text-[18px]",
+          "font-display text-[15px] font-bold tracking-[0.14em] text-gov-text uppercase",
           nameClassName,
         )}
       >
-        governix
+        GOVERNIX
       </span>
     </a>
   );

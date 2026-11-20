@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
 import HeroSection from "../components/home/HeroSection";
 import PlatformSection from "../components/home/PlatformSection";
 import OrganizationSection from "../components/home/OrganizationSection";
@@ -18,7 +16,6 @@ function Home() {
 
   return (
     <main id="top" className="governix-site">
-      <Navbar />
       <HeroSection />
       <PlatformSection />
       <OrganizationSection />
@@ -27,10 +24,12 @@ function Home() {
       <IntelligenceSection />
       <AccessSection />
       <CapabilitiesSection />
-      <UseCasesSection activeUseCase={activeUseCase} setActiveUseCase={setActiveUseCase} />
+      <UseCasesSection
+        activeUseCase={activeUseCase}
+        setActiveUseCase={setActiveUseCase}
+      />
       <WhySection />
       <ContactSection />
-      <Footer setActiveUseCase={setActiveUseCase} />
     </main>
   );
 }
