@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,9 +10,29 @@ import {
 import { Button } from "@/components/ui/button";
 import ProductWindow from "@/components/home/ProductWindow";
 import { documents } from "@/utils/homeData";
-import { motion } from "motion/react";
+import { motion, useScroll, useTransform, useSpring } from "motion/react";
 
 function HeroSection() {
+  const containerRef = useRef(null);
+
+  // Scroll-linked animation matching Morphy AI: as you scroll into the hero, the chat UI tilts and rolls up smoothly
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 85,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  // 3D Perspective Tilt & Scale transformation on scroll
+  const rotateX = useTransform(smoothProgress, [0, 1], [18, 0]);
+  const scale = useTransform(smoothProgress, [0, 1], [0.91, 1]);
+  const y = useTransform(smoothProgress, [0, 1], [50, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.4], [0.75, 1]);
+
   return (
     <>
       <section className="hero-section">
@@ -87,45 +108,42 @@ function HeroSection() {
               <i /> <span>Every answer, grounded in a source</span>
             </motion.div>
           </div>
-          <motion.div
-            className="hero-art"
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+
+          {/* Morphy AI 3D Scroll Perspective Container */}
+          <div
+            ref={containerRef}
+            className="hero-art relative"
+            style={{
+              perspective: "1200px",
+              transformStyle: "preserve-3d",
+            }}
           >
             <div className="hero-ambient-mark hero-ambient-mark--one" />
             <div className="hero-ambient-mark hero-ambient-mark--two" />
-            <ProductWindow />
+
+            {/* Ambient Lighting Glow */}
+            <div
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[88%] rounded-full blur-[100px] opacity-25"
+              style={{
+                background:
+                  "radial-gradient(ellipse at center, var(--gov-accent, #ff6636) 0%, rgba(255,102,54,0.15) 50%, transparent 75%)",
+              }}
+            />
+
             <motion.div
-              className="hero-floating-note"
-              initial={{ opacity: 0, scale: 0.85, y: 20 }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: [0, -7, 0],
+              style={{
+                rotateX,
+                scale,
+                y,
+                opacity,
+                transformStyle: "preserve-3d",
+                transformOrigin: "center top",
               }}
-              transition={{
-                opacity: { duration: 0.5, delay: 0.55 },
-                scale: { duration: 0.5, delay: 0.55 },
-                y: {
-                  duration: 3.5,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                  ease: "easeInOut",
-                  delay: 0.75,
-                },
-              }}
+              className="relative w-full"
             >
-              <span className="floating-note-icon">
-                <FileCheck2 />
-              </span>
-              <span>
-                <b>Source verified</b>
-                <small>Approved · Version 3.2</small>
-              </span>
-              <CircleCheck />
+              <ProductWindow />
             </motion.div>
-          </motion.div>
+          </div>
         </div>
         <motion.div
           className="hero-bottomline"
