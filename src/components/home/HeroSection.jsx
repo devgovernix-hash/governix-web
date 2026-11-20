@@ -150,12 +150,7 @@ function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-        >
-          <span>ONE CONNECTED KNOWLEDGE PLATFORM</span>
-          <span>
-            ORGANIZATIONS <i /> DOCUMENTS <i /> INTELLIGENCE <i /> ACCESS
-          </span>
-        </motion.div>
+        ></motion.div>
       </section>
     </>
   );
