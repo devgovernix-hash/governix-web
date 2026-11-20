@@ -23,7 +23,7 @@ function Home() {
       <OrganizationSection />
       <WorkflowSection />
       <DocumentsSection />
-      <IntelligenceSection />
+      {/* <IntelligenceSection /> */}
       <AccessSection />
       <CapabilitiesSection />
       <UseCasesSection
