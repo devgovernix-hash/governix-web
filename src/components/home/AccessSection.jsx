@@ -101,7 +101,7 @@ function AccessSection() {
           })}
         </ol>
 
-        {/* Role Cards with Immersive Innerside and Outerside Animations */}
+        {/* Role Cards with Immersive Innerside and Directional Outerside Animations */}
         <div
           className="role-cards"
           role="list"
@@ -109,17 +109,26 @@ function AccessSection() {
         >
           {permissions.map(({ role, scope, icon: Icon, values }, cardIndex) => {
             const granted = values.filter((value) => value !== "none").length;
+
+            // Directional entrance: Left card from left, Center card from bottom, Right card from right
+            const initialDirection =
+              cardIndex === 0
+                ? { opacity: 0, x: -70, y: 0, scale: 0.95 }
+                : cardIndex === 2
+                  ? { opacity: 0, x: 70, y: 0, scale: 0.95 }
+                  : { opacity: 0, x: 0, y: 50, scale: 0.93 };
+
             return (
               <motion.article
                 className="role-card relative overflow-hidden"
                 role="listitem"
                 key={role}
-                initial={{ opacity: 0, y: 38, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={initialDirection}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.6,
-                  delay: 0.22 + cardIndex * 0.14,
+                  duration: 0.7,
+                  delay: 0.18 + cardIndex * 0.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{
