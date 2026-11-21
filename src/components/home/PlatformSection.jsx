@@ -1,6 +1,56 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { capabilities } from "@/utils/homeData";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FileSearch,
+  FileText,
+  Layers3,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 import { motion } from "motion/react";
+
+const bankingChallenges = [
+  {
+    title: "Scattered banking information.",
+    text: "Fragmented policies across branches, emails, and legacy shared drives are unified into one verified institutional knowledge base.",
+    icon: Layers3,
+    symbolBg: "var(--gov-soft)",
+    symbolColor: "var(--gov-accent)",
+    target: "#documents",
+  },
+  {
+    title: "Complex documentation.",
+    text: "Lengthy RBI Master Directions, lending frameworks, and multi-page circulars are structured into clear, readable, and queryable knowledge.",
+    icon: FileText,
+    symbolBg: "var(--gov-background)",
+    symbolColor: "var(--gov-accent)",
+    target: "#documents",
+  },
+  {
+    title: "Manual policy searching.",
+    text: "Eliminate hours spent manually scanning PDF circulars with instant lookup and exact page, clause, and paragraph citations.",
+    icon: FileSearch,
+    symbolBg: "color-mix(in oklab, var(--gov-success) 12%, var(--gov-surface))",
+    symbolColor: "var(--gov-success)",
+    target: "#workflow",
+  },
+  {
+    title: "Compliance management difficulties.",
+    text: "Stay ahead of regulatory updates and audit requirements with automated circular tracking, version control, and zero-hallucination verification.",
+    icon: ShieldCheck,
+    symbolBg: "color-mix(in oklab, #3b82f6 12%, var(--gov-surface))",
+    symbolColor: "#2563eb",
+    target: "#access",
+  },
+  {
+    title: "Slow operational processes.",
+    text: "Accelerate turnaround time across loan underwriting, branch customer desks, and cross-team policy inquiries.",
+    icon: Zap,
+    symbolBg: "color-mix(in oklab, #f59e0b 14%, var(--gov-surface))",
+    symbolColor: "#d97706",
+    target: "#contact",
+  },
+];
 
 function PlatformSection() {
   return (
@@ -23,7 +73,7 @@ function PlatformSection() {
               className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[1.2px] text-gov-accent uppercase mb-3"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-gov-accent" />
-              THE GOVERNIX PLATFORM
+              BANKING CHALLENGES WE SOLVE
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -32,7 +82,7 @@ function PlatformSection() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="text-[clamp(28px,3.4vw,42px)] font-semibold leading-[1.2] text-gov-text tracking-tight"
             >
-              Everything your institution needs to manage knowledge.
+              Transforming friction into streamlined banking intelligence.
             </motion.h2>
           </div>
 
@@ -43,24 +93,28 @@ function PlatformSection() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="text-[14px] md:text-[15px] leading-[1.75] text-gov-muted max-w-[460px] lg:mb-1"
           >
-            Bring organizational responsibilities, institutional documents and
-            intelligent information discovery together.
+            From scattered circulars to complex compliance audits, Governix
+            eliminates operational bottlenecks across every layer of your
+            institution.
           </motion.p>
         </motion.div>
 
-        {/* Capability Cards with Staggered Entrance and Hover Animations */}
+        {/* 5 Banking Challenge Cards with Staggered Entrance and Hover Animations */}
         <div className="platform-strip">
-          {capabilities.map(
-            ({ title, text, icon: Icon, className }, index) => (
+          {bankingChallenges.map(
+            (
+              { title, text, icon: Icon, symbolBg, symbolColor, target },
+              index
+            ) => (
               <motion.article
                 key={title}
-                className={`platform-capability ${className}`}
+                className="platform-capability"
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.55,
-                  delay: 0.15 + index * 0.1,
+                  delay: 0.12 + index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{
@@ -70,6 +124,10 @@ function PlatformSection() {
               >
                 <motion.div
                   className="capability-symbol"
+                  style={{
+                    backgroundColor: symbolBg,
+                    color: symbolColor,
+                  }}
                   whileHover={{ scale: 1.08, rotate: 2 }}
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
@@ -81,15 +139,7 @@ function PlatformSection() {
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <motion.a
-                  href={
-                    index === 0
-                      ? "#organization"
-                      : index === 1
-                        ? "#documents"
-                        : index === 2
-                          ? "#intelligence"
-                          : "#access"
-                  }
+                  href={target}
                   aria-label={`Explore ${title}`}
                   whileHover={{ scale: 1.15 }}
                   whileTap={{ scale: 0.95 }}
@@ -97,7 +147,7 @@ function PlatformSection() {
                   <ArrowUpRight />
                 </motion.a>
               </motion.article>
-            ),
+            )
           )}
         </div>
 
@@ -109,13 +159,13 @@ function PlatformSection() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="platform-baseline"
         >
-          <span>ONE GOVERNED WORKSPACE</span>
+          <span>SOLVING CORE BANKING BOTTLENECKS</span>
           <motion.a
-            href="#platform"
+            href="#workflow"
             whileHover={{ x: 3 }}
             className="inline-flex items-center gap-1.5 transition-colors hover:text-gov-accent cursor-pointer"
           >
-            Designed around the way banking organizations work{" "}
+            Designed around the way modern banks operate{" "}
             <ArrowRight className="w-3 h-3 text-gov-accent" />
           </motion.a>
         </motion.div>
