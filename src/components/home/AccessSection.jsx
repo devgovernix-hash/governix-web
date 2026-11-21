@@ -99,8 +99,92 @@ const intelligenceCards = [
 
 function AccessSection() {
   return (
-    <section id="access" className="access-section">
-      <div className="access-inner">
+    <section id="access" className="access-section relative overflow-hidden">
+      {/* Top Horizon Accent Shimmer Beam */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gov-accent/40 to-transparent pointer-events-none z-10" />
+
+      {/* Animated Background Typography Marquee (Kinetic Ambient Layer like reference) */}
+      <div
+        className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0 flex flex-col justify-between py-10"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
+        }}
+      >
+        {/* Marquee Row 1 - Leftward Flow */}
+        <div className="overflow-hidden whitespace-nowrap opacity-[0.065]">
+          <div className="animate-marquee-slow flex items-center gap-12">
+            <span className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white">
+              RBI CIRCULARS · ZERO HALLUCINATION · POLICY GROUNDING · COMPLIANCE
+              VERIFIED · LENDING DESK · AUDIT TRAIL · DETERMINISTIC ACCURACY ·
+            </span>
+            <span
+              className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white"
+              aria-hidden="true"
+            >
+              RBI CIRCULARS · ZERO HALLUCINATION · POLICY GROUNDING · COMPLIANCE
+              VERIFIED · LENDING DESK · AUDIT TRAIL · DETERMINISTIC ACCURACY ·
+            </span>
+          </div>
+        </div>
+
+        {/* Marquee Row 2 - Rightward Flow */}
+        <div className="overflow-hidden whitespace-nowrap opacity-[0.06]">
+          <div className="animate-marquee-reverse-slow flex items-center gap-12">
+            <span className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white">
+              BANKER QUERY · POLICY DISCOVERY · REGULATORY GROUNDING · CLAUSE
+              ATTRIBUTION · VERIFIED ANSWER · MASTER DIRECTIONS · 100% GROUNDED
+              ·
+            </span>
+            <span
+              className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white"
+              aria-hidden="true"
+            >
+              BANKER QUERY · POLICY DISCOVERY · REGULATORY GROUNDING · CLAUSE
+              ATTRIBUTION · VERIFIED ANSWER · MASTER DIRECTIONS · 100% GROUNDED
+              ·
+            </span>
+          </div>
+        </div>
+
+        {/* Marquee Row 3 - Leftward Flow */}
+        <div className="overflow-hidden whitespace-nowrap opacity-[0.065]">
+          <div className="animate-marquee flex items-center gap-12">
+            <span className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white">
+              BRANCH BANKING · FEMA DIRECTIVES · KYC & AML PROTOCOLS · CREDIT
+              EVALUATION · INSTANT TAT · STRICT ISOLATION · ZERO LATENCY ·
+            </span>
+            <span
+              className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white"
+              aria-hidden="true"
+            >
+              BRANCH BANKING · FEMA DIRECTIVES · KYC & AML PROTOCOLS · CREDIT
+              EVALUATION · INSTANT TAT · STRICT ISOLATION · ZERO LATENCY ·
+            </span>
+          </div>
+        </div>
+
+        {/* Marquee Row 4 - Rightward Flow */}
+        <div className="overflow-hidden whitespace-nowrap opacity-[0.055]">
+          <div className="animate-marquee-reverse flex items-center gap-12">
+            <span className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white">
+              DETERMINISTIC GUIDANCE · POLICY CITATION · HIGH PRECISION ·
+              BANKING WORKFLOWS · CORE DEPLOYMENT · CENTRALIZED INFRASTRUCTURE ·
+            </span>
+            <span
+              className="font-extrabold uppercase tracking-[0.24em] text-5xl sm:text-7xl lg:text-8xl text-white"
+              aria-hidden="true"
+            >
+              DETERMINISTIC GUIDANCE · POLICY CITATION · HIGH PRECISION ·
+              BANKING WORKFLOWS · CORE DEPLOYMENT · CENTRALIZED INFRASTRUCTURE ·
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="access-inner relative z-10">
         {/* Section Heading with Entrance Animation */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -116,22 +200,44 @@ function AccessSection() {
           />
         </motion.div>
 
-        {/* 5-Step Banking Intelligence Flow Rail with Animated Connecting Beam */}
+        {/* 5-Step Banking Intelligence Flow Rail with Animated Connecting Laser Beam */}
         <ol
           className="access-rail relative"
           aria-label="How banking intelligence flows from query to verified answer"
         >
-          {/* Animated Connecting Beam over the track line */}
-          <div className="absolute top-[27px] left-[10%] right-[10%] h-[2px] pointer-events-none overflow-hidden z-0">
+          {/* Animated Connecting Conduit & Continuous Laser Pipeline Beam */}
+          <div className="absolute top-[27px] left-[10%] right-[10%] h-[2px] pointer-events-none z-0">
+            {/* Base crisp conduit track */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-gov-accent/30 to-gov-accent/70 rounded-full" />
+
+            {/* Continuous laser pulse traveling through the conduit */}
+            <div className="absolute inset-0 overflow-hidden rounded-full">
+              <motion.div
+                className="absolute top-0 bottom-0 w-36 bg-gradient-to-r from-transparent via-gov-accent to-transparent shadow-[0_0_16px_#f97316,0_0_28px_#f97316]"
+                animate={{
+                  left: ["-25%", "115%"],
+                }}
+                transition={{
+                  duration: 2.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  repeatDelay: 0.3,
+                }}
+              />
+            </div>
+
+            {/* Glowing traveling energy packet beacon */}
             <motion.div
-              className="h-full bg-gradient-to-r from-transparent via-gov-accent to-gov-accent shadow-[0_0_10px_#f97316]"
-              initial={{ scaleX: 0, originX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
+              className="absolute top-1/2 -translate-y-1/2 size-2 rounded-full bg-white shadow-[0_0_8px_#ffffff,0_0_18px_#f97316]"
+              animate={{
+                left: ["-5%", "102%"],
+                opacity: [0, 1, 1, 0.4],
+              }}
               transition={{
-                duration: 0.9,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 2.8,
+                repeat: Infinity,
+                ease: "easeInOut",
+                repeatDelay: 0.3,
               }}
             />
           </div>
@@ -190,6 +296,26 @@ function AccessSection() {
             );
           })}
         </ol>
+
+        {/* Animated Horizon Accent Line with Live Pipeline Status */}
+        <div className="relative w-full max-w-4xl mx-auto my-12 flex items-center justify-center">
+          {/* Base horizontal subtle line */}
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+
+          {/* Radiant orange glow beam with breathing pulse */}
+          <motion.div
+            className="absolute h-[2px] w-2/5 bg-gradient-to-r from-transparent via-gov-accent to-transparent shadow-[0_0_14px_rgba(249,115,22,0.85)]"
+            animate={{
+              opacity: [0.55, 1, 0.55],
+              scaleX: [0.9, 1.1, 0.9],
+            }}
+            transition={{
+              duration: 3.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </div>
 
         {/* Banking Intelligence Cards with Directional Outerside and Innerside Animations */}
         <div

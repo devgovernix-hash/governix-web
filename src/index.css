@@ -307,10 +307,41 @@ button { font: inherit; }
   }
 }
 
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 48s linear infinite;
+  will-change: transform;
 }
 .workspace-sidebar { display: flex; min-width: 0; flex-direction: column; padding: 18px 12px 12px; border-right: 1px solid var(--gov-border); background: oklch(0.991 0.001 264); }
 .workspace-brand { display: flex; align-items: center; gap: 7px; margin: 0 0 23px 3px; font-size: 14px; font-weight: 600; }
@@ -478,7 +509,7 @@ button { font: inherit; }
 .access-intro h2 { color: var(--gov-surface); }
 .access-intro > p { margin-right: auto; margin-left: auto; color: var(--access-dim); }
 .access-rail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 54px 0 0; padding: 0; list-style: none; }
-.access-rail::before { position: absolute; top: 27px; right: 10%; left: 10%; height: 1px; background: linear-gradient(90deg, var(--access-line), color-mix(in oklab, var(--gov-accent) 70%, transparent)); content: ""; }
+.access-rail::before { display: none; }
 .access-node { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .access-node-icon { display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid var(--access-line); border-radius: 50%; background: var(--access-panel); color: var(--access-dim); }
 .access-node-icon svg { width: 20px; height: 20px; }
@@ -487,8 +518,8 @@ button { font: inherit; }
 .access-node-text small { color: var(--gov-accent); font-size: 10px; font-weight: 600; letter-spacing: .8px; }
 .access-node-text b { font-family: "Sora", sans-serif; font-size: 14px; font-weight: 500; }
 .access-node-text em { color: var(--access-dim); font-size: 12px; font-style: normal; }
-.role-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
-.role-card { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1px solid var(--access-line); border-radius: 14px; background: var(--access-panel); transition: border-color 200ms ease, transform 200ms ease; }
+.role-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 0px; }
+.role-card { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1px solid var(--access-line); border-radius: 14px; background: color-mix(in oklab, var(--gov-text) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease; }
 .role-card:hover { border-color: color-mix(in oklab, var(--gov-accent) 55%, transparent); transform: translateY(-3px); }
 .role-card-head { display: flex; align-items: center; gap: 12px; }
 .role-card-head > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
