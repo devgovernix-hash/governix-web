@@ -12,8 +12,8 @@ function Platform() {
     <main id="top" className="governix-site">
       <PlatformHero />
       <PlatformOverview />
-      <PlatformArchitecture />
       <PlatformGovernance />
+      <PlatformArchitecture />
       <PlatformGettingStarted />
       <PlatformIntegrations />
       <PlatformCTA />
