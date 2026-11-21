@@ -170,36 +170,36 @@ function PlatformHero() {
               </Link>
             </motion.div>
 
-            {/* Key Metrics from Reference (4 connected modules | 100% source-cited answers | 4 wks typical time to go live) */}
+            {/* Key Metrics (Refined & compact to fit theme seamlessly) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.34 }}
-              className="mt-10 pt-6 border-t border-gov-border/80 flex flex-wrap items-center gap-8 sm:gap-12"
+              className="mt-6 pt-5 border-t border-gov-border/70 flex flex-wrap items-center gap-6 sm:gap-8"
             >
               <div>
-                <b className="font-display text-[32px] sm:text-[38px] text-[#17181a] font-medium tracking-tight block leading-none">
+                <b className="font-display text-[22px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
                   4
                 </b>
-                <span className="text-[13px] text-gov-secondary mt-2 block">
+                <span className="text-[11.5px] sm:text-[12px] text-gov-muted mt-0.5 block">
                   connected modules
                 </span>
               </div>
-              <div className="h-10 w-px bg-gov-border" />
+              <div className="h-6 w-px bg-gov-border/70" />
               <div>
-                <b className="font-display text-[32px] sm:text-[38px] text-[#17181a] font-medium tracking-tight block leading-none">
+                <b className="font-display text-[22px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
                   100%
                 </b>
-                <span className="text-[13px] text-gov-secondary mt-2 block">
+                <span className="text-[11.5px] sm:text-[12px] text-gov-muted mt-0.5 block">
                   source-cited answers
                 </span>
               </div>
-              <div className="h-10 w-px bg-gov-border" />
+              <div className="h-6 w-px bg-gov-border/70" />
               <div>
-                <b className="font-display text-[32px] sm:text-[38px] text-[#17181a] font-medium tracking-tight block leading-none">
+                <b className="font-display text-[22px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
                   4 wks
                 </b>
-                <span className="text-[13px] text-gov-secondary mt-2 block">
+                <span className="text-[11.5px] sm:text-[12px] text-gov-muted mt-0.5 block">
                   typical time to go live
                 </span>
               </div>
