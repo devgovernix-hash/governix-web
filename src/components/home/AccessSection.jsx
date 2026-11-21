@@ -1,11 +1,101 @@
-import { Check, LockKeyhole } from "lucide-react";
-import SectionIntro from "@/components/common/SectionIntro";
 import {
-  permissions,
-  accessHierarchy,
-  permissionColumns,
-} from "@/utils/homeData";
+  BookOpen,
+  Building2,
+  Check,
+  FileSearch,
+  FileText,
+  Landmark,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import SectionIntro from "@/components/common/SectionIntro";
 import { motion } from "motion/react";
+
+const intelligenceSteps = [
+  {
+    label: "Banker Query",
+    detail: "Natural language policy question",
+    icon: Search,
+  },
+  {
+    label: "Policy Discovery",
+    detail: "Instant lookup across circulars & SOPs",
+    icon: FileSearch,
+  },
+  {
+    label: "Regulatory Grounding",
+    detail: "RBI & internal policy validation",
+    icon: ShieldCheck,
+  },
+  {
+    label: "Clause Attribution",
+    detail: "Exact page & circular citation",
+    icon: FileText,
+  },
+  {
+    label: "Verified Answer",
+    detail: "Deterministic zero-hallucination guidance",
+    icon: Sparkles,
+  },
+];
+
+const intelligenceCards = [
+  {
+    title: "RBI & Circular Intelligence",
+    scope: "Real-time regulatory & circular discovery",
+    badge: "99.8% precision",
+    icon: BookOpen,
+    features: [
+      "RBI Master Directions & Circulars",
+      "KYC, AML & Customer Due Diligence",
+      "FEMA & Trade Finance Directives",
+      "Circular Revision & Delta Tracking",
+    ],
+    featureStatuses: [
+      "Page cited",
+      "Live check",
+      "FEMA verified",
+      "Auto-updated",
+    ],
+  },
+  {
+    title: "Credit & Lending Desk",
+    scope: "Instant loan policy & credit guidelines",
+    badge: "Zero hallucination",
+    icon: Landmark,
+    features: [
+      "Retail & Home Loan Eligibility Norms",
+      "MSME & Priority Sector Lending (PSL)",
+      "LTV Margins & Valuation Guidelines",
+      "CIBIL & Credit Bureau Cut-off Rules",
+    ],
+    featureStatuses: [
+      "Policy matched",
+      "PSL qualified",
+      "LTV verified",
+      "Score checked",
+    ],
+  },
+  {
+    title: "Branch Banking Operations",
+    scope: "Standard operating procedures for branches",
+    badge: "100% grounded",
+    icon: Building2,
+    features: [
+      "Account Opening & NRI/NRE Protocols",
+      "Locker Operations & Deceased Claims",
+      "NEFT, RTGS & Clearing Settlement Rules",
+      "Cash Handling & Vault Limit Protocols",
+    ],
+    featureStatuses: [
+      "Step-by-step SOP",
+      "Form checklist",
+      "Instant TAT",
+      "Branch synced",
+    ],
+  },
+];
 
 function AccessSection() {
   return (
@@ -20,16 +110,16 @@ function AccessSection() {
         >
           <SectionIntro
             className="access-intro"
-            eyebrow="DOCUMENT ACCESS & GOVERNANCE"
-            title="Right information. Right people. Right responsibilities."
-            description="Visibility follows the organization: from global documents to the people who need them."
+            eyebrow="GOVERNIX BANKING INTELLIGENCE"
+            title="Right information. Right answers. Verified knowledge."
+            description="Visibility follows your institution: from RBI circulars and lending guidelines to everyday branch banking operations."
           />
         </motion.div>
 
-        {/* 5-Step Access Rail with Animated Connecting Beam */}
+        {/* 5-Step Banking Intelligence Flow Rail with Animated Connecting Beam */}
         <ol
           className="access-rail relative"
-          aria-label="How document visibility flows through the organization"
+          aria-label="How banking intelligence flows from query to verified answer"
         >
           {/* Animated Connecting Beam over the track line */}
           <div className="absolute top-[27px] left-[10%] right-[10%] h-[2px] pointer-events-none overflow-hidden z-0">
@@ -46,8 +136,8 @@ function AccessSection() {
             />
           </div>
 
-          {accessHierarchy.map(({ label, detail, icon: Icon }, index) => {
-            const isFinal = index === accessHierarchy.length - 1;
+          {intelligenceSteps.map(({ label, detail, icon: Icon }, index) => {
+            const isFinal = index === intelligenceSteps.length - 1;
             return (
               <motion.li
                 key={label}
@@ -101,178 +191,170 @@ function AccessSection() {
           })}
         </ol>
 
-        {/* Role Cards with Immersive Innerside and Directional Outerside Animations */}
+        {/* Banking Intelligence Cards with Directional Outerside and Innerside Animations */}
         <div
           className="role-cards"
           role="list"
-          aria-label="Role-based access across document categories"
+          aria-label="Core pillars of Governix banking intelligence"
         >
-          {permissions.map(({ role, scope, icon: Icon, values }, cardIndex) => {
-            const granted = values.filter((value) => value !== "none").length;
+          {intelligenceCards.map(
+            (
+              { title, scope, icon: Icon, badge, features, featureStatuses },
+              cardIndex,
+            ) => {
+              // Directional entrance: Card 1 from left, Card 2 from center bottom, Card 3 from right
+              const initialDirection =
+                cardIndex === 0
+                  ? { opacity: 0, x: -70, y: 0, scale: 0.95 }
+                  : cardIndex === 2
+                    ? { opacity: 0, x: 70, y: 0, scale: 0.95 }
+                    : { opacity: 0, x: 0, y: 50, scale: 0.93 };
 
-            // Directional entrance: Left card from left, Center card from bottom, Right card from right
-            const initialDirection =
-              cardIndex === 0
-                ? { opacity: 0, x: -70, y: 0, scale: 0.95 }
-                : cardIndex === 2
-                  ? { opacity: 0, x: 70, y: 0, scale: 0.95 }
-                  : { opacity: 0, x: 0, y: 50, scale: 0.93 };
-
-            return (
-              <motion.article
-                className="role-card relative overflow-hidden"
-                role="listitem"
-                key={role}
-                initial={initialDirection}
-                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.18 + cardIndex * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{
-                  y: -6,
-                  borderColor: "rgba(249,115,22,0.55)",
-                  boxShadow:
-                    "0 14px 32px -8px rgba(249,115,22,0.18), 0 0 0 1px rgba(249,115,22,0.25)",
-                  transition: { duration: 0.22 },
-                }}
-              >
-                {/* Outerside Accent Glow Beam along Card Top Edge */}
-                <motion.div
-                  className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gov-accent to-transparent pointer-events-none"
-                  initial={{ opacity: 0, scaleX: 0 }}
-                  whileInView={{ opacity: 1, scaleX: 1 }}
-                  viewport={{ once: true }}
+              return (
+                <motion.article
+                  className="role-card relative overflow-hidden"
+                  role="listitem"
+                  key={title}
+                  initial={initialDirection}
+                  whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: 0.8,
-                    delay: 0.35 + cardIndex * 0.14,
-                    ease: "easeOut",
+                    duration: 0.7,
+                    delay: 0.18 + cardIndex * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
-                />
-
-                {/* Card Header with Animated Icon and Count */}
-                <header className="role-card-head">
-                  <motion.span
-                    className="role-card-icon"
-                    initial={{ scale: 0.75, rotate: -10, opacity: 0 }}
-                    whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+                  whileHover={{
+                    y: -6,
+                    borderColor: "rgba(249,115,22,0.55)",
+                    boxShadow:
+                      "0 14px 32px -8px rgba(249,115,22,0.18), 0 0 0 1px rgba(249,115,22,0.25)",
+                    transition: { duration: 0.22 },
+                  }}
+                >
+                  {/* Outerside Accent Glow Beam along Card Top Edge */}
+                  <motion.div
+                    className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gov-accent to-transparent pointer-events-none"
+                    initial={{ opacity: 0, scaleX: 0 }}
+                    whileInView={{ opacity: 1, scaleX: 1 }}
                     viewport={{ once: true }}
                     transition={{
-                      duration: 0.45,
-                      delay: 0.3 + cardIndex * 0.12,
+                      duration: 0.8,
+                      delay: 0.35 + cardIndex * 0.14,
                       ease: "easeOut",
                     }}
-                  >
-                    <Icon />
-                  </motion.span>
-                  <motion.span
-                    initial={{ opacity: 0, x: -8 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.34 + cardIndex * 0.12,
-                    }}
-                  >
-                    <b>{role}</b>
-                    <small>{scope}</small>
-                  </motion.span>
-                  <motion.span
-                    className="role-card-count"
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.4 + cardIndex * 0.12,
-                    }}
-                  >
-                    {granted}/{values.length}
-                  </motion.span>
-                </header>
+                  />
 
-                {/* Progressive Innerside Meter Bars */}
-                <div className="role-meter" aria-hidden="true">
-                  {values.map((value, vIndex) => (
-                    <motion.i
-                      key={`${role}-meter-${vIndex}`}
-                      className={`role-meter-bar role-meter-bar--${value}`}
-                      initial={{ scaleX: 0, originX: 0 }}
-                      whileInView={{ scaleX: 1 }}
+                  {/* Card Header with Animated Icon and Precision Badge */}
+                  <header className="role-card-head">
+                    <motion.span
+                      className="role-card-icon"
+                      initial={{ scale: 0.75, rotate: -10, opacity: 0 }}
+                      whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{
-                        duration: 0.55,
-                        delay: 0.42 + cardIndex * 0.1 + vIndex * 0.09,
-                        ease: [0.22, 1, 0.36, 1],
+                        duration: 0.45,
+                        delay: 0.3 + cardIndex * 0.12,
+                        ease: "easeOut",
                       }}
-                    />
-                  ))}
-                </div>
-
-                {/* Staggered Permission Items with Dynamic Micro-Animations */}
-                <ul className="role-access-list">
-                  {values.map((value, pIndex) => (
-                    <motion.li
-                      key={`${role}-${permissionColumns[pIndex]}`}
-                      initial={{ opacity: 0, x: -10 }}
+                    >
+                      <Icon />
+                    </motion.span>
+                    <motion.span
+                      initial={{ opacity: 0, x: -8 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{
-                        duration: 0.35,
-                        delay: 0.46 + cardIndex * 0.08 + pIndex * 0.06,
-                        ease: "easeOut",
-                      }}
-                      whileHover={{
-                        x: 2,
-                        transition: { duration: 0.12 },
+                        duration: 0.4,
+                        delay: 0.34 + cardIndex * 0.12,
                       }}
                     >
-                      <span>{permissionColumns[pIndex]}</span>
-                      <motion.span
-                        className={`access-pill access-pill--${value}`}
-                        initial={{ scale: 0.85, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
+                      <b>{title}</b>
+                      <small>{scope}</small>
+                    </motion.span>
+                    <motion.span
+                      className="role-card-count"
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.4 + cardIndex * 0.12,
+                      }}
+                    >
+                      {badge}
+                    </motion.span>
+                  </header>
+
+                  {/* Progressive Innerside Meter Bars */}
+                  <div className="role-meter" aria-hidden="true">
+                    {[0, 1, 2, 3].map((vIndex) => (
+                      <motion.i
+                        key={`${title}-meter-${vIndex}`}
+                        className="role-meter-bar role-meter-bar--full"
+                        initial={{ scaleX: 0, originX: 0 }}
+                        whileInView={{ scaleX: 1 }}
                         viewport={{ once: true }}
                         transition={{
-                          duration: 0.3,
-                          delay: 0.5 + cardIndex * 0.08 + pIndex * 0.06,
+                          duration: 0.55,
+                          delay: 0.42 + cardIndex * 0.1 + vIndex * 0.09,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Staggered Feature Items with Dynamic Micro-Animations */}
+                  <ul className="role-access-list">
+                    {features.map((feature, pIndex) => (
+                      <motion.li
+                        key={`${title}-${feature}`}
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.35,
+                          delay: 0.46 + cardIndex * 0.08 + pIndex * 0.06,
+                          ease: "easeOut",
+                        }}
+                        whileHover={{
+                          x: 2,
+                          transition: { duration: 0.12 },
                         }}
                       >
-                        {value === "full" ? (
-                          <>
-                            <motion.span
-                              initial={{ scale: 0 }}
-                              whileInView={{ scale: 1 }}
-                              viewport={{ once: true }}
-                              transition={{
-                                delay: 0.56 + cardIndex * 0.08 + pIndex * 0.06,
-                                type: "spring",
-                                stiffness: 400,
-                                damping: 15,
-                              }}
-                              className="inline-flex"
-                            >
-                              <Check />
-                            </motion.span>{" "}
-                            Full access
-                          </>
-                        ) : value === "limited" ? (
-                          <>
-                            <span className="access-pill-dot animate-pulse" />{" "}
-                            Limited
-                          </>
-                        ) : (
-                          "Not assigned"
-                        )}
-                      </motion.span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.article>
-            );
-          })}
+                        <span>{feature}</span>
+                        <motion.span
+                          className="access-pill access-pill--full"
+                          initial={{ scale: 0.85, opacity: 0 }}
+                          whileInView={{ scale: 1, opacity: 1 }}
+                          viewport={{ once: true }}
+                          transition={{
+                            duration: 0.3,
+                            delay: 0.5 + cardIndex * 0.08 + pIndex * 0.06,
+                          }}
+                        >
+                          <motion.span
+                            initial={{ scale: 0 }}
+                            whileInView={{ scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{
+                              delay: 0.56 + cardIndex * 0.08 + pIndex * 0.06,
+                              type: "spring",
+                              stiffness: 400,
+                              damping: 15,
+                            }}
+                            className="inline-flex"
+                          >
+                            <Check />
+                          </motion.span>{" "}
+                          {featureStatuses[pIndex]}
+                        </motion.span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </motion.article>
+              );
+            },
+          )}
         </div>
 
         {/* Bottom Security Note with Entrance Animation */}
@@ -283,8 +365,9 @@ function AccessSection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <LockKeyhole /> Permissions follow assigned responsibilities — and
-          every change is recorded.
+          <ShieldCheck className="text-gov-accent" /> Every response is strictly
+          grounded in authorized banking circulars, policies, and SOPs with
+          clause-level attribution.
         </motion.p>
       </div>
     </section>

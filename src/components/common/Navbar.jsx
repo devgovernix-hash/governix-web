@@ -45,23 +45,17 @@ function Navbar() {
           >
             Sign in
           </a>
-          <Button
-            asChild
-            variant="ghost"
-            className="h-[38px] rounded-[6px] bg-gov-accent px-[16px] py-0 text-[12px] font-semibold !text-white shadow-none transition-all duration-180 hover:bg-gov-accent hover:opacity-90 hover:!text-white [&_svg]:size-[13px] phone:h-[34px] phone:px-[10px] phone:text-[10px] phone:[&_svg]:size-[12px]"
+          <a
+            href="#contact"
+            className="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-[6px] bg-gov-accent px-[16px] text-[12px] font-semibold text-white shadow-none transition-all duration-180 hover:opacity-90 phone:h-[34px] phone:px-[10px] phone:text-[10px]"
+            style={{ color: "#ffffff" }}
           >
-            <a
-              href="#contact"
-              className="!text-white text-white flex items-center gap-1.5"
+            <span style={{ color: "#ffffff" }}>Book a demo</span>
+            <ArrowUpRight
+              className="size-[13px] shrink-0 text-white phone:size-[12px]"
               style={{ color: "#ffffff" }}
-            >
-              Book a demo{" "}
-              <ArrowUpRight
-                className="!text-white text-white shrink-0"
-                style={{ color: "#ffffff" }}
-              />
-            </a>
-          </Button>
+            />
+          </a>
         </div>
         <Button
           variant="ghost"
