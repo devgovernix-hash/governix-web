@@ -1,280 +1,427 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  ArrowUpRight,
-  BookOpen,
-  Building2,
   FileText,
+  Megaphone,
+  ClipboardList,
   Landmark,
-  MessageSquareText,
-  ScrollText,
+  UserCheck,
+  Building2,
   ShieldCheck,
-  Users,
-  Workflow,
+  Headphones,
+  ArrowUpRight,
+  Terminal,
+  Cpu,
+  Layers,
+  Sparkles,
 } from "lucide-react";
 
 const SOURCES = [
-  { label: "Policies", icon: FileText },
-  { label: "Circulars", icon: ScrollText },
-  { label: "Procedures", icon: BookOpen },
-  { label: "Regulatory notices", icon: Landmark },
+  { id: "policies", title: "Policies", icon: FileText },
+  { id: "circulars", title: "Circulars", icon: Megaphone },
+  { id: "procedures", title: "Procedures", icon: ClipboardList },
+  { id: "regulatory", title: "Regulatory notices", icon: Landmark },
 ];
 
 const TEAMS = [
-  { label: "Credit officers", icon: Users },
-  { label: "Branch managers", icon: Building2 },
-  { label: "Compliance", icon: ShieldCheck },
-  { label: "Operations", icon: Workflow },
+  { id: "creditofficers", title: "Credit officers", icon: UserCheck },
+  { id: "branchmanagers", title: "Branch managers", icon: Building2 },
+  { id: "compliance", title: "Compliance", icon: ShieldCheck },
+  { id: "operations", title: "Operations", icon: Headphones },
 ];
 
-// The four engines sit on the orbit around the Governix core.
 const ENGINES = [
   {
-    id: "ingestion",
-    acronym: "DII",
-    short: "Ingest",
-    pos: "top",
+    id: "dii",
+    code: "DII",
+    action: "Ingest",
+    position: "top",
     name: "Document Intelligence Ingestion",
-    desc: "Reconstructs tables, annexures and nested clauses from scanned and digital circulars, and flags superseded revisions automatically.",
+    description:
+      "Ingests scanned PDFs, circulars, and internal manuals. Reconstructs complex tables, extracts nested legal clauses, and indexes document hierarchies.",
+    icon: Layers,
   },
   {
-    id: "grounding",
-    acronym: "DGK",
-    short: "Ground",
-    pos: "right",
+    id: "dgk",
+    code: "DGK",
+    action: "Ground",
+    position: "right",
     name: "Deterministic Grounding Kernel",
-    desc: "Binds every answer to an exact clause and section number. If the clause isn't in your verified repository, Governix doesn't answer.",
+    description:
+      "Binds every answer to an exact clause and section number. If the clause isn't in your verified repository, Governix doesn't answer.",
+    icon: Sparkles,
   },
   {
-    id: "sentinel",
-    acronym: "CRS",
-    short: "Monitor",
-    pos: "bottom",
+    id: "crs",
+    code: "CRS",
+    action: "Monitor",
+    position: "bottom",
     name: "Continuous Regulatory Sentinel",
-    desc: "Tracks RBI, SEBI and FEMA updates daily, diffs them against your current policies and alerts compliance before drift occurs.",
+    description:
+      "Monitors daily regulator updates from RBI, SEBI, and FEMA. Detects policy deltas between historical and updated circulars before drift occurs.",
+    icon: Terminal,
   },
   {
-    id: "copilot",
-    acronym: "FBG",
-    short: "Deliver",
-    pos: "left",
+    id: "fbg",
+    code: "FBG",
+    action: "Deliver",
+    position: "left",
     name: "Frontline Banker Gateway",
-    desc: "Sub-140ms answers inside branch and credit desk workflows, with one-click citations, role-based scoping and an immutable audit log.",
+    description:
+      "Delivers instant, verified answers and clause citations directly to credit underwriters, tellers, and branch teams inside everyday banking workflows.",
+    icon: Cpu,
   },
 ];
 
-const ORBIT_POS = {
-  top: "left-1/2 top-0 -translate-x-1/2 -translate-y-1/2",
-  right: "right-0 top-1/2 translate-x-1/2 -translate-y-1/2",
-  bottom: "left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2",
-  left: "left-0 top-1/2 -translate-x-1/2 -translate-y-1/2",
-};
-
-// Card centres when four rows share the column height equally.
-const ROW_Y = [12.5, 37.5, 62.5, 87.5];
-
-function NodeCard({ icon: Icon, label, side, index }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: side === "left" ? -16 : 16 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay: 0.08 * index }}
-      className="flex items-center gap-3 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3.5 py-3 text-[13px] text-white/85 transition-colors hover:border-gov-accent/40 hover:bg-white/[0.05]"
-    >
-      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-gov-accent/10 text-gov-accent">
-        <Icon className="size-3.5" />
-      </span>
-      <span className="flex-1 font-medium">{label}</span>
-      {side === "right" && (
-        <ArrowUpRight className="size-3.5 text-gov-accent/80" />
-      )}
-    </motion.div>
-  );
-}
-
-function Connectors({ side, label }) {
-  // Curves fan from each card toward the orbit's horizontal centre line.
-  const from = side === "left" ? 0 : 100;
-  const to = side === "left" ? 100 : 0;
-  return (
-    <div className="relative hidden h-[260px] lg:block">
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full overflow-visible"
-        aria-hidden="true"
-      >
-        {ROW_Y.map((y) => (
-          <path
-            key={y}
-            d={`M ${from} ${y} C 50 ${y}, 50 50, ${to} 50`}
-            fill="none"
-            stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
-      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+14px)] text-[10.5px] text-white/45">
-        {label}
-      </span>
-    </div>
-  );
-}
-
 export default function PlatformArchitecture() {
-  const [activeId, setActiveId] = useState("grounding");
-  const active = ENGINES.find((e) => e.id === activeId);
+  const [activeEngineId, setActiveEngineId] = useState("dgk");
+  const activeEngine =
+    ENGINES.find((e) => e.id === activeEngineId) || ENGINES[1];
 
   return (
-    <section className="relative overflow-hidden bg-[#17181a] py-20 lg:py-28 text-white">
-      {/* Soft accent glow behind the core */}
+    <section className="relative overflow-hidden bg-[#0c0e12] py-20 lg:py-28 text-white select-none border-t border-white/5">
+      {/* Background Ambient Glow & Subtle Pattern */}
       <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(235,94,40,0.08),transparent_70%)]"
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[58%] size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gov-accent/[0.07] blur-[120px]"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px]"
+        aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-[min(calc(100%_-_40px),1180px)]">
+      <div className="relative mx-auto w-[min(calc(100%_-_40px),1340px)] px-2 sm:px-4">
         {/* Header */}
-        <div className="mx-auto max-w-[680px] text-center">
-          <div className="inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/55">
-            <span className="size-1.5 rounded-full bg-gov-accent" />
-            How it works
-          </div>
-          <h2
-            style={{
-              fontFamily: "Sora, sans-serif",
-              fontWeight: 500,
-              letterSpacing: "-1.1px",
-            }}
-            className="mt-4 text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] lg:text-[46px] lg:leading-[54px]"
+        <div className="mx-auto max-w-[860px] text-center">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#eb5e28] uppercase"
           >
-            From scattered files to trusted answers.
-          </h2>
-          <p className="mx-auto mt-4 max-w-[560px] text-[14px] leading-relaxed text-white/55 sm:text-[15px]">
+            <motion.span
+              animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }}
+              transition={{
+                repeat: Infinity,
+                duration: 2.2,
+                ease: "easeInOut",
+              }}
+              className="size-1.5 rounded-full bg-[#eb5e28] shadow-[0_0_8px_#eb5e28]"
+            />
+            <span>HOW IT WORKS</span>
+          </motion.div>
+
+          <div className="mt-3.5 overflow-hidden">
+            <motion.h2
+              initial={{ y: "100%", opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.75,
+                delay: 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{
+                fontFamily: "Sora, sans-serif",
+                letterSpacing: "-1.3px",
+              }}
+              className="text-[32px] sm:text-[46px] lg:text-[54px] font-semibold leading-[1.14] text-white"
+            >
+              From scattered files to trusted answers.
+            </motion.h2>
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.22, ease: "easeOut" }}
+            className="mx-auto mt-4 max-w-[700px] text-[15px] sm:text-[16px] leading-relaxed text-[#9ca3af]"
+          >
             Your documents go in. Four proprietary engines check, version and
             protect them. Your teams get the right answer — and nothing they
             shouldn't see.
-          </p>
+          </motion.p>
         </div>
 
         {/* Diagram */}
-        <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:mt-20 lg:grid-cols-[220px_1fr_auto_1fr_220px] lg:gap-0">
-          {/* Sources */}
-          <div className="relative">
-            <span className="mb-3 block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45 lg:absolute lg:-top-7 lg:mb-0">
-              Your sources
-            </span>
-            <div className="grid grid-cols-2 gap-2.5 lg:h-[260px] lg:grid-cols-1 lg:grid-rows-4 lg:gap-3">
-              {SOURCES.map((s, i) => (
-                <NodeCard key={s.label} {...s} side="left" index={i} />
-              ))}
+        <div className="relative mt-14 lg:mt-20">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-0">
+            {/* Left Sources */}
+            <div className="lg:col-span-3 flex flex-col items-center lg:items-end space-y-3 z-10">
+              <span className="font-mono text-[10.5px] font-semibold tracking-wider text-[#6b7280] uppercase mb-1 block self-center lg:self-end">
+                YOUR SOURCES
+              </span>
+              {SOURCES.map((source, index) => {
+                const Icon = source.icon;
+                return (
+                  <motion.div
+                    key={source.id}
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.1 + index * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={{ x: 3 }}
+                    className="group relative flex w-full max-w-[270px] h-[52px] items-center gap-3.5 rounded-xl border border-[#212631] bg-[#141820]/90 px-4 transition-all duration-200 hover:border-[#384050] hover:bg-[#1a202c]"
+                  >
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[#9ca3af] transition-colors group-hover:text-white group-hover:bg-[#eb5e28]/20">
+                      <Icon className="size-4" />
+                    </span>
+                    <span className="font-medium text-[13.5px] text-[#d1d5db] group-hover:text-white">
+                      {source.title}
+                    </span>
+                  </motion.div>
+                );
+              })}
             </div>
-          </div>
 
-          <Connectors side="left" label="Files" />
+            {/* Left Connectors */}
+            <div className="hidden lg:flex lg:col-span-1 relative h-[240px] items-center justify-center">
+              <svg
+                className="w-full h-full overflow-visible"
+                viewBox="0 0 100 240"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 0 26 C 60 26, 60 120, 100 120"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 0 88 C 60 88, 60 120, 100 120"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 0 152 C 60 152, 60 120, 100 120"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 0 214 C 60 214, 60 120, 100 120"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <motion.path
+                  d="M 0 88 C 60 88, 60 120, 100 120"
+                  fill="none"
+                  stroke="#eb5e28"
+                  strokeWidth="2"
+                  strokeDasharray="14 120"
+                  animate={{ strokeDashoffset: [-140, 0] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 2.2,
+                    ease: "linear",
+                  }}
+                />
+              </svg>
+              <span className="absolute top-[36%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-mono text-[#6b7280] bg-[#0c0e12] px-1 py-0.5 rounded">
+                Files
+              </span>
+            </div>
 
-          {/* Core + orbit */}
-          <div className="relative mx-auto my-6 size-[280px] sm:size-[340px] lg:my-0">
-            <div className="absolute inset-0 rounded-full border border-white/[0.09]" />
-            <motion.div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full border border-dashed border-gov-accent/25"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-            />
-            <div className="absolute inset-[22%] rounded-full border border-white/[0.07]" />
-
-            {/* Core */}
-            <div className="absolute left-1/2 top-1/2 grid size-[96px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border border-gov-accent/40 bg-[#1f2023] shadow-[0_0_60px_-10px] shadow-gov-accent/50">
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex h-6 items-end gap-[3px]">
-                  {[14, 22, 18].map((h, i) => (
-                    <motion.span
-                      key={i}
-                      className="w-[5px] rounded-sm bg-gov-accent"
-                      style={{ height: h }}
-                      animate={{ scaleY: [1, 0.7, 1] }}
-                      transition={{
-                        duration: 1.8,
-                        repeat: Infinity,
-                        delay: i * 0.25,
-                      }}
-                    />
-                  ))}
+            {/* Center Core */}
+            <div className="lg:col-span-4 relative flex items-center justify-center min-h-[360px] sm:min-h-[420px]">
+              <div className="absolute size-[280px] sm:size-[340px] rounded-full border border-dashed border-[#242935] pointer-events-none" />
+              <motion.div
+                initial={{ scale: 0.85, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 flex size-[120px] sm:size-[136px] flex-col items-center justify-center rounded-2xl border border-[#2b313f] bg-gradient-to-b from-[#191d26] via-[#13161e] to-[#0e1016] shadow-[0_0_45px_rgba(235,94,40,0.18)]"
+              >
+                <div className="flex items-end gap-1 mb-2">
+                  <span className="h-3.5 w-1 rounded-[1.5px] bg-[#d05322]" />
+                  <span className="h-6 w-1 rounded-[1.5px] bg-[#eb5e28]" />
+                  <span className="h-4.5 w-1 rounded-[1.5px] bg-[#ff733b]" />
+                  <span className="h-5.5 w-1 rounded-[1.5px] bg-[#eb5e28]" />
                 </div>
-                <span className="text-[12px] font-semibold tracking-wide">
+                <span
+                  style={{ fontFamily: "Sora, sans-serif" }}
+                  className="text-[14px] font-semibold text-white tracking-wide"
+                >
                   Governix
                 </span>
-              </div>
+              </motion.div>
+
+              {/* 4 Engine Pills */}
+              {ENGINES.map((engine) => {
+                const isActive = activeEngineId === engine.id;
+                let posClass = "";
+                if (engine.position === "top")
+                  posClass =
+                    "top-[16px] sm:top-[26px] left-1/2 -translate-x-1/2";
+                if (engine.position === "bottom")
+                  posClass =
+                    "bottom-[16px] sm:bottom-[26px] left-1/2 -translate-x-1/2";
+                if (engine.position === "left")
+                  posClass =
+                    "left-[-8px] sm:left-[0px] top-1/2 -translate-y-1/2";
+                if (engine.position === "right")
+                  posClass =
+                    "right-[-8px] sm:right-[0px] top-1/2 -translate-y-1/2";
+
+                return (
+                  <motion.button
+                    key={engine.id}
+                    type="button"
+                    whileHover={{ scale: 1.06 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => setActiveEngineId(engine.id)}
+                    className={`absolute z-20 flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer ${posClass} ${
+                      isActive
+                        ? "border-[#eb5e28] bg-[#eb5e28] text-white shadow-[0_0_24px_rgba(235,94,40,0.6)]"
+                        : "border-[#2c3240] bg-[#12161f] text-[#d1d5db] hover:border-[#424b5d] hover:text-white"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[9px] font-bold px-1.5 py-0.5 rounded ${isActive ? "bg-white/20 text-white" : "bg-white/5 text-[#9ca3af]"}`}
+                    >
+                      {engine.code}
+                    </span>
+                    <span>{engine.action}</span>
+                  </motion.button>
+                );
+              })}
             </div>
 
-            {/* Engine chips on the orbit */}
-            {ENGINES.map((e) => {
-              const isActive = e.id === activeId;
-              return (
-                <button
-                  key={e.id}
-                  type="button"
-                  onClick={() => setActiveId(e.id)}
-                  className={`absolute ${ORBIT_POS[e.pos]} flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all ${
-                    isActive
-                      ? "border-gov-accent bg-gov-accent text-white shadow-[0_0_24px_-4px] shadow-gov-accent/70"
-                      : "border-white/15 bg-[#1f2023] text-white/70 hover:border-gov-accent/50 hover:text-white"
-                  }`}
-                >
-                  <span className="font-mono text-[9.5px] opacity-80">
-                    {e.acronym}
-                  </span>
-                  {e.short}
-                </button>
-              );
-            })}
-          </div>
-
-          <Connectors side="right" label="Answers" />
-
-          {/* Teams */}
-          <div className="relative">
-            <span className="mb-3 block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45 lg:absolute lg:-top-7 lg:right-0 lg:mb-0">
-              Your teams
-            </span>
-            <div className="grid grid-cols-2 gap-2.5 lg:h-[260px] lg:grid-cols-1 lg:grid-rows-4 lg:gap-3">
-              {TEAMS.map((t, i) => (
-                <NodeCard key={t.label} {...t} side="right" index={i} />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Active engine detail */}
-        <div className="mx-auto mt-14 max-w-[720px] lg:mt-20">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-5 text-left sm:flex-row sm:items-start sm:gap-5"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-gov-accent/10 text-gov-accent">
-                <MessageSquareText className="size-4.5" />
+            {/* Right Connectors */}
+            <div className="hidden lg:flex lg:col-span-1 relative h-[240px] items-center justify-center">
+              <svg
+                className="w-full h-full overflow-visible"
+                viewBox="0 0 100 240"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 0 120 C 40 120, 40 26, 100 26"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 0 120 C 40 120, 40 88, 100 88"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 0 120 C 40 120, 40 152, 100 152"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 0 120 C 40 120, 40 214, 100 214"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 3"
+                />
+                <motion.path
+                  d="M 0 120 C 40 120, 40 88, 100 88"
+                  fill="none"
+                  stroke="#eb5e28"
+                  strokeWidth="2"
+                  strokeDasharray="14 120"
+                  animate={{ strokeDashoffset: [0, -140] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 2.2,
+                    ease: "linear",
+                  }}
+                />
+              </svg>
+              <span className="absolute top-[36%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-mono text-[#6b7280] bg-[#0c0e12] px-1 py-0.5 rounded">
+                Answers
               </span>
-              <div className="relative">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-gov-accent/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-gov-accent">
-                    {active.acronym}
-                  </span>
-                  <b className="text-[14px] font-semibold">{active.name}</b>
+            </div>
+
+            {/* Right Teams */}
+            <div className="lg:col-span-3 flex flex-col items-center lg:items-start space-y-3 z-10">
+              <span className="font-mono text-[10.5px] font-semibold tracking-wider text-[#6b7280] uppercase mb-1 block self-center lg:self-start">
+                YOUR TEAMS
+              </span>
+              {TEAMS.map((team, index) => {
+                const Icon = team.icon;
+                return (
+                  <motion.div
+                    key={team.id}
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.1 + index * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={{ x: -3 }}
+                    className="group relative flex w-full max-w-[270px] h-[52px] items-center justify-between rounded-xl border border-[#212631] bg-[#141820]/90 px-4 transition-all duration-200 hover:border-[#384050] hover:bg-[#1a202c]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[#9ca3af] transition-colors group-hover:text-white group-hover:bg-[#eb5e28]/20">
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="font-medium text-[13.5px] text-[#d1d5db] group-hover:text-white">
+                        {team.title}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="size-3.5 text-[#6b7280] transition-transform group-hover:text-[#eb5e28] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom Card */}
+          <div className="mt-12 max-w-[760px] mx-auto">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeEngine.id}
+                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-start gap-4 rounded-2xl border border-[#262c38] bg-[#12151c]/90 p-5 sm:p-6 backdrop-blur-md shadow-lg text-left"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eb5e28]/15 border border-[#eb5e28]/30 text-[#eb5e28]">
+                  <activeEngine.icon className="size-5" />
                 </div>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-white/60">
-                  {active.desc}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                    <span className="font-mono text-[10px] font-bold text-[#eb5e28] bg-[#eb5e28]/15 px-2 py-0.5 rounded">
+                      {activeEngine.code}
+                    </span>
+                    <b
+                      style={{ fontFamily: "Sora, sans-serif" }}
+                      className="text-[14.5px] font-semibold text-white tracking-tight"
+                    >
+                      {activeEngine.name}
+                    </b>
+                  </div>
+                  <p className="text-[13px] leading-relaxed text-[#9ca3af]">
+                    {activeEngine.description}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
