@@ -125,7 +125,7 @@ export default function PlatformOverview() {
   const [selectedLayer, setSelectedLayer] = useState(PLATFORM_LAYERS[1]); // Default to Documents / Intelligence
 
   return (
-    <section className="relative overflow-hidden bg-gov-background py-16 lg:py-24 border-t border-gov-border/60">
+    <section className="relative overflow-hidden bg-white py-16 lg:py-24 border-t border-gov-border/60">
       {/* Ambient Radial Background Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
