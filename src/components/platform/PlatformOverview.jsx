@@ -1,387 +1,492 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  ArrowRight,
-  Building2,
-  ChevronRight,
-  Cpu,
   FileText,
-  Key,
+  Megaphone,
+  ClipboardList,
+  Landmark,
+  UserCheck,
+  Building2,
+  ShieldCheck,
+  Headphones,
+  ArrowUpRight,
+  Terminal,
+  Cpu,
+  Layers,
   Sparkles,
 } from "lucide-react";
 
-const PLATFORM_LAYERS = [
+const SOURCES = [
+  { id: "policies", title: "Policies", icon: FileText },
+  { id: "circulars", title: "Circulars", icon: Megaphone },
+  { id: "procedures", title: "Procedures", icon: ClipboardList },
+  { id: "regulatory", title: "Regulatory notices", icon: Landmark },
+];
+
+const TEAMS = [
+  { id: "creditofficers", title: "Credit officers", icon: UserCheck },
+  { id: "branchmanagers", title: "Branch managers", icon: Building2 },
+  { id: "compliance", title: "Compliance", icon: ShieldCheck },
+  { id: "operations", title: "Operations", icon: Headphones },
+];
+
+const ENGINES = [
   {
-    id: "organization",
-    number: "01",
-    label: "Organization",
-    subtitle: "Banks, branches & credit teams",
-    summary:
-      "Model your bank exactly as it runs — head office, branches, departments and roles.",
-    icon: Building2,
-    badge: "Multi-Entity",
+    id: "dii",
+    code: "DII",
+    action: "Ingest",
+    position: "top",
+    name: "Document Intelligence Ingestion",
     description:
-      "Hierarchical banking structure supporting scheduled commercial banks, regional offices, and branch teller networks with granular zone and role scoping.",
-    visual: {
-      title: "Organizational Hierarchy Scoping",
-      badgeText: "Enterprise Topology",
-      kpis: [
-        { label: "Branch Scopes", val: "1,200+ Branches" },
-        { label: "Role Tiers", val: "8 Distinct Roles" },
-        { label: "Access Control", val: "RBAC & ABAC" },
-      ],
-      sample: {
-        header: "ACTIVE TENANT HIERARCHY",
-        item1: "Scheduled Commercial Bank · Tier-1 National",
-        item2: "Regional Office · Western Zone Credit Desk",
-        item3: "Branch Unit #0412 · Retail & MSME Desk",
-      },
-    },
+      "Ingests scanned PDFs, circulars, and internal manuals. Reconstructs complex tables, extracts nested legal clauses, and indexes document hierarchies.",
+    icon: Layers,
   },
   {
-    id: "documents",
-    number: "02",
-    label: "Documents",
-    subtitle: "Versioned, approved library",
-    summary:
-      "Every circular, manual and SOP in one versioned, approved library.",
-    icon: FileText,
-    badge: "Continuous Sync",
+    id: "dgk",
+    code: "DGK",
+    action: "Ground",
+    position: "right",
+    name: "Deterministic Grounding Kernel",
     description:
-      "Ingests RBI Master Directions, circular revisions, credit manuals, and branch SOPs into a single version-controlled, clause-indexed repository.",
-    visual: {
-      title: "Document Ingestion & Indexing Engine",
-      badgeText: "Continuous Sync",
-      kpis: [
-        { label: "Active Directives", val: "4,820+ Circulars" },
-        { label: "Indexed Clauses", val: "148,000+ Segments" },
-        { label: "Delta Scan", val: "Automated Revision" },
-      ],
-      sample: {
-        header: "INGESTED POLICY STREAMS",
-        item1: "RBI Master Direction - Housing Finance (Updated 2026)",
-        item2: "Master Circular - Priority Sector Lending (PSL Norms)",
-        item3: "Internal SOP - Branch Deceased Claims & Locker Access",
-      },
-    },
-  },
-  {
-    id: "intelligence",
-    number: "03",
-    label: "Intelligence",
-    subtitle: "Direct, grounded answers",
-    summary:
-      "Direct answers grounded in exact clauses — no guesswork, no drift.",
+      "Binds every answer to an exact clause and section number. If the clause isn't in your verified repository, Governix doesn't answer.",
     icon: Sparkles,
-    badge: "Zero Drift",
-    description:
-      "Deterministic search engine that matches banker queries to exact regulatory clauses, stripping hallucinations and generating instant answers.",
-    visual: {
-      title: "Deterministic Grounding Kernel",
-      badgeText: "< 140ms Latency",
-      kpis: [
-        { label: "Grounding Accuracy", val: "99.98%" },
-        { label: "Retrieval Latency", val: "138ms Avg" },
-        { label: "Hallucination Rate", val: "0.00% Locked" },
-      ],
-      sample: {
-        header: "CLAUSE-LEVEL GROUNDING TRACE",
-        item1: "Query: Maximum LTV for home loan > ₹75 Lakhs",
-        item2: "Attributed Clause: Section 4.2(b) Loan-to-Value Limit",
-        item3: "Output: Strict 75% cap with 25% verified equity margin",
-      },
-    },
   },
   {
-    id: "access",
-    number: "04",
-    label: "Access",
-    subtitle: "Role-aware visibility & audit",
-    summary:
-      "Role-aware visibility with an immutable audit trail on every answer.",
-    icon: Key,
-    badge: "100% Audit-Ready",
+    id: "crs",
+    code: "CRS",
+    action: "Monitor",
+    position: "bottom",
+    name: "Continuous Regulatory Sentinel",
     description:
-      "Immutable cryptographic audit trails, role-based visibility shields, and full compliance with the RBI Cyber Security Framework and DPDP Act 2023.",
-    visual: {
-      title: "Sovereign Access & Cryptographic Ledger",
-      badgeText: "RBI Cyber Aligned",
-      kpis: [
-        { label: "Audit Ledger", val: "Immutable SHA-256" },
-        { label: "Data Sovereign", val: "Air-Gapped / VPC" },
-        { label: "Model Training", val: "Zero Data Retention" },
-      ],
-      sample: {
-        header: "VERIFIED TAMPER-PROOF RECORD",
-        item1: "User: Underwriter UID #8841 · Branch Credit Desk",
-        item2: "Consulted Policy: RBI Housing Finance Section 4.2(b)",
-        item3: "Audit Hash: 0x8f4a...71 · Timestamped 10:42:18 IST",
-      },
-    },
+      "Monitors daily regulator updates from RBI, SEBI, and FEMA. Detects policy deltas between historical and updated circulars before drift occurs.",
+    icon: Terminal,
+  },
+  {
+    id: "fbg",
+    code: "FBG",
+    action: "Deliver",
+    position: "left",
+    name: "Frontline Banker Gateway",
+    description:
+      "Delivers instant, verified answers and clause citations directly to credit underwriters, tellers, and branch teams inside everyday banking workflows.",
+    icon: Cpu,
   },
 ];
 
 export default function PlatformOverview() {
-  const [selectedLayer, setSelectedLayer] = useState(PLATFORM_LAYERS[1]); // Default to Documents / Intelligence
+  const [activeEngineId, setActiveEngineId] = useState("dgk");
+  const activeEngine =
+    ENGINES.find((e) => e.id === activeEngineId) || ENGINES[1];
 
   return (
-    <section className="relative overflow-hidden bg-gov-background py-16 lg:py-24 border-t border-gov-border/60">
-      {/* Ambient Radial Background Glow */}
+    <section className="relative overflow-hidden bg-[#0c0e12] py-20 lg:py-28 text-white select-none">
+      {/* Background Ambient Glow & Grid */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(235,94,40,0.07),transparent_70%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-1/4 right-0 h-[400px] w-[400px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(235,94,40,0.06),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:48px_48px]"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
+      <div className="relative mx-auto w-[min(calc(100%_-_40px),1340px)] px-2 sm:px-4">
         {/* ============================================================== */}
-        {/* SECTION HEADER: Clean, Typographic & Contextual with Animations */}
+        {/* SECTION HEADER: Text Animations & Typography                  */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 items-end gap-5 text-left lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            {/* Animated Eyebrow Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase"
-            >
-              <motion.span
-                animate={{ scale: [1, 1.35, 1], opacity: [0.8, 1, 0.8] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 2,
-                  ease: "easeInOut",
-                }}
-                className="size-1.5 rounded-full bg-gov-accent"
-              />
-              <span>Platform Overview</span>
-            </motion.div>
-
-            {/* Animated Headline */}
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+        <div className="mx-auto max-w-[860px] text-center">
+          {/* Eyebrow with Pulsing Orange Dot */}
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#eb5e28] uppercase"
+          >
+            <motion.span
+              animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }}
               transition={{
-                duration: 0.65,
-                delay: 0.1,
+                repeat: Infinity,
+                duration: 2.2,
+                ease: "easeInOut",
+              }}
+              className="size-1.5 rounded-full bg-[#eb5e28] shadow-[0_0_8px_#eb5e28]"
+            />
+            <span>HOW IT WORKS</span>
+          </motion.div>
+
+          {/* Masked Slide-up Headline Animation */}
+          <div className="mt-3.5 overflow-hidden">
+            <motion.h2
+              initial={{ y: "100%", opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.75,
+                delay: 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 500,
-                letterSpacing: "-1.1px",
-                color: "#17181a",
+                letterSpacing: "-1.3px",
               }}
-              className="mt-3.5 text-[30px] sm:text-[40px] lg:text-[46px] leading-[38px] sm:leading-[48px] lg:leading-[54px]"
+              className="text-[32px] sm:text-[46px] lg:text-[54px] font-semibold leading-[1.12] text-white"
             >
-              One Platform for Every Piece of{" "}
-              <span className="text-gov-accent">Banking Knowledge.</span>
+              From scattered files to trusted answers.
             </motion.h2>
           </div>
 
-          {/* Animated Description Paragraph */}
+          {/* Subtitle Fade Animation */}
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: "easeOut" }}
-            className="font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[520px] lg:col-span-5 lg:justify-self-end lg:pb-1.5"
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.22, ease: "easeOut" }}
+            className="mx-auto mt-4 max-w-[700px] text-[15px] sm:text-[16px] leading-relaxed text-[#9ca3af]"
           >
-            Governix connects your organization, institutional documents,
-            deterministic intelligence, and role-based access into a single
-            unified operating environment — with approvals and auditability
-            built into every layer.
+            Your documents go in. Four proprietary engines check, version and
+            protect them. Your teams get the right answer — and nothing they
+            shouldn't see.
           </motion.p>
         </div>
 
         {/* ============================================================== */}
-        {/* INTERACTIVE CENTRALIZED DECK (Referenced 4-Layer UI Architecture) */}
+        {/* INTERACTIVE KNOWLEDGE HUB & ORBIT ENGINE ARCHITECTURE           */}
         {/* ============================================================== */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* LEFT: 4 selectable layers with Staggered Entrance Animation */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-2">
-            {PLATFORM_LAYERS.map((layer, index) => {
-              const Icon = layer.icon;
-              const isSelected = selectedLayer.id === layer.id;
+        <div className="relative mt-14 lg:mt-20">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-0">
+            {/* ==================== LEFT: YOUR SOURCES ==================== */}
+            <div className="lg:col-span-3 flex flex-col items-center lg:items-end space-y-3 z-10">
+              <motion.span
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+                className="font-mono text-[10.5px] font-semibold tracking-wider text-[#6b7280] uppercase mb-1 block self-center lg:self-end"
+              >
+                YOUR SOURCES
+              </motion.span>
 
-              return (
-                <motion.button
-                  key={layer.id}
-                  type="button"
-                  initial={{ opacity: 0, x: -24 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
+              {SOURCES.map((source, index) => {
+                const Icon = source.icon;
+                return (
+                  <motion.div
+                    key={source.id}
+                    initial={{ opacity: 0, x: -35 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.12 + index * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={{ x: 3 }}
+                    className="group relative flex w-full max-w-[270px] items-center gap-3.5 rounded-xl border border-[#212631] bg-[#141820]/90 px-4 py-3.5 transition-all duration-200 hover:border-[#384050] hover:bg-[#1a202c]"
+                  >
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[#9ca3af] transition-colors group-hover:text-white group-hover:bg-[#eb5e28]/20">
+                      <Icon className="size-4" />
+                    </span>
+                    <span className="font-medium text-[13.5px] text-[#d1d5db] group-hover:text-white">
+                      {source.title}
+                    </span>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* ==================== CENTER: 4-ENGINE ORBIT HUB ==================== */}
+            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[360px] sm:min-h-[440px]">
+              {/* Outer Orbit Path */}
+              <div className="absolute size-[290px] sm:size-[360px] rounded-full border border-dashed border-[#242935] pointer-events-none" />
+
+              {/* Dynamic SVG Connection Splines (Desktop) */}
+              <svg
+                className="absolute inset-0 size-full pointer-events-none hidden lg:block overflow-visible"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="streamGradLeft"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stopColor="#eb5e28" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="#eb5e28" stopOpacity="0.8" />
+                  </linearGradient>
+                  <linearGradient
+                    id="streamGradRight"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stopColor="#eb5e28" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="#eb5e28" stopOpacity="0.1" />
+                  </linearGradient>
+                </defs>
+
+                {/* Left Stream lines (Sources converging to FBG Deliver) */}
+                <path
+                  d="M 12 85 C 80 85, 120 210, 195 220"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 12 140 C 80 140, 120 215, 195 220"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 12 195 C 80 195, 120 220, 195 220"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 12 250 C 80 250, 120 225, 195 220"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+
+                {/* Animated Light Flow Left */}
+                <motion.path
+                  d="M 12 140 C 80 140, 120 215, 195 220"
+                  fill="none"
+                  stroke="url(#streamGradLeft)"
+                  strokeWidth="2"
+                  strokeDasharray="16 140"
+                  animate={{ strokeDashoffset: [-160, 0] }}
                   transition={{
-                    duration: 0.5,
-                    delay: 0.1 + index * 0.08,
-                    ease: [0.16, 1, 0.3, 1],
+                    repeat: Infinity,
+                    duration: 2.4,
+                    ease: "linear",
                   }}
-                  whileHover={{ x: 3 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => setSelectedLayer(layer)}
-                  aria-pressed={isSelected}
-                  className={`group relative w-full overflow-hidden rounded-2xl border px-5 py-5 text-left transition-all duration-200 cursor-pointer sm:px-6 ${
-                    isSelected
-                      ? "border-gov-border bg-[#f6f7f9] shadow-xs"
-                      : "border-transparent bg-transparent hover:border-gov-border/70 hover:bg-[#f6f7f9]/60"
-                  }`}
-                >
-                  {/* Left accent bar with spring animation */}
-                  <span
-                    className={`absolute left-0 top-1/2 h-[calc(100%-24px)] w-1 -translate-y-1/2 rounded-r-full bg-gov-accent transition-all duration-300 ${
-                      isSelected
-                        ? "opacity-100 scale-y-100"
-                        : "opacity-0 scale-y-50"
-                    }`}
-                    aria-hidden="true"
-                  />
+                />
 
-                  <div className="flex items-center gap-4">
+                {/* Right Stream lines (DGK Ground branching to Teams) */}
+                <path
+                  d="M 465 220 C 530 220, 570 85, 650 85"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 465 220 C 530 220, 570 140, 650 140"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 465 220 C 530 220, 570 195, 650 195"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <path
+                  d="M 465 220 C 530 220, 570 250, 650 250"
+                  fill="none"
+                  stroke="#252b37"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+
+                {/* Animated Light Flow Right */}
+                <motion.path
+                  d="M 465 220 C 530 220, 570 140, 650 140"
+                  fill="none"
+                  stroke="url(#streamGradRight)"
+                  strokeWidth="2"
+                  strokeDasharray="16 140"
+                  animate={{ strokeDashoffset: [0, -160] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 2.4,
+                    ease: "linear",
+                  }}
+                />
+              </svg>
+
+              {/* "Files" label on left flow */}
+              <span className="hidden lg:block absolute left-[18%] top-[48%] -translate-y-1/2 text-[10px] font-mono text-[#6b7280]">
+                Files
+              </span>
+
+              {/* "Answers" label on right flow */}
+              <span className="hidden lg:block absolute right-[17%] top-[48%] -translate-y-1/2 text-[10px] font-mono text-[#6b7280]">
+                Answers
+              </span>
+
+              {/* Central Core: Governix Hub */}
+              <motion.div
+                initial={{ scale: 0.85, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 flex size-[120px] sm:size-[136px] flex-col items-center justify-center rounded-2xl border border-[#2b313f] bg-gradient-to-b from-[#191d26] via-[#13161e] to-[#0e1016] shadow-[0_0_45px_rgba(235,94,40,0.14)]"
+              >
+                {/* Governix 4-bar logo */}
+                <div className="flex items-end gap-1 mb-2">
+                  <span className="h-3.5 w-1 rounded-[1.5px] bg-[#d05322]" />
+                  <span className="h-6 w-1 rounded-[1.5px] bg-[#eb5e28]" />
+                  <span className="h-4.5 w-1 rounded-[1.5px] bg-[#ff733b]" />
+                  <span className="h-5.5 w-1 rounded-[1.5px] bg-[#eb5e28]" />
+                </div>
+                <span
+                  style={{ fontFamily: "Sora, sans-serif" }}
+                  className="text-[14px] font-semibold text-white tracking-wide"
+                >
+                  Governix
+                </span>
+              </motion.div>
+
+              {/* ========================================================== */}
+              {/* 4 PROPRIETARY ENGINE PILLS ON THE ORBIT                    */}
+              {/* ========================================================== */}
+              {ENGINES.map((engine) => {
+                const isActive = activeEngineId === engine.id;
+
+                // Positioning on orbit
+                let posClass = "";
+                if (engine.position === "top")
+                  posClass =
+                    "top-[10px] sm:top-[22px] left-1/2 -translate-x-1/2";
+                if (engine.position === "bottom")
+                  posClass =
+                    "bottom-[10px] sm:bottom-[22px] left-1/2 -translate-x-1/2";
+                if (engine.position === "left")
+                  posClass =
+                    "left-[14px] sm:left-[26px] top-1/2 -translate-y-1/2";
+                if (engine.position === "right")
+                  posClass =
+                    "right-[14px] sm:right-[26px] top-1/2 -translate-y-1/2";
+
+                return (
+                  <motion.button
+                    key={engine.id}
+                    type="button"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    whileHover={{ scale: 1.06 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => setActiveEngineId(engine.id)}
+                    className={`absolute z-20 flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all duration-300 cursor-pointer ${posClass} ${
+                      isActive
+                        ? "border-[#eb5e28] bg-[#eb5e28] text-white shadow-[0_0_24px_rgba(235,94,40,0.55)]"
+                        : "border-[#2c3240] bg-[#12161f] text-[#d1d5db] hover:border-[#424b5d] hover:text-white"
+                    }`}
+                  >
                     <span
-                      className={`flex size-12 shrink-0 items-center justify-center rounded-xl transition-all duration-200 ${
-                        isSelected
-                          ? "bg-gov-accent text-white shadow-xs scale-105"
-                          : "bg-gov-accent/10 text-gov-accent group-hover:scale-105"
+                      className={`font-mono text-[9.5px] font-bold px-1.5 py-0.5 rounded ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-white/5 text-[#9ca3af]"
                       }`}
                     >
-                      <Icon className="size-5" />
+                      {engine.code}
                     </span>
+                    <span>{engine.action}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
 
-                    <div className="min-w-0 flex-1">
-                      <b
-                        style={{ fontFamily: "Sora, sans-serif" }}
-                        className="block text-[16px] font-semibold leading-tight text-gov-text"
-                      >
-                        {layer.label}
-                      </b>
-                      <span className="mt-1.5 block text-[13.5px] leading-relaxed text-gov-secondary">
-                        {layer.summary}
+            {/* ==================== RIGHT: YOUR TEAMS ==================== */}
+            <div className="lg:col-span-3 flex flex-col items-center lg:items-start space-y-3 z-10">
+              <motion.span
+                initial={{ opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+                className="font-mono text-[10.5px] font-semibold tracking-wider text-[#6b7280] uppercase mb-1 block self-center lg:self-start"
+              >
+                YOUR TEAMS
+              </motion.span>
+
+              {TEAMS.map((team, index) => {
+                const Icon = team.icon;
+                return (
+                  <motion.div
+                    key={team.id}
+                    initial={{ opacity: 0, x: 35 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.12 + index * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={{ x: -3 }}
+                    className="group relative flex w-full max-w-[270px] items-center justify-between rounded-xl border border-[#212631] bg-[#141820]/90 px-4 py-3.5 transition-all duration-200 hover:border-[#384050] hover:bg-[#1a202c]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-[#9ca3af] transition-colors group-hover:text-white group-hover:bg-[#eb5e28]/20">
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="font-medium text-[13.5px] text-[#d1d5db] group-hover:text-white">
+                        {team.title}
                       </span>
                     </div>
 
-                    <ArrowRight
-                      className={`size-4 shrink-0 text-gov-accent transition-all duration-200 ${
-                        isSelected
-                          ? "translate-x-0 opacity-100"
-                          : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-60"
-                      }`}
-                    />
-                  </div>
-                </motion.button>
-              );
-            })}
+                    <ArrowUpRight className="size-3.5 text-[#6b7280] transition-transform group-hover:text-[#eb5e28] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* RIGHT: Live Visual Architecture Inspector Card with Load Entrance Animation */}
-          <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{
-              duration: 0.65,
-              delay: 0.25,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="lg:col-span-7 rounded-2xl border border-gov-border bg-gov-surface p-6 sm:p-7 flex flex-col justify-between shadow-xs relative overflow-hidden"
-          >
-            {/* Visual Top Bar */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-gov-border/70">
-              <div className="flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-gov-accent/10 text-gov-accent">
-                  <Cpu className="size-3.5" />
-                </span>
-                <div>
-                  <b className="text-[12.5px] font-semibold text-gov-text block leading-tight">
-                    {selectedLayer.visual.title}
-                  </b>
-                  <span className="text-[10px] font-mono text-gov-muted block">
-                    Governix Operating System · Layer {selectedLayer.number}{" "}
-                    Active
-                  </span>
-                </div>
-              </div>
-
-              <span className="font-mono text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-semibold">
-                {selectedLayer.visual.badgeText}
-              </span>
-            </div>
-
-            {/* Central Animated Spec View */}
+          {/* ============================================================== */}
+          {/* BOTTOM DYNAMIC ENGINE EXPLANATION CARD (Active Engine)         */}
+          {/* ============================================================== */}
+          <div className="mt-12 max-w-[780px] mx-auto">
             <AnimatePresence mode="wait">
               <motion.div
-                key={selectedLayer.id}
-                initial={{ opacity: 0, y: 12, filter: "blur(2px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -10, filter: "blur(2px)" }}
-                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="my-5 space-y-4 text-left"
+                key={activeEngine.id}
+                initial={{ opacity: 0, y: 15, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-start gap-4 rounded-2xl border border-[#262c38] bg-[#12151c]/90 p-5 sm:p-6 backdrop-blur-md shadow-lg"
               >
-                {/* Layer Description */}
-                <p className="text-[13px] text-gov-secondary leading-relaxed">
-                  {selectedLayer.description}
-                </p>
-
-                {/* KPI Metrics Strip */}
-                <div className="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-gov-background border border-gov-border/70">
-                  {selectedLayer.visual.kpis.map((kpi, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.08 * idx, duration: 0.3 }}
-                      className="text-left"
-                    >
-                      <span className="text-[9.5px] font-mono uppercase text-gov-muted block">
-                        {kpi.label}
-                      </span>
-                      <b className="text-[12px] sm:text-[13px] font-mono font-semibold text-gov-text block mt-0.5">
-                        {kpi.val}
-                      </b>
-                    </motion.div>
-                  ))}
+                {/* Engine Icon */}
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eb5e28]/15 border border-[#eb5e28]/30 text-[#eb5e28]">
+                  <activeEngine.icon className="size-5" />
                 </div>
 
-                {/* Sample Live Telemetry Feed */}
-                <div className="p-3.5 rounded-xl border border-gov-border/80 bg-gov-soft/40 space-y-1.5 font-mono text-[11px]">
-                  <span className="text-[10px] font-bold text-gov-muted tracking-wider block">
-                    {selectedLayer.visual.sample.header}
-                  </span>
-                  <div className="flex items-center gap-2 text-gov-text">
-                    <span className="size-1 rounded-full bg-gov-accent shrink-0 animate-pulse" />
-                    <span className="truncate">
-                      {selectedLayer.visual.sample.item1}
+                {/* Details */}
+                <div className="min-w-0 flex-1 text-left">
+                  <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                    <span className="font-mono text-[10px] font-bold text-[#eb5e28] bg-[#eb5e28]/15 px-2 py-0.5 rounded">
+                      {activeEngine.code}
                     </span>
+                    <b
+                      style={{ fontFamily: "Sora, sans-serif" }}
+                      className="text-[14px] sm:text-[15px] font-semibold text-white tracking-tight"
+                    >
+                      {activeEngine.name}
+                    </b>
                   </div>
-                  <div className="flex items-center gap-2 text-gov-secondary">
-                    <span className="size-1 rounded-full bg-emerald-500 shrink-0" />
-                    <span className="truncate">
-                      {selectedLayer.visual.sample.item2}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-gov-muted">
-                    <span className="size-1 rounded-full bg-gov-border shrink-0" />
-                    <span className="truncate">
-                      {selectedLayer.visual.sample.item3}
-                    </span>
-                  </div>
+
+                  <p className="text-[13px] sm:text-[13.5px] leading-relaxed text-[#9ca3af]">
+                    {activeEngine.description}
+                  </p>
                 </div>
               </motion.div>
             </AnimatePresence>
-
-            {/* Visual Footer (Governed End-to-End Status) */}
-            <div className="pt-3 border-t border-gov-border/60 flex items-center justify-between text-[11px] font-mono text-gov-muted">
-              <span>GOVERNED END-TO-END</span>
-              <span className="text-gov-accent font-semibold flex items-center gap-1">
-                Deterministic Policy Flow <ChevronRight className="size-3" />
-              </span>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
