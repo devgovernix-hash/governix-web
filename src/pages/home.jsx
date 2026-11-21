@@ -2,10 +2,8 @@ import React, { useState } from "react";
 import HeroSection from "../components/home/HeroSection";
 import BankMarquee from "../components/home/BankMarquee";
 import PlatformSection from "../components/home/PlatformSection";
-import OrganizationSection from "../components/home/OrganizationSection";
 import DocumentsSection from "../components/home/DocumentsSection";
 import WorkflowSection from "../components/home/WorkflowSection";
-import IntelligenceSection from "../components/home/IntelligenceSection";
 import AccessSection from "../components/home/AccessSection";
 import CapabilitiesSection from "../components/home/CapabilitiesSection";
 import UseCasesSection from "../components/home/UseCasesSection";
@@ -20,10 +18,8 @@ function Home() {
       <HeroSection />
       <BankMarquee />
       <PlatformSection />
-      <OrganizationSection />
       <WorkflowSection />
       <DocumentsSection />
-      {/* <IntelligenceSection /> */}
       <AccessSection />
       <CapabilitiesSection />
       <UseCasesSection
