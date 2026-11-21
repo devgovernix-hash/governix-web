@@ -11,90 +11,121 @@ const STEPS = [
   {
     week: "WEEK 1",
     title: "Map your structure",
-    description: "Set up your bank, branches, departments and roles.",
+    description:
+      "Set up bank hierarchy, regional zones, branch networks, and role tiers.",
     icon: Building2,
     isFinal: false,
   },
   {
     week: "WEEK 2",
     title: "Bring in documents",
-    description: "Upload policies and procedures, then route them for approval.",
+    description:
+      "Ingest RBI Master Directions, credit manuals, and SOPs with version parsing.",
     icon: FolderClosed,
     isFinal: false,
   },
   {
     week: "WEEK 3",
     title: "Assign access",
-    description: "Connect each role to the knowledge it should see.",
+    description:
+      "Configure role-based visibility shields, audit ledgers, and approvals.",
     icon: KeyRound,
     isFinal: false,
   },
   {
     week: "WEEK 4",
     title: "Go live",
-    description: "Teams start asking questions and getting cited answers.",
+    description:
+      "Branch tellers and underwriters query policies with instant clause attribution.",
     icon: Rocket,
     isFinal: true,
   },
+];
+
+const TITLE_WORDS = [
+  "Live",
+  "in",
+  "four",
+  "weeks,",
+  "not",
+  "four",
+  "quarters.",
 ];
 
 export default function PlatformGettingStarted() {
   return (
     <section className="relative overflow-hidden bg-white py-20 lg:py-28 border-t border-gov-border/60">
       <div className="relative mx-auto w-[min(calc(100%_-_40px),1340px)] px-2 sm:px-4">
-        
         {/* ============================================================== */}
-        {/* SECTION HEADER: Centered Title & Animated Eyebrow              */}
+        {/* SECTION HEADER: Perfectly Centered Eyebrow, Title & Description */}
         {/* ============================================================== */}
-        <div className="mx-auto max-w-[760px] text-center">
+        <div className="mx-auto max-w-[800px] flex flex-col items-center justify-center text-center">
           {/* Eyebrow */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#eb5e28] uppercase"
+            className="inline-flex items-center justify-center gap-2 text-[11px] font-mono font-bold tracking-widest text-[#eb5e28] uppercase"
           >
             <motion.span
               animate={{ scale: [1, 1.35, 1], opacity: [0.8, 1, 0.8] }}
-              transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+              transition={{
+                repeat: Infinity,
+                duration: 2.2,
+                ease: "easeInOut",
+              }}
               className="size-1.5 rounded-full bg-[#eb5e28] shadow-[0_0_8px_#eb5e28]"
             />
             <span>GETTING STARTED</span>
           </motion.div>
 
-          {/* Masked Slide-up Headline */}
-          <div className="mt-4 overflow-hidden">
-            <motion.h2
-              initial={{ y: "100%", opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                fontFamily: "Sora, sans-serif",
-                letterSpacing: "-1.3px",
-                color: "#17181a",
-              }}
-              className="text-[32px] sm:text-[44px] lg:text-[52px] font-semibold leading-[1.14]"
-            >
-              Live in four weeks, not four quarters.
-            </motion.h2>
-          </div>
-        </div>
+          {/* Animated Headline */}
+          <motion.h2
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.7,
+              delay: 0.1,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{
+              fontFamily: "Sora, sans-serif",
+              fontWeight: 500,
+              letterSpacing: "-1.2px",
+              color: "#17181a",
+            }}
+            className="mt-4 text-[32px] sm:text-[44px] lg:text-[48px] leading-[40px] sm:leading-[52px] lg:leading-[56px] text-center max-w-[840px] mx-auto"
+          >
+            Live in four weeks, not four quarters.
+          </motion.h2>
 
-        {/* ============================================================== */}
-        {/* 4-WEEK PROGRESS TIMELINE                                       */}
-        {/* ============================================================== */}
-        <div className="relative mt-16 lg:mt-24">
-          
-          {/* Connecting Track Line (Desktop Horizontal) */}
+          {/* Governix Platform Context Description */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.25, ease: "easeOut" }}
+            className="mt-4 text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[620px] mx-auto text-center"
+          >
+            Turnkey deployment tailored to your bank's sovereign infrastructure.
+            Accelerate institutional intelligence rollout with zero operational
+            downtime.
+          </motion.p>
+        </div>
+        <div className="relative mt-16 lg:mt-22">
           <div className="hidden lg:block absolute top-[28px] left-[12%] right-[12%] h-[1.5px] bg-[#e5e7eb] z-0">
             {/* Active colored segment connecting Week 3 to Week 4 */}
             <motion.div
               initial={{ width: 0 }}
               whileInView={{ width: "33%" }}
               viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 0.9,
+                delay: 0.5,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className="absolute right-0 top-0 h-full bg-[#eb5e28]"
             />
           </div>
@@ -145,14 +176,13 @@ export default function PlatformGettingStarted() {
                   </h3>
 
                   {/* Description */}
-                  <p className="mt-2 max-w-[240px] text-[13.5px] leading-relaxed text-[#6b7280]">
+                  <p className="mt-2 max-w-[240px] text-[13px] leading-relaxed text-[#6b7280]">
                     {step.description}
                   </p>
                 </motion.div>
               );
             })}
           </div>
-
         </div>
       </div>
     </section>
