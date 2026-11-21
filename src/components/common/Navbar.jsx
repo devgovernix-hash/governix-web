@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Platform", href: "/platform" },
-  { label: "Solutions", href: "/#solutions" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Features", href: "/#features" },
   { label: "Security", href: "/#use-cases" },
 ];

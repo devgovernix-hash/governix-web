@@ -30,6 +30,7 @@ function Footer({ setActiveUseCase }) {
           </div>
           <div className="footer-column">
             <span>BANKING SOLUTIONS</span>
+            <Link to="/solutions">Overview</Link>
             <Link to="/#use-cases" onClick={() => setActiveUseCase?.(0)}>
               Banking policies
             </Link>

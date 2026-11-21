@@ -19,3 +19,11 @@ dist-ssr
 .DS_Store
 *.suo
 *.sw?
+
+build/
+coverage/
+.next/
+.cache/
+.vite/
+.turbo/
+.git/
