@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,7 +12,13 @@ import {
   Sparkles,
 } from "lucide-react";
 import SectionIntro from "@/components/common/SectionIntro";
-import { motion, AnimatePresence } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  useInView,
+  useScroll,
+  useMotionValueEvent,
+} from "motion/react";
 
 // The 4 Enterprise Security & Data Protection topics requested by user
 export const securityUseCases = [
@@ -76,18 +82,94 @@ export const securityUseCases = [
 
 function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
   const [internalActiveCase, setInternalActiveCase] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [progressPercent, setProgressPercent] = useState(0);
+  const containerRef = useRef(null);
+  const stickyRef = useRef(null);
+  const isManualInteracting = useRef(false);
+  const lastScrollTime = useRef(0);
+  const manualTimeoutRef = useRef(null);
 
   const activeIndex =
     typeof activeUseCase === "number" && setActiveUseCase
       ? activeUseCase % securityUseCases.length
       : internalActiveCase;
 
-  const handleSelectCase = (index) => {
+  const handleSelectCase = (index, dir = 1) => {
+    setDirection(dir);
     if (setActiveUseCase) {
       setActiveUseCase(index);
     } else {
       setInternalActiveCase(index);
     }
+  };
+
+  // Scroll-linked progress: Tracks scroll through the section to automatically change topics on scroll
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  const isInView = useInView(stickyRef, { amount: 0.2 });
+
+  // When user is scrolling down, automatically change the active topic based on scroll position
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    lastScrollTime.current = Date.now();
+    if (isManualInteracting.current) return;
+
+    // Latest goes from 0.0 to 1.0 through the 4 topics
+    const clamped = Math.max(0, Math.min(0.999, latest));
+    const targetIndex = Math.floor(clamped * securityUseCases.length);
+
+    if (targetIndex !== activeIndex) {
+      handleSelectCase(targetIndex, targetIndex > activeIndex ? 1 : -1);
+    }
+  });
+
+  // Auto-scroll / auto-cycle timer: when stationary in view, smoothly advance to next topic every 3.5s
+  useEffect(() => {
+    if (!isInView) return;
+
+    const intervalTime = 3500;
+    const stepTime = 50;
+    let elapsed = 0;
+
+    const timer = setInterval(() => {
+      // If user recently scrolled (< 1200ms ago) or manually clicked, pause timer tick
+      if (
+        isManualInteracting.current ||
+        Date.now() - lastScrollTime.current < 1200
+      ) {
+        elapsed = 0;
+        setProgressPercent(0);
+        return;
+      }
+
+      elapsed += stepTime;
+      const pct = Math.min(100, (elapsed / intervalTime) * 100);
+      setProgressPercent(pct);
+
+      if (elapsed >= intervalTime) {
+        elapsed = 0;
+        setProgressPercent(0);
+        const nextIndex = (activeIndex + 1) % securityUseCases.length;
+        handleSelectCase(nextIndex, 1);
+      }
+    }, stepTime);
+
+    return () => clearInterval(timer);
+  }, [isInView, activeIndex]);
+
+  const onManualChange = (index) => {
+    isManualInteracting.current = true;
+    setProgressPercent(0);
+    if (manualTimeoutRef.current) clearTimeout(manualTimeoutRef.current);
+    manualTimeoutRef.current = setTimeout(() => {
+      isManualInteracting.current = false;
+    }, 1500);
+
+    const dir = index >= activeIndex ? 1 : -1;
+    handleSelectCase(index, dir);
   };
 
   const activeCase = securityUseCases[activeIndex] ?? securityUseCases[0];
@@ -96,317 +178,334 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
   return (
     <section
       id="use-cases"
-      className="use-cases-section !pt-12 md:!pt-16 !pb-14 overflow-hidden"
+      ref={containerRef}
+      className="use-cases-section relative !p-0 bg-gov-soft"
     >
-      <div className="use-cases-inner max-w-[1380px] mx-auto px-4 sm:px-6">
-        {/* Section Heading: Enterprise Security & Data Protection with Scroll Entrance */}
-        <motion.div
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+      {/* Scroll track allows smooth pinned scroll-driven progression across topics */}
+      <div className="relative h-[240vh] md:h-[280vh]">
+        {/* Sticky viewport container pins the card while scrolling down */}
+        <div
+          ref={stickyRef}
+          className="sticky top-10 md:top-14 min-h-[calc(100vh-2.5rem)] flex flex-col justify-center py-6 px-4 sm:px-6 md:px-8 overflow-hidden"
         >
-          <SectionIntro
-            className="use-cases-intro text-center"
-            eyebrow="ENTERPRISE SECURITY & DATA PROTECTION"
-            title="Enterprise Security & Data Protection"
-            description="Institutional-grade security designed for banking environments—ensuring strict data isolation, controlled access, and complete policy confidentiality."
-          />
-        </motion.div>
-
-        {/* 4 Topic Pills Bar with Animated Hover & Selection */}
-        <motion.div
-          className="use-case-pills"
-          role="tablist"
-          aria-label="Enterprise security and data protection use cases"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {securityUseCases.map((item, index) => {
-            const PillIcon = item.icon;
-            const isActive = activeIndex === index;
-            return (
-              <motion.button
-                key={item.name}
-                className={`use-case-pill${isActive ? " use-case-pill--active" : ""}`}
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleSelectCase(index)}
-                whileHover={{ y: -2, scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.18 }}
-              >
-                <PillIcon
-                  className={`size-4 shrink-0 ${isActive ? "text-gov-accent" : ""}`}
-                />
-                <span>{item.name}</span>
-              </motion.button>
-            );
-          })}
-        </motion.div>
-
-        {/* Spotlight Showcase Container with Directional Split Entrance */}
-        <motion.article
-          className="use-case-spotlight"
-          role="tabpanel"
-          initial={{ opacity: 0, y: 32, scale: 0.99 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1.0, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Left Column: Topic Details & Controls (Slides in smoothly from Left) */}
-          <motion.div
-            className="spotlight-copy"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.95,
-              delay: 0.22,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            <motion.span
-              key={`num-${activeIndex}`}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45 }}
-              className="spotlight-number"
+          <div className="use-cases-inner max-w-[1380px] mx-auto w-full">
+            {/* Section Heading: Enterprise Security & Data Protection */}
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
             >
-              0{activeIndex + 1}
-            </motion.span>
+              <SectionIntro
+                className="use-cases-intro text-center"
+                eyebrow="ENTERPRISE SECURITY & DATA PROTECTION"
+                title="Enterprise Security & Data Protection"
+                description="Institutional-grade security designed for banking environments—ensuring strict data isolation, controlled access, and complete policy confidentiality."
+              />
+            </motion.div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCase.name}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3"
-              >
-                <motion.span
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.55 }}
-                  className="spotlight-label text-gov-accent font-semibold uppercase tracking-wider text-[11px] block"
-                >
-                  {activeCase.name}
-                </motion.span>
-                <motion.h3
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.08 }}
-                  className="text-[22px] sm:text-[26px] font-semibold text-gov-text leading-tight"
-                >
-                  {activeCase.short}
-                </motion.h3>
-                <motion.p
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.16 }}
-                  className="text-[13px] sm:text-[14px] text-gov-secondary leading-relaxed"
-                >
-                  {activeCase.description}
-                </motion.p>
-              </motion.div>
-            </AnimatePresence>
-
-            <motion.a
-              className="spotlight-link inline-flex items-center gap-1.5 text-gov-accent font-semibold text-[13px] hover:opacity-85 transition-opacity mt-4 cursor-pointer"
-              href="#documents"
-              whileHover={{ x: 5 }}
-              transition={{ duration: 0.18 }}
+            {/* 4 Topic Pills Bar with Animated Gliding Highlight */}
+            <div
+              className="use-case-pills relative"
+              role="tablist"
+              aria-label="Enterprise security and data protection use cases"
             >
-              <span>Explore security architecture</span>
-              <ArrowRight className="size-3.5" />
-            </motion.a>
-
-            {/* Pagination Controls */}
-            <div className="spotlight-controls mt-6">
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.94 }}
-                aria-label="Previous security topic"
-                onClick={() =>
-                  handleSelectCase(
-                    (activeIndex + securityUseCases.length - 1) %
-                      securityUseCases.length,
-                  )
-                }
-                className="cursor-pointer hover:border-gov-accent hover:text-gov-accent transition-colors"
-              >
-                <ChevronLeft />
-              </motion.button>
-              <div className="spotlight-dots" aria-hidden="true">
-                {securityUseCases.map((item, index) => (
-                  <i
+              {securityUseCases.map((item, index) => {
+                const PillIcon = item.icon;
+                const isActive = activeIndex === index;
+                return (
+                  <button
                     key={item.name}
-                    className={`cursor-pointer ${
-                      activeIndex === index ? "spotlight-dot--active" : ""
+                    className={`use-case-pill relative overflow-hidden transition-colors ${
+                      isActive
+                        ? "!text-white !border-gov-accent font-semibold shadow-sm shadow-gov-accent/25"
+                        : "text-gov-secondary hover:text-gov-text hover:border-gov-accent"
                     }`}
-                    onClick={() => handleSelectCase(index)}
-                  />
-                ))}
-              </div>
-              <motion.button
-                whileHover={{ scale: 1.08 }}
-                whileTap={{ scale: 0.94 }}
-                aria-label="Next security topic"
-                onClick={() =>
-                  handleSelectCase((activeIndex + 1) % securityUseCases.length)
-                }
-                className="cursor-pointer hover:border-gov-accent hover:text-gov-accent transition-colors"
-              >
-                <ChevronRight />
-              </motion.button>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Layered Security Sheet Visual with Unique Cryptographic Scanner & Floating 3D Cards */}
-          <motion.div
-            className="spotlight-visual relative"
-            initial={{ opacity: 0, x: 45, scale: 0.97 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            aria-hidden="true"
-          >
-            {/* Unique Ambient 3D Floating Back Sheet */}
-            <motion.div
-              animate={{ rotate: [-6, -4, -6], y: [10, 6, 10] }}
-              transition={{
-                duration: 6.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="spotlight-sheet spotlight-sheet--back"
-            />
-
-            {/* Unique Ambient 3D Floating Mid Sheet */}
-            <motion.div
-              animate={{ rotate: [3, 5, 3], y: [4, 8, 4] }}
-              transition={{
-                duration: 5.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="spotlight-sheet spotlight-sheet--mid"
-            />
-
-            {/* Front Interactive Security Document */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCase.document}
-                initial={{ opacity: 0, scale: 0.96, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98, y: -8 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="spotlight-sheet spotlight-sheet--front relative overflow-hidden"
-              >
-                {/* Sheet Top Header */}
-                <div className="sheet-head">
-                  <motion.span
-                    className="sheet-icon"
-                    whileHover={{ scale: 1.1, rotate: -5 }}
-                    transition={{ type: "spring", stiffness: 400 }}
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => onManualChange(index)}
                   >
-                    <ActiveCaseIcon className="size-5" />
-                  </motion.span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between">
-                      <small className="text-gov-muted font-mono tracking-wider text-[9px]">
-                        GOVERNED SECURITY PROTOCOL
-                      </small>
-                      <span className="text-[8.5px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 font-semibold">
-                        {activeCase.hash}
-                      </span>
-                    </div>
-                    <b className="truncate block mt-0.5 text-gov-text font-semibold text-[13px] sm:text-[14px]">
-                      {activeCase.document}
-                    </b>
-                  </div>
+                    {/* Fluid sliding active orange backdrop */}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeSecurityPill"
+                        className="absolute inset-0 bg-gov-accent z-0"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 34,
+                        }}
+                      />
+                    )}
+
+                    <span className="relative z-10 flex items-center gap-2">
+                      <PillIcon
+                        className={`size-4 shrink-0 transition-colors ${
+                          isActive ? "!text-white" : "text-gov-accent"
+                        }`}
+                      />
+                      <span>{item.name}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Spotlight Showcase Container with Animated Scroll Transitions */}
+            <motion.article
+              className="use-case-spotlight mt-6"
+              role="tabpanel"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {/* Left Column: Topic Details & Controls */}
+              <div className="spotlight-copy">
+                {/* Topic Number with Vertical Flip Entrance */}
+                <div className="overflow-hidden h-[76px] flex items-center">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={`num-${activeIndex}`}
+                      initial={{ y: direction > 0 ? 30 : -30, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: direction > 0 ? -30 : 30, opacity: 0 }}
+                      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                      className="spotlight-number select-none"
+                    >
+                      0{activeIndex + 1}
+                    </motion.span>
+                  </AnimatePresence>
                 </div>
 
-                {/* Animated Placeholder Lines */}
-                <div className="sheet-lines">
-                  <i />
-                  <i />
-                  <i className="sheet-line--short" />
-                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeCase.name}
+                    initial={{
+                      opacity: 0,
+                      x: direction > 0 ? 28 : -28,
+                    }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{
+                      opacity: 0,
+                      x: direction > 0 ? -28 : 28,
+                    }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    className="space-y-3 min-h-[140px]"
+                  >
+                    <span className="spotlight-label text-gov-accent font-semibold uppercase tracking-wider text-[11px] block">
+                      {activeCase.name}
+                    </span>
+                    <h3 className="text-[22px] sm:text-[26px] font-semibold text-gov-text leading-tight">
+                      {activeCase.short}
+                    </h3>
+                    <p className="text-[13px] sm:text-[14px] text-gov-secondary leading-relaxed max-w-[500px]">
+                      {activeCase.description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
 
-                {/* Security Highlight Box */}
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.15 }}
-                  className="sheet-highlight"
+                <motion.a
+                  className="spotlight-link inline-flex items-center gap-1.5 text-gov-accent font-semibold text-[13px] hover:opacity-85 transition-opacity mt-4 cursor-pointer"
+                  href="#documents"
+                  whileHover={{ x: 5 }}
+                  transition={{ duration: 0.18 }}
                 >
-                  <span className="text-gov-accent font-semibold">
-                    {activeCase.section}
-                  </span>
-                  <p>{activeCase.highlight}</p>
-                </motion.div>
+                  <span>Explore security architecture</span>
+                  <ArrowRight className="size-3.5" />
+                </motion.a>
 
-                {/* Lower Placeholder Lines */}
-                <div className="sheet-lines">
-                  <i />
-                  <i className="sheet-line--short" />
+                {/* Pagination Controls */}
+                <div className="spotlight-controls mt-6 flex items-center gap-3">
+                  <motion.button
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.94 }}
+                    aria-label="Previous security topic"
+                    onClick={() =>
+                      onManualChange(
+                        (activeIndex + securityUseCases.length - 1) %
+                          securityUseCases.length
+                      )
+                    }
+                    className="cursor-pointer hover:border-gov-accent hover:text-gov-accent transition-colors"
+                  >
+                    <ChevronLeft />
+                  </motion.button>
+                  <div className="spotlight-dots" aria-hidden="true">
+                    {securityUseCases.map((item, index) => (
+                      <i
+                        key={item.name}
+                        className={`cursor-pointer transition-all ${
+                          activeIndex === index
+                            ? "spotlight-dot--active !w-6 !bg-gov-accent"
+                            : "hover:bg-gov-secondary"
+                        }`}
+                        onClick={() => onManualChange(index)}
+                      />
+                    ))}
+                  </div>
+                  <motion.button
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.94 }}
+                    aria-label="Next security topic"
+                    onClick={() =>
+                      onManualChange((activeIndex + 1) % securityUseCases.length)
+                    }
+                    className="cursor-pointer hover:border-gov-accent hover:text-gov-accent transition-colors"
+                  >
+                    <ChevronRight />
+                  </motion.button>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
 
-            {/* Dynamic Security Badge 1: Top Right (Ambient Floating + Pulsing Radar) */}
-            <motion.span
-              key={`src-${activeCase.badgeSource}`}
-              initial={{ opacity: 0, y: -10, scale: 0.9 }}
-              animate={{
-                opacity: 1,
-                y: [0, -5, 0],
-                scale: 1,
-              }}
-              transition={{
-                y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
-                opacity: { duration: 0.4 },
-              }}
-              whileHover={{ scale: 1.06 }}
-              className="spotlight-badge spotlight-badge--source cursor-default"
-            >
-              <span className="relative flex size-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
-              </span>
-              <FileCheck2 className="size-3.5 text-emerald-600" />
-              <span>{activeCase.badgeSource}</span>
-            </motion.span>
+              {/* Right Column: Layered Security Sheet Visual with Morphing Animation */}
+              <div
+                className="spotlight-visual relative"
+                aria-hidden="true"
+              >
+                {/* Unique Ambient 3D Floating Back Sheet */}
+                <motion.div
+                  animate={{ rotate: [-6, -4, -6], y: [10, 6, 10] }}
+                  transition={{
+                    duration: 6.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="spotlight-sheet spotlight-sheet--back"
+                />
 
-            {/* Dynamic Security Badge 2: Bottom Left (Ambient Floating + Pulsing Radar) */}
-            <motion.span
-              key={`role-${activeCase.badgeRole}`}
-              initial={{ opacity: 0, y: 10, scale: 0.9 }}
-              animate={{
-                opacity: 1,
-                y: [-5, 2, -5],
-                scale: 1,
-              }}
-              transition={{
-                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-                opacity: { duration: 0.4 },
-              }}
-              whileHover={{ scale: 1.06 }}
-              className="spotlight-badge spotlight-badge--role cursor-default"
-            >
-              <span className="relative flex size-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gov-accent opacity-75" />
-                <span className="relative inline-flex rounded-full size-2 bg-gov-accent" />
-              </span>
-              <LockKeyhole className="size-3.5 text-gov-accent" />
-              <span>{activeCase.badgeRole}</span>
-            </motion.span>
-          </motion.div>
-        </motion.article>
+                {/* Unique Ambient 3D Floating Mid Sheet */}
+                <motion.div
+                  animate={{ rotate: [3, 5, 3], y: [4, 8, 4] }}
+                  transition={{
+                    duration: 5.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="spotlight-sheet spotlight-sheet--mid"
+                />
+
+                {/* Front Clean Interactive Security Document */}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeCase.document}
+                    initial={{
+                      opacity: 0,
+                      scale: 0.95,
+                      y: direction > 0 ? 18 : -18,
+                    }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.97,
+                      y: direction > 0 ? -16 : 16,
+                    }}
+                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    className="spotlight-sheet spotlight-sheet--front relative overflow-hidden"
+                  >
+                    {/* Sheet Top Header */}
+                    <div className="sheet-head">
+                      <motion.span
+                        className="sheet-icon"
+                        whileHover={{ scale: 1.1, rotate: -5 }}
+                        transition={{ type: "spring", stiffness: 400 }}
+                      >
+                        <ActiveCaseIcon className="size-5" />
+                      </motion.span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between">
+                          <small className="text-gov-muted font-mono tracking-wider text-[9px]">
+                            GOVERNED SECURITY PROTOCOL
+                          </small>
+                          <span className="text-[8.5px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 font-semibold">
+                            {activeCase.hash}
+                          </span>
+                        </div>
+                        <b className="truncate block mt-0.5 text-gov-text font-semibold text-[13px] sm:text-[14px]">
+                          {activeCase.document}
+                        </b>
+                      </div>
+                    </div>
+
+                    {/* Animated Placeholder Lines */}
+                    <div className="sheet-lines">
+                      <i />
+                      <i />
+                      <i className="sheet-line--short" />
+                    </div>
+
+                    {/* Security Highlight Box */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.1 }}
+                      className="sheet-highlight"
+                    >
+                      <span className="text-gov-accent font-semibold">
+                        {activeCase.section}
+                      </span>
+                      <p>{activeCase.highlight}</p>
+                    </motion.div>
+
+                    {/* Lower Placeholder Lines */}
+                    <div className="sheet-lines">
+                      <i />
+                      <i className="sheet-line--short" />
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Dynamic Security Badge 1: Top Right (Ambient Floating + Pulsing Radar) */}
+                <motion.span
+                  key={`src-${activeCase.badgeSource}`}
+                  initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                  animate={{
+                    opacity: 1,
+                    y: [0, -5, 0],
+                    scale: 1,
+                  }}
+                  transition={{
+                    y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
+                    opacity: { duration: 0.35 },
+                  }}
+                  whileHover={{ scale: 1.06 }}
+                  className="spotlight-badge spotlight-badge--source cursor-default"
+                >
+                  <span className="relative flex size-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
+                  </span>
+                  <FileCheck2 className="size-3.5 text-emerald-600" />
+                  <span>{activeCase.badgeSource}</span>
+                </motion.span>
+
+                {/* Dynamic Security Badge 2: Bottom Left (Ambient Floating + Pulsing Radar) */}
+                <motion.span
+                  key={`role-${activeCase.badgeRole}`}
+                  initial={{ opacity: 0, y: 10, scale: 0.9 }}
+                  animate={{
+                    opacity: 1,
+                    y: [-5, 2, -5],
+                    scale: 1,
+                  }}
+                  transition={{
+                    y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
+                    opacity: { duration: 0.35 },
+                  }}
+                  whileHover={{ scale: 1.06 }}
+                  className="spotlight-badge spotlight-badge--role cursor-default"
+                >
+                  <span className="relative flex size-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gov-accent opacity-75" />
+                    <span className="relative inline-flex rounded-full size-2 bg-gov-accent" />
+                  </span>
+                  <LockKeyhole className="size-3.5 text-gov-accent" />
+                  <span>{activeCase.badgeRole}</span>
+                </motion.span>
+              </div>
+            </motion.article>
+          </div>
+        </div>
       </div>
     </section>
   );

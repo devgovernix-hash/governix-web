@@ -553,7 +553,7 @@ button { font: inherit; }
 .use-case-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid color-mix(in oklab, var(--gov-accent) 18%, var(--gov-border)); border-radius: 99px; background: var(--gov-surface); color: var(--gov-secondary); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
 .use-case-pill svg { width: 15px; height: 15px; color: var(--gov-accent); }
 .use-case-pill:hover { border-color: var(--gov-accent); color: var(--gov-text); }
-.use-case-pill--active { border-color: var(--gov-text); background: var(--gov-text); color: var(--gov-surface); }
+.use-case-pill--active { border-color: var(--gov-accent); background: var(--gov-accent); color: var(--gov-surface); }
 .use-case-pill--active svg { color: var(--gov-surface); }
 .use-case-spotlight { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; margin-top: 36px; padding: 44px 48px; border-radius: 28px; background: var(--gov-surface); box-shadow: var(--gov-shadow); }
 .spotlight-copy { display: flex; flex-direction: column; align-items: flex-start; }
