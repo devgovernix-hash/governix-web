@@ -13,16 +13,19 @@ import { motion } from "motion/react";
 
 function WorkflowSection() {
   return (
-    <section id="workflow" className="workflow-section !pt-8 md:!pt-10 !pb-14 bg-white">
+    <section
+      id="workflow"
+      className="workflow-section !pt-8 md:!pt-10 !pb-14 bg-white"
+    >
       <div className="workflow-inner max-w-[1380px] mx-auto px-4 sm:px-6">
         {/* 30% Left (Title & Description) / 70% Right (Compact Knowledge Card) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: ~30% Title, Description & Proof Points with Staggered Scroll Animation */}
+          {/* Left Column: ~30% Title, Description & Proof Points - Slides in from Left on Scroll */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
             <SectionIntro
@@ -57,9 +60,9 @@ function WorkflowSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.4,
-                    delay: 0.2 + index * 0.09,
-                    ease: "easeOut",
+                    duration: 0.55,
+                    delay: 0.25 + index * 0.1,
+                    ease: [0.2, 0.9, 0.3, 1],
                   }}
                   className="flex items-center gap-2.5 text-[12px] font-medium text-gov-secondary"
                 >
@@ -69,9 +72,9 @@ function WorkflowSection() {
                     viewport={{ once: true }}
                     transition={{
                       type: "spring",
-                      stiffness: 450,
-                      damping: 18,
-                      delay: 0.25 + index * 0.09,
+                      stiffness: 380,
+                      damping: 22,
+                      delay: 0.3 + index * 0.1,
                     }}
                     className="shrink-0"
                   >
@@ -86,7 +89,7 @@ function WorkflowSection() {
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.45, duration: 0.4 }}
+              transition={{ delay: 0.55, duration: 0.5, ease: "easeOut" }}
               className="mt-5"
             >
               <motion.a
@@ -101,12 +104,12 @@ function WorkflowSection() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: ~70% Compact, Clean Knowledge Card with Scroll & Rich Micro-Animations */}
+          {/* Right Column: ~70% Compact Knowledge Card - Slides in from Right on Scroll */}
           <motion.div
-            initial={{ opacity: 0, y: 35, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ opacity: 0, x: 60, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.05, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{
               y: -4,
               boxShadow:
@@ -121,7 +124,7 @@ function WorkflowSection() {
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.85, delay: 0.25, ease: "easeOut" }}
+              transition={{ duration: 1.0, delay: 0.3, ease: "easeOut" }}
             />
 
             {/* Top Workspace Header Bar */}
@@ -139,7 +142,7 @@ function WorkflowSection() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: 0.3 }}
+                transition={{ duration: 0.4, delay: 0.35 }}
                 className="text-[10px] font-mono text-gov-muted bg-white px-2 py-0.5 rounded border border-gov-border"
               >
                 1,420 Verified Circulars
@@ -153,7 +156,7 @@ function WorkflowSection() {
                 initial={{ opacity: 0, x: -14 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: 0.22, ease: "easeOut" }}
+                transition={{ duration: 0.6, delay: 0.28, ease: [0.2, 0.9, 0.3, 1] }}
                 whileHover={{ x: 2, transition: { duration: 0.15 } }}
                 className="p-3.5 sm:p-4 rounded-xl border border-gov-border bg-gov-background/40"
               >
@@ -163,7 +166,10 @@ function WorkflowSection() {
                       AP
                     </span>
                     <span className="text-[11px] font-medium text-gov-text">
-                      Amit Patel · <span className="text-gov-muted">Senior Credit Officer</span>
+                      Amit Patel ·{" "}
+                      <span className="text-gov-muted">
+                        Senior Credit Officer
+                      </span>
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-gov-accent uppercase tracking-wider bg-white px-1.5 py-0.5 rounded border border-gov-border">
@@ -171,7 +177,8 @@ function WorkflowSection() {
                   </span>
                 </div>
                 <p className="text-[13px] sm:text-[14px] text-gov-text font-medium leading-relaxed">
-                  "What is the maximum permissible LTV ratio for housing loans above ₹75 Lakhs under current RBI guidelines?"
+                  "What is the maximum permissible LTV ratio for housing loans
+                  above ₹75 Lakhs under current RBI guidelines?"
                 </p>
               </motion.div>
 
@@ -180,7 +187,7 @@ function WorkflowSection() {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: 0.32, ease: "easeOut" }}
+                transition={{ duration: 0.65, delay: 0.4, ease: [0.2, 0.9, 0.3, 1] }}
                 className="p-4 rounded-xl border border-gov-border bg-white shadow-sm space-y-2.5"
               >
                 <div className="flex items-center gap-2">
@@ -212,12 +219,14 @@ function WorkflowSection() {
                       initial={{ opacity: 0, x: -8 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.35, delay: 0.4 + i * 0.1 }}
+                      transition={{ duration: 0.45, delay: 0.48 + i * 0.12, ease: [0.2, 0.9, 0.3, 1] }}
                       className="flex items-start gap-2"
                     >
                       <span className="size-1.5 rounded-full bg-gov-accent shrink-0 mt-1.5" />
                       <span>
-                        <strong className="text-gov-text font-semibold">{item.label}</strong>{" "}
+                        <strong className="text-gov-text font-semibold">
+                          {item.label}
+                        </strong>{" "}
                         {item.desc}
                       </span>
                     </motion.li>
@@ -227,15 +236,13 @@ function WorkflowSection() {
 
               {/* 3. Compact Verified Citation Strip with Spring Entrance & Hover Highlight */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                initial={{ opacity: 0, scale: 0.97, y: 12 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  duration: 0.48,
-                  delay: 0.44,
-                  type: "spring",
-                  stiffness: 340,
-                  damping: 22,
+                  duration: 0.65,
+                  delay: 0.52,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={{
                   scale: 1.008,
@@ -272,7 +279,9 @@ function WorkflowSection() {
                 </div>
 
                 <p className="text-[11px] text-amber-950 font-medium leading-relaxed italic bg-white/80 p-2 rounded border border-amber-200/70 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-                  "In respect of individual housing loans exceeding ₹75 lakh, the LTV ratio shall not exceed 75 per cent, supported by two empaneled valuation reports..."
+                  "In respect of individual housing loans exceeding ₹75 lakh,
+                  the LTV ratio shall not exceed 75 per cent, supported by two
+                  empaneled valuation reports..."
                 </p>
               </motion.div>
             </div>
