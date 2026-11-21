@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
@@ -34,7 +34,7 @@ const HERO_PILLARS = [
 export default function SolutionsHero() {
   const canvasRef = useRef(null);
 
-  // High-performance 3D Dot-Matrix Particle Sphere (Canvas)
+  // High-performance 3D Dot-Matrix Particle Sphere adapted for Governix light theme
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -83,8 +83,8 @@ export default function SolutionsHero() {
       const cy = height / 2 - 20;
       const fov = 440;
 
-      // Subtle rotation speed
-      angleY += 0.0035;
+      // Gentle rotation speed
+      angleY += 0.0032;
       angleX = 0.18 + Math.sin(angleY * 0.5) * 0.05;
 
       const cosY = Math.cos(angleY);
@@ -111,14 +111,14 @@ export default function SolutionsHero() {
 
         // Depth cue: alpha and size based on Z
         const normalZ = (z2 + radius) / (2 * radius); // 0 to 1
-        const alpha = Math.max(0.08, Math.min(0.85, normalZ * normalZ * 0.95));
-        const dotSize = Math.max(0.6, scale * 1.55);
+        const alpha = Math.max(0.06, Math.min(0.85, normalZ * normalZ * 0.95));
+        const dotSize = Math.max(0.65, scale * 1.55);
 
-        // Dot color: predominantly crisp white with slight warm orange tint near front
-        if (normalZ > 0.7 && i % 7 === 0) {
-          ctx.fillStyle = `rgba(235, 94, 40, ${alpha * 0.9})`; // Governix Accent
+        // Dot color: Charcoal & Gov-Accent on light theme
+        if (normalZ > 0.65 && i % 6 === 0) {
+          ctx.fillStyle = `rgba(235, 94, 40, ${alpha * 0.95})`; // Governix Accent Coral
         } else {
-          ctx.fillStyle = `rgba(240, 240, 245, ${alpha})`;
+          ctx.fillStyle = `rgba(32, 38, 50, ${alpha * 0.72})`; // Deep Slate/Charcoal
         }
 
         ctx.beginPath();
@@ -138,31 +138,35 @@ export default function SolutionsHero() {
   }, []);
 
   return (
-    <section className="relative min-h-[calc(100vh-68px)] w-full overflow-hidden bg-[#07080a] text-white flex flex-col justify-between selection:bg-gov-accent selection:text-white">
-      {/* Background Radial Light Accent Glow */}
+    <section className="relative min-h-[calc(100vh-68px)] w-full overflow-hidden bg-gov-background text-gov-text flex flex-col justify-between selection:bg-gov-soft selection:text-gov-text">
+      {/* Background Ambient Radial Glow & Subtle Dot Pattern */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[700px] w-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.14),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e4e9_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_60%)] blur-2xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[720px] w-[720px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.11),transparent_65%)] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.7),transparent_60%)] blur-2xl"
         aria-hidden="true"
       />
 
-      {/* Subtle Blueprint & Technical Measurement Marks on Right Side (As seen in Reference Image) */}
+      {/* Blueprint & Technical Measurement Marks on Right Side */}
       <div
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 hidden xl:flex flex-col justify-between py-16 opacity-30 select-none"
+        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 hidden xl:flex flex-col justify-between py-16 opacity-45 select-none"
         aria-hidden="true"
       >
-        <div className="border-l border-white/20 h-full w-full relative">
+        <div className="border-l border-gov-border h-full w-full relative">
           {[...Array(12)].map((_, i) => (
             <div
               key={i}
               className="absolute left-0 flex items-center gap-1.5"
               style={{ top: `${(i / 11) * 94}%` }}
             >
-              <span className="w-2.5 h-px bg-white/40 block" />
-              <span className="font-mono text-[9px] text-white/40">
+              <span className="w-2.5 h-px bg-gov-border block" />
+              <span className="font-mono text-[9px] text-gov-muted">
                 0{i + 1}
               </span>
             </div>
@@ -172,17 +176,17 @@ export default function SolutionsHero() {
 
       {/* Left Blueprint Line */}
       <div
-        className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 hidden xl:block opacity-20 select-none"
+        className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 hidden xl:block opacity-35 select-none"
         aria-hidden="true"
       >
-        <div className="border-r border-white/20 h-full w-full relative">
+        <div className="border-r border-gov-border h-full w-full relative">
           {[...Array(6)].map((_, i) => (
             <div
               key={i}
               className="absolute right-0 flex items-center"
               style={{ top: `${(i / 5) * 90}%` }}
             >
-              <span className="w-2 h-px bg-white/40 block" />
+              <span className="w-2 h-px bg-gov-border block" />
             </div>
           ))}
         </div>
@@ -194,7 +198,7 @@ export default function SolutionsHero() {
       <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center">
         <canvas
           ref={canvasRef}
-          className="w-full h-full max-w-[1100px] max-h-[850px] opacity-90"
+          className="w-full h-full max-w-[1100px] max-h-[850px] opacity-85"
         />
       </div>
 
@@ -207,7 +211,7 @@ export default function SolutionsHero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[11px] font-mono tracking-widest uppercase text-gov-accent backdrop-blur-md"
+          className="inline-flex items-center gap-2 rounded-full border border-gov-border bg-gov-soft/60 px-4 py-1.5 text-[11px] font-mono tracking-widest uppercase text-gov-accent backdrop-blur-sm"
         >
           <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
           <span>Intelligent Banking Solutions</span>
@@ -222,11 +226,12 @@ export default function SolutionsHero() {
             fontFamily: "Sora, sans-serif",
             fontWeight: 500,
             letterSpacing: "-1.5px",
+            color: "#17181a",
           }}
-          className="mt-6 text-[36px] sm:text-[54px] md:text-[66px] lg:text-[76px] leading-[1.08] text-white max-w-[1120px]"
+          className="mt-6 text-[36px] sm:text-[54px] md:text-[66px] lg:text-[76px] leading-[1.08] max-w-[1120px]"
         >
           Solving Banking Challenges <br className="hidden sm:inline" />
-          <span className="text-white">Through </span>
+          <span>Through </span>
           <span className="text-gov-accent">Intelligent Technology.</span>
         </motion.h1>
 
@@ -235,7 +240,7 @@ export default function SolutionsHero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 text-[15px] sm:text-[17px] md:text-[18px] text-gray-300/90 max-w-[760px] leading-relaxed font-light"
+          className="mt-6 text-[15px] sm:text-[17px] md:text-[18px] text-gov-secondary max-w-[760px] leading-relaxed font-normal"
         >
           Governix simplifies banking information, documentation, compliance,
           and operational processes. By unifying thousands of regulatory
@@ -254,7 +259,7 @@ export default function SolutionsHero() {
           {/* CTA 1: Explore Solutions */}
           <Button
             asChild
-            className="group relative h-12 overflow-hidden rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-7 text-[13.5px] font-semibold !text-white shadow-[0_0_30px_rgba(235,94,40,0.35)] transition-all hover:shadow-[0_0_40px_rgba(235,94,40,0.5)] cursor-pointer"
+            className="group relative h-12 overflow-hidden rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-7 text-[13.5px] font-semibold !text-white shadow-sm transition-all hover:shadow-md cursor-pointer"
           >
             <a
               href="#solutions-pillars"
@@ -274,32 +279,26 @@ export default function SolutionsHero() {
           {/* CTA 2: Book a Demo */}
           <Link
             to="/#contact"
-            className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 px-6 text-[13.5px] font-semibold !text-white backdrop-blur-md transition-all hover:border-white/35 cursor-pointer shadow-sm"
-            style={{ color: "#ffffff" }}
+            className="group inline-flex h-12 items-center gap-2.5 rounded-xl border border-gov-border bg-gov-surface hover:bg-gov-background px-6 text-[13.5px] font-semibold text-gov-text transition-all hover:border-gov-text/30 cursor-pointer shadow-xs"
           >
             <Calendar className="size-4 text-gov-accent" />
-            <span className="!text-white" style={{ color: "#ffffff" }}>
-              Book a Demo
-            </span>
-            <ArrowUpRight
-              className="size-4 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              style={{ color: "#ffffff" }}
-            />
+            <span>Book a Demo</span>
+            <ArrowUpRight className="size-4 text-gov-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gov-text" />
           </Link>
         </motion.div>
       </div>
 
       {/* ============================================================ */}
-      {/* BOTTOM FEATURE RAIL (Exact layout from the reference image)   */}
+      {/* BOTTOM FEATURE RAIL (Theme color version of reference layout) */}
       {/* ============================================================ */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, delay: 0.4 }}
-        className="relative z-10 w-full border-t border-white/10 bg-black/40 backdrop-blur-md"
+        className="relative z-10 w-full border-t border-gov-border  backdrop-blur-md shadow-xs"
       >
         <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4 py-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-gov-border">
             {HERO_PILLARS.map((item, idx) => (
               <div
                 key={idx}
@@ -310,18 +309,18 @@ export default function SolutionsHero() {
                     <span className="size-1.5 rounded-full bg-gov-accent group-hover:scale-125 transition-transform" />
                     <h3
                       style={{ fontFamily: "Sora, sans-serif" }}
-                      className="text-[15px] font-semibold text-white tracking-tight"
+                      className="text-[15px] font-semibold text-gov-text tracking-tight"
                     >
                       {item.title}
                     </h3>
                   </div>
-                  <p className="text-[12.5px] text-gray-400 font-light leading-relaxed">
+                  <p className="text-[12.5px] text-gov-secondary leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-                <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gray-500">
+                <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gov-muted">
                   <span>{item.subtitle}</span>
-                  <span className="text-white/40 group-hover:text-gov-accent transition-colors">
+                  <span className="text-gov-muted group-hover:text-gov-accent transition-colors">
                     0{idx + 1}
                   </span>
                 </div>
