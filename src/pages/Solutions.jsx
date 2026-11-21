@@ -2,6 +2,7 @@ import React from "react";
 import SolutionsHero from "@/components/solutions/SolutionsHero";
 import BankingChallenges from "@/components/solutions/BankingChallenges";
 import OurBankingSolutions from "@/components/solutions/OurBankingSolutions";
+import IntelligentBankingKnowledge from "@/components/solutions/IntelligentBankingKnowledge";
 import SolutionsCTA from "@/components/solutions/SolutionsCTA";
 
 function Solutions() {
@@ -10,6 +11,7 @@ function Solutions() {
       <SolutionsHero />
       <BankingChallenges />
       <OurBankingSolutions />
+      <IntelligentBankingKnowledge />
       <SolutionsCTA />
     </main>
   );
