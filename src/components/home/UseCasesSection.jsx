@@ -189,12 +189,12 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
           className="sticky top-10 md:top-14 min-h-[calc(100vh-2.5rem)] flex flex-col justify-center py-6 px-4 sm:px-6 md:px-8 overflow-hidden"
         >
           <div className="use-cases-inner max-w-[1380px] mx-auto w-full">
-            {/* Section Heading: Enterprise Security & Data Protection */}
+            {/* Section Heading: Enterprise Security & Data Protection with Scroll Entrance */}
             <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             >
               <SectionIntro
                 className="use-cases-intro text-center"
@@ -204,8 +204,16 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
               />
             </motion.div>
 
-            {/* 4 Topic Pills Bar with Animated Gliding Highlight */}
-            <div
+            {/* 4 Topic Pills Bar with Staggered Ripple Entrance on First Load */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.85,
+                delay: 0.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className="use-case-pills relative"
               role="tablist"
               aria-label="Enterprise security and data protection use cases"
@@ -214,8 +222,18 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                 const PillIcon = item.icon;
                 const isActive = activeIndex === index;
                 return (
-                  <button
+                  <motion.button
                     key={item.name}
+                    initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.6,
+                      delay: 0.18 + index * 0.07,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    whileHover={{ y: -2, transition: { duration: 0.18 } }}
+                    whileTap={{ scale: 0.97 }}
                     className={`use-case-pill relative overflow-hidden transition-colors ${
                       isActive
                         ? "!text-white !border-gov-accent font-semibold shadow-sm shadow-gov-accent/25"
@@ -246,22 +264,36 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                       />
                       <span>{item.name}</span>
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
-            </div>
+            </motion.div>
 
-            {/* Spotlight Showcase Container with Animated Scroll Transitions */}
+            {/* Spotlight Showcase Container with 3D Depth Card Entrance on First Load */}
             <motion.article
               className="use-case-spotlight mt-6"
               role="tabpanel"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 1.05,
+                delay: 0.22,
+                ease: [0.16, 1, 0.3, 1],
+              }}
             >
-              {/* Left Column: Topic Details & Controls */}
-              <div className="spotlight-copy">
+              {/* Left Column: Topic Details & Controls (Slides in smoothly from Left on First Load) */}
+              <motion.div
+                className="spotlight-copy"
+                initial={{ opacity: 0, x: -35 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.95,
+                  delay: 0.28,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
                 {/* Topic Number with Vertical Flip Entrance */}
                 <div className="overflow-hidden h-[76px] flex items-center">
                   <AnimatePresence mode="wait" initial={false}>
@@ -324,7 +356,7 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                     onClick={() =>
                       onManualChange(
                         (activeIndex + securityUseCases.length - 1) %
-                          securityUseCases.length
+                          securityUseCases.length,
                       )
                     }
                     className="cursor-pointer hover:border-gov-accent hover:text-gov-accent transition-colors"
@@ -349,19 +381,29 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                     whileTap={{ scale: 0.94 }}
                     aria-label="Next security topic"
                     onClick={() =>
-                      onManualChange((activeIndex + 1) % securityUseCases.length)
+                      onManualChange(
+                        (activeIndex + 1) % securityUseCases.length,
+                      )
                     }
                     className="cursor-pointer hover:border-gov-accent hover:text-gov-accent transition-colors"
                   >
                     <ChevronRight />
                   </motion.button>
                 </div>
-              </div>
+              </motion.div>
 
-              {/* Right Column: Layered Security Sheet Visual with Morphing Animation */}
-              <div
+              {/* Right Column: Layered Security Sheet Visual with Coordinated Right-Slide Entrance */}
+              <motion.div
                 className="spotlight-visual relative"
                 aria-hidden="true"
+                initial={{ opacity: 0, x: 38, scale: 0.95 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 1.0,
+                  delay: 0.26,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
               >
                 {/* Unique Ambient 3D Floating Back Sheet */}
                 <motion.div
@@ -458,17 +500,28 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                 {/* Dynamic Security Badge 1: Top Right (Ambient Floating + Pulsing Radar) */}
                 <motion.span
                   key={`src-${activeCase.badgeSource}`}
-                  initial={{ opacity: 0, y: -10, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.85, y: -12 }}
                   animate={{
                     opacity: 1,
-                    y: [0, -5, 0],
                     scale: 1,
+                    y: [0, -6, 0],
                   }}
                   transition={{
-                    y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
-                    opacity: { duration: 0.35 },
+                    opacity: { duration: 0.5, delay: 0.35 },
+                    scale: {
+                      type: "spring",
+                      stiffness: 350,
+                      damping: 20,
+                      delay: 0.35,
+                    },
+                    y: {
+                      duration: 4.2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 0.5,
+                    },
                   }}
-                  whileHover={{ scale: 1.06 }}
+                  whileHover={{ scale: 1.08 }}
                   className="spotlight-badge spotlight-badge--source cursor-default"
                 >
                   <span className="relative flex size-2 shrink-0">
@@ -482,17 +535,28 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                 {/* Dynamic Security Badge 2: Bottom Left (Ambient Floating + Pulsing Radar) */}
                 <motion.span
                   key={`role-${activeCase.badgeRole}`}
-                  initial={{ opacity: 0, y: 10, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.85, y: 12 }}
                   animate={{
                     opacity: 1,
-                    y: [-5, 2, -5],
                     scale: 1,
+                    y: [-4, 3, -4],
                   }}
                   transition={{
-                    y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-                    opacity: { duration: 0.35 },
+                    opacity: { duration: 0.5, delay: 0.42 },
+                    scale: {
+                      type: "spring",
+                      stiffness: 350,
+                      damping: 20,
+                      delay: 0.42,
+                    },
+                    y: {
+                      duration: 4.8,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 0.5,
+                    },
                   }}
-                  whileHover={{ scale: 1.06 }}
+                  whileHover={{ scale: 1.08 }}
                   className="spotlight-badge spotlight-badge--role cursor-default"
                 >
                   <span className="relative flex size-2 shrink-0">
@@ -502,7 +566,7 @@ function UseCasesSection({ activeUseCase = 0, setActiveUseCase }) {
                   <LockKeyhole className="size-3.5 text-gov-accent" />
                   <span>{activeCase.badgeRole}</span>
                 </motion.span>
-              </div>
+              </motion.div>
             </motion.article>
           </div>
         </div>
