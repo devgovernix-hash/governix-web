@@ -1,156 +1,180 @@
+import { motion } from "motion/react";
 import {
-  ArrowRight,
-  Blocks,
-  CheckCircle2,
-  Database,
-  FolderGit2,
-  Globe2,
-  HardDrive,
-  KeyRound,
-  Layers,
+  ArrowUpRight,
+  BookOpen,
+  Building2,
+  FileText,
+  HelpCircle,
+  Landmark,
   Network,
-  Share2,
+  Search,
 } from "lucide-react";
 
-const INTEGRATION_CATEGORIES = [
+const OPERATIONS_CARDS = [
   {
-    title: "Core Banking Systems (CBS)",
-    subtitle: "Real-Time Context Synchronization",
-    desc: "Plugs seamlessly into legacy and modern CBS platforms without intrusive core modifications or downtime.",
-    tags: ["Infosys Finacle", "Oracle FLEXCUBE", "TCS BaNCS", "FIS Profile"],
-    icon: Database,
+    category: "KNOWLEDGE",
+    title: "Banking policy management",
+    description:
+      "Keep policies in a clear, organized place, ready for the people who need them.",
+    icon: BookOpen,
   },
   {
-    title: "Enterprise Document Repositories",
-    subtitle: "Automated Continuous Ingestion",
-    desc: "Connects directly to your internal document management systems to ingest circulars and SOP revisions the moment they publish.",
-    tags: ["Microsoft SharePoint", "OpenText", "IBM FileNet", "Internal DMS"],
-    icon: FolderGit2,
+    category: "ORGANIZATION",
+    title: "Branch operations",
+    description:
+      "Connect branches, managers, and headquarters in one visible hierarchy.",
+    icon: Building2,
   },
   {
-    title: "Identity, Access & RBAC",
-    subtitle: "Enterprise SSO & Role Enforcement",
-    desc: "Inherits your bank's existing user hierarchy, employee roles, branch IDs, and authorization boundaries automatically.",
-    tags: [
-      "Microsoft Azure AD",
-      "Active Directory / LDAP",
-      "Okta",
-      "SAML 2.0 / OIDC",
-    ],
-    icon: KeyRound,
+    category: "EMPLOYEE ACCESS",
+    title: "Employee knowledge access",
+    description:
+      "Give your people a more natural way to find trusted internal information.",
+    icon: HelpCircle,
   },
   {
-    title: "Frontline Delivery Channels",
-    subtitle: "Anywhere Bankers Need Grounded Policy",
-    desc: "Embeds zero-hallucination policy intelligence into teller web apps, credit origination systems, and relationship manager tools.",
-    tags: [
-      "Branch Web Portals",
-      "Loan Origination Desks",
-      "REST / GraphQL APIs",
-      "Intranet Copilot",
-    ],
-    icon: Globe2,
+    category: "GOVERNANCE",
+    title: "Document governance",
+    description:
+      "Make versions, ownership, approvals, and access easier to keep track of.",
+    icon: FileText,
+  },
+  {
+    category: "OPERATIONS",
+    title: "Operational standardization",
+    description:
+      "Bring teams onto the same structured, current institutional guidance.",
+    icon: Network,
+  },
+  {
+    category: "DISCOVERY",
+    title: "Institutional knowledge discovery",
+    description:
+      "Find a meaningful answer across your organization's authorized documents.",
+    icon: Search,
   },
 ];
 
 export default function PlatformIntegrations() {
   return (
-    <section className="relative overflow-hidden bg-gov-surface py-16 lg:py-24 border-t border-gov-border/60">
-      <div className="relative mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
-        {/* Section Header */}
-        <div className="max-w-[760px] text-left">
-          <div className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase">
-            <span className="size-1.5 rounded-full bg-gov-accent" />
-            <span>Ecosystem Connectors</span>
+    <section className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28 border-t border-gov-border/60">
+      <div className="relative mx-auto w-[min(calc(100%_-_40px),1340px)] px-2 sm:px-4">
+        {/* ============================================================ */}
+        {/* SECTION HEADER                                               */}
+        {/* ============================================================ */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 sm:pb-16">
+          <div className="max-w-[720px] text-left">
+            {/* Eyebrow */}
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase mb-3.5"
+            >
+              <span className="size-1.5 rounded-full bg-gov-accent" />
+              <span>MADE FOR THE WAY BANKS WORK</span>
+            </motion.div>
+
+            {/* Headline */}
+            <motion.h2
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                fontFamily: "Sora, sans-serif",
+                fontWeight: 600,
+                letterSpacing: "-1.2px",
+                color: "#17181a",
+              }}
+              className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[40px] sm:leading-[52px] lg:leading-[58px]"
+            >
+              Designed around
+              <br />
+              <span className="text-gov-accent">real banking operations.</span>
+            </motion.h2>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+              className="mt-4 font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[620px]"
+            >
+              From head office to department teams, bring important day-to-day
+              knowledge and organizational context together.
+            </motion.p>
           </div>
 
-          <h2
-            style={{
-              fontFamily: "Sora, sans-serif",
-              fontWeight: 500,
-              letterSpacing: "-1.1px",
-              color: "#17181a",
-            }}
-            className="mt-3.5 text-[30px] sm:text-[40px] lg:text-[46px] leading-[38px] sm:leading-[48px] lg:leading-[54px]"
+          {/* Right-Side Subtle Tag */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-3 self-start lg:self-end text-left pb-1"
           >
-            Plugs Directly Into Your{" "}
-            <span className="text-gov-accent">Existing Bank Stack.</span>
-          </h2>
-
-          <p className="mt-4 font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[620px]">
-            Governix acts as an intelligent overlay. No rip-and-replace, no
-            lengthy multi-year core migrations. Full turnkey connectivity in
-            under 48 hours.
-          </p>
+            <span className="flex size-9 items-center justify-center rounded-lg bg-gov-accent/10 text-gov-accent shrink-0">
+              <Landmark className="size-4.5" />
+            </span>
+            <span className="font-sans text-[12px] sm:text-[12.5px] leading-snug text-gov-secondary">
+              <strong className="block font-semibold text-gov-text">
+                Institutional knowledge,
+              </strong>
+              not generic workflows.
+            </span>
+          </motion.div>
         </div>
 
-        {/* Categories Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {INTEGRATION_CATEGORIES.map((cat, idx) => {
-            const Icon = cat.icon;
+        {/* ============================================================ */}
+        {/* 6-CARD GRID (Seamless Hairline Grid Border Layout)          */}
+        {/* ============================================================ */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-gov-border/70">
+          {OPERATIONS_CARDS.map((card, idx) => {
+            const Icon = card.icon;
             return (
-              <div
+              <motion.div
                 key={idx}
-                className="rounded-2xl border border-gov-border bg-gov-background p-6 sm:p-7 text-left flex flex-col justify-between shadow-2xs hover:border-gov-accent/40 transition-colors"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.08,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="group relative border-r border-b border-gov-border/70 p-7 sm:p-9 text-left flex flex-col justify-between transition-colors duration-200 hover:bg-neutral-50/60 cursor-pointer min-h-[220px]"
               >
-                <div>
-                  <div className="flex items-center gap-2.5 mb-3.5">
-                    <span className="flex size-9 items-center justify-center rounded-xl bg-gov-accent/10 text-gov-accent border border-gov-accent/20">
-                      <Icon className="size-4.5" />
-                    </span>
-                    <div>
-                      <b className="text-[15px] font-semibold text-gov-text block leading-tight">
-                        {cat.title}
-                      </b>
-                      <span className="text-[11px] font-mono text-gov-muted block">
-                        {cat.subtitle}
-                      </span>
-                    </div>
-                  </div>
+                {/* Top Row: Icon + ArrowUpRight */}
+                <div className="flex items-center justify-between mb-8">
+                  <span className="flex size-10 items-center justify-center rounded-xl border border-gov-accent/25 bg-[#fff8f5] text-gov-accent transition-transform duration-200 group-hover:scale-105">
+                    <Icon className="size-4.5" />
+                  </span>
 
-                  <p className="text-[13px] text-gov-secondary leading-relaxed mb-4">
-                    {cat.desc}
+                  <ArrowUpRight className="size-4 text-neutral-400 transition-all duration-200 group-hover:text-gov-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+
+                {/* Content */}
+                <div>
+                  <span className="font-mono text-[10.5px] font-bold tracking-[1.5px] text-neutral-400 uppercase block mb-1.5">
+                    {card.category}
+                  </span>
+
+                  <h3
+                    style={{ fontFamily: "Sora, sans-serif" }}
+                    className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight group-hover:text-gov-accent transition-colors duration-200"
+                  >
+                    {card.title}
+                  </h3>
+
+                  <p className="mt-2 text-[13.5px] text-gov-secondary leading-relaxed">
+                    {card.description}
                   </p>
                 </div>
-
-                <div className="pt-3.5 border-t border-gov-border/60">
-                  <div className="flex flex-wrap gap-1.5">
-                    {cat.tags.map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="inline-flex items-center gap-1 rounded-md border border-gov-border/80 bg-gov-surface px-2 py-0.5 font-mono text-[11px] text-gov-text font-medium"
-                      >
-                        <CheckCircle2 className="size-3 text-emerald-600" />
-                        <span>{tag}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
-
-        {/* Turnkey Deployment Banner */}
-        <div className="mt-8 rounded-2xl border border-gov-accent/30 bg-[#fff5f0] p-5 sm:p-6 text-left flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-gov-accent text-white shadow-xs shrink-0">
-              <Blocks className="size-5" />
-            </span>
-            <div>
-              <b className="text-[14px] font-semibold text-gov-text block">
-                Turnkey Core Deployment Under 48 Hours
-              </b>
-              <p className="text-[12.5px] text-gov-secondary mt-0.5">
-                Standard REST APIs and pre-built Finacle & Flexcube connectors
-                allow pilot activation without straining bank IT bandwidth.
-              </p>
-            </div>
-          </div>
-
-          <span className="shrink-0 font-mono text-[11px] text-gov-accent bg-gov-surface px-3 py-1.5 rounded-lg border border-gov-accent/30 font-semibold shadow-2xs">
-            Plug & Play Architecture
-          </span>
         </div>
       </div>
     </section>
