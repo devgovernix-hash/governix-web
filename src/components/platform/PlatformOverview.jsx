@@ -125,7 +125,7 @@ export default function PlatformOverview() {
   const [selectedLayer, setSelectedLayer] = useState(PLATFORM_LAYERS[1]); // Default to Documents / Intelligence
 
   return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-24 border-t border-gov-border/60">
+    <section className="relative overflow-hidden bg-gov-background py-16 lg:py-24 border-t border-gov-border/60">
       {/* Ambient Radial Background Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
@@ -138,16 +138,40 @@ export default function PlatformOverview() {
 
       <div className="relative mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         {/* ============================================================== */}
-        {/* SECTION HEADER: Clean, Typographic & Contextual                */}
+        {/* SECTION HEADER: Clean, Typographic & Contextual with Animations */}
         {/* ============================================================== */}
         <div className="grid grid-cols-1 items-end gap-5 text-left lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase">
-              <span className="size-1.5 rounded-full bg-gov-accent" />
+            {/* Animated Eyebrow Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase"
+            >
+              <motion.span
+                animate={{ scale: [1, 1.35, 1], opacity: [0.8, 1, 0.8] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 2,
+                  ease: "easeInOut",
+                }}
+                className="size-1.5 rounded-full bg-gov-accent"
+              />
               <span>Platform Overview</span>
-            </div>
+            </motion.div>
 
-            <h2
+            {/* Animated Headline */}
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 500,
@@ -158,31 +182,48 @@ export default function PlatformOverview() {
             >
               One Platform for Every Piece of{" "}
               <span className="text-gov-accent">Banking Knowledge.</span>
-            </h2>
+            </motion.h2>
           </div>
 
-          <p className="font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[520px] lg:col-span-5 lg:justify-self-end lg:pb-1.5">
+          {/* Animated Description Paragraph */}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: "easeOut" }}
+            className="font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[520px] lg:col-span-5 lg:justify-self-end lg:pb-1.5"
+          >
             Governix connects your organization, institutional documents,
             deterministic intelligence, and role-based access into a single
             unified operating environment — with approvals and auditability
             built into every layer.
-          </p>
+          </motion.p>
         </div>
 
         {/* ============================================================== */}
         {/* INTERACTIVE CENTRALIZED DECK (Referenced 4-Layer UI Architecture) */}
         {/* ============================================================== */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* LEFT: 4 selectable layers (active card gets accent bar + filled icon) */}
+          {/* LEFT: 4 selectable layers with Staggered Entrance Animation */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-2">
-            {PLATFORM_LAYERS.map((layer) => {
+            {PLATFORM_LAYERS.map((layer, index) => {
               const Icon = layer.icon;
               const isSelected = selectedLayer.id === layer.id;
 
               return (
-                <button
+                <motion.button
                   key={layer.id}
                   type="button"
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.1 + index * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  whileHover={{ x: 3 }}
+                  whileTap={{ scale: 0.99 }}
                   onClick={() => setSelectedLayer(layer)}
                   aria-pressed={isSelected}
                   className={`group relative w-full overflow-hidden rounded-2xl border px-5 py-5 text-left transition-all duration-200 cursor-pointer sm:px-6 ${
@@ -191,20 +232,22 @@ export default function PlatformOverview() {
                       : "border-transparent bg-transparent hover:border-gov-border/70 hover:bg-[#f6f7f9]/60"
                   }`}
                 >
-                  {/* Left accent bar */}
+                  {/* Left accent bar with spring animation */}
                   <span
-                    className={`absolute left-0 top-1/2 h-[calc(100%-24px)] w-1 -translate-y-1/2 rounded-r-full bg-gov-accent transition-opacity duration-200 ${
-                      isSelected ? "opacity-100" : "opacity-0"
+                    className={`absolute left-0 top-1/2 h-[calc(100%-24px)] w-1 -translate-y-1/2 rounded-r-full bg-gov-accent transition-all duration-300 ${
+                      isSelected
+                        ? "opacity-100 scale-y-100"
+                        : "opacity-0 scale-y-50"
                     }`}
                     aria-hidden="true"
                   />
 
                   <div className="flex items-center gap-4">
                     <span
-                      className={`flex size-12 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
+                      className={`flex size-12 shrink-0 items-center justify-center rounded-xl transition-all duration-200 ${
                         isSelected
-                          ? "bg-gov-accent text-white shadow-xs"
-                          : "bg-gov-accent/10 text-gov-accent"
+                          ? "bg-gov-accent text-white shadow-xs scale-105"
+                          : "bg-gov-accent/10 text-gov-accent group-hover:scale-105"
                       }`}
                     >
                       <Icon className="size-5" />
@@ -230,13 +273,23 @@ export default function PlatformOverview() {
                       }`}
                     />
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
-          {/* RIGHT: Live Visual Architecture Inspector Card */}
-          <div className="lg:col-span-7 rounded-2xl border border-gov-border bg-gov-surface p-6 sm:p-7 flex flex-col justify-between shadow-xs relative overflow-hidden">
+          {/* RIGHT: Live Visual Architecture Inspector Card with Load Entrance Animation */}
+          <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.65,
+              delay: 0.25,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="lg:col-span-7 rounded-2xl border border-gov-border bg-gov-surface p-6 sm:p-7 flex flex-col justify-between shadow-xs relative overflow-hidden"
+          >
             {/* Visual Top Bar */}
             <div className="flex items-center justify-between pb-3.5 border-b border-gov-border/70">
               <div className="flex items-center gap-2">
@@ -263,10 +316,10 @@ export default function PlatformOverview() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedLayer.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 12, filter: "blur(2px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -10, filter: "blur(2px)" }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 className="my-5 space-y-4 text-left"
               >
                 {/* Layer Description */}
@@ -277,14 +330,20 @@ export default function PlatformOverview() {
                 {/* KPI Metrics Strip */}
                 <div className="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-gov-background border border-gov-border/70">
                   {selectedLayer.visual.kpis.map((kpi, idx) => (
-                    <div key={idx} className="text-left">
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.08 * idx, duration: 0.3 }}
+                      className="text-left"
+                    >
                       <span className="text-[9.5px] font-mono uppercase text-gov-muted block">
                         {kpi.label}
                       </span>
                       <b className="text-[12px] sm:text-[13px] font-mono font-semibold text-gov-text block mt-0.5">
                         {kpi.val}
                       </b>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
@@ -294,7 +353,7 @@ export default function PlatformOverview() {
                     {selectedLayer.visual.sample.header}
                   </span>
                   <div className="flex items-center gap-2 text-gov-text">
-                    <span className="size-1 rounded-full bg-gov-accent shrink-0" />
+                    <span className="size-1 rounded-full bg-gov-accent shrink-0 animate-pulse" />
                     <span className="truncate">
                       {selectedLayer.visual.sample.item1}
                     </span>
@@ -322,7 +381,7 @@ export default function PlatformOverview() {
                 Deterministic Policy Flow <ChevronRight className="size-3" />
               </span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
