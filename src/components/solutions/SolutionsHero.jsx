@@ -146,7 +146,7 @@ export default function SolutionsHero() {
         const normalZ = (z2 + currentRadius) / (2 * currentRadius || 1);
         const alpha = Math.max(
           0.05,
-          Math.min(0.85, normalZ * normalZ * 0.95 * currentOpacity)
+          Math.min(0.85, normalZ * normalZ * 0.95 * currentOpacity),
         );
         const dotSize = Math.max(0.65, scale * 1.55);
 
@@ -405,8 +405,8 @@ export default function SolutionsHero() {
         initial={{ opacity: 0, y: 22 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration: 0.7,
-          delay: 0.48,
+          duration: 0.8,
+          delay: 0.55,
           ease: [0.16, 1, 0.3, 1],
         }}
         className="relative z-10 w-full border-t border-gov-border/70 bg-gov-background"
@@ -419,8 +419,8 @@ export default function SolutionsHero() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.55,
-                  delay: 0.55 + idx * 0.08,
+                  duration: 0.8,
+                  delay: 0.62 + idx * 0.12,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={{ y: -2 }}
