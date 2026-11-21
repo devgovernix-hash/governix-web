@@ -1,18 +1,45 @@
+import { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   Building2,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Command,
   FileText,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+
+const bankingFaqs = [
+  {
+    q: "How fast can Governix deploy in our bank?",
+    a: "Core deployment completes in under 48 hours. Governix supports on-premise air-gapped setups, private banking clouds, and sovereign hybrid environments with full directory sync.",
+  },
+  {
+    q: "How is zero-hallucination guaranteed for circulars?",
+    a: "Every response is deterministically grounded in verified RBI circulars, Master Directions, and SOPs with exact page citations and immutable audit trails.",
+  },
+  {
+    q: "Does it comply with RBI Cyber & DPDP norms?",
+    a: "Yes. Fully compliant with RBI Cyber Security Framework and Digital Personal Data Protection (DPDP) Act with AES-256 encryption at rest, TLS 1.3, and strict role isolation.",
+  },
+  {
+    q: "Can Governix integrate with our core banking?",
+    a: "Seamlessly. Governix connects with Finacle, BaNCS, SharePoint, DMS, and internal intranets via secure read-only banking connectors without altering existing CBS workflows.",
+  },
+];
 
 function ContactSection() {
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
+  const toggleFaq = (idx) => {
+    setOpenFaqIndex((prev) => (prev === idx ? -1 : idx));
+  };
+
   return (
     <section
       id="contact"
@@ -51,97 +78,55 @@ function ContactSection() {
         aria-hidden="true"
       />
 
-      <div className="contact-inner relative z-10">
-        {/* 3. Signature Animated Orbital Banking Radar on Right */}
-        <div className="contact-ornament" aria-hidden="true">
-          {/* Outer Ring Smooth Rotation */}
-          <motion.span
-            animate={{ rotate: 360 }}
-            transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
-            className="contact-ring contact-ring--outer"
-          />
+      {/* 3. Ambient Orbital Banking Radar in Background */}
+      <div
+        className="contact-ornament pointer-events-none opacity-20"
+        aria-hidden="true"
+      >
+        <motion.span
+          animate={{ rotate: 360 }}
+          transition={{ duration: 65, repeat: Infinity, ease: "linear" }}
+          className="contact-ring contact-ring--outer"
+        />
+        <motion.span
+          animate={{ rotate: -360 }}
+          transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+          className="contact-ring contact-ring--middle"
+        />
+        <span className="contact-ring contact-ring--inner" />
+        <span className="contact-core relative">
+          <Command className="relative z-10 size-4 text-gov-accent" />
+        </span>
+        <span className="contact-node contact-node--one">
+          <FileText />
+        </span>
+        <span className="contact-node contact-node--two">
+          <Building2 />
+        </span>
+        <span className="contact-node contact-node--three !text-gov-accent">
+          <Sparkles />
+        </span>
+      </div>
 
-          {/* Middle Ring Counter-Rotation */}
-          <motion.span
-            animate={{ rotate: -360 }}
-            transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-            className="contact-ring contact-ring--middle"
-          />
-
-          {/* Inner Static Concentric Ring */}
-          <span className="contact-ring contact-ring--inner" />
-
-          {/* Central Command Core with Expanding Radar Ping Waves */}
-          <span className="contact-core relative">
-            <motion.span
-              animate={{
-                scale: [1, 1.6, 1],
-                opacity: [0.6, 0, 0.6],
-              }}
-              transition={{
-                duration: 2.8,
-                repeat: Infinity,
-                ease: "easeOut",
-              }}
-              className="absolute -inset-1.5 rounded-full border border-gov-accent pointer-events-none"
-            />
-            <Command className="relative z-10 size-4 text-gov-accent" />
-          </span>
-
-          {/* Orbiting Banking Node 1: Policy File with Floating Motion */}
-          <motion.span
-            animate={{
-              y: [-6, 6, -6],
-              rotate: [-4, 4, -4],
-            }}
-            transition={{
-              duration: 4.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="contact-node contact-node--one"
+      {/* 4. Split 2-Column Container: Leftside CTA Content + Rightside Banking FAQ */}
+      <div className="contact-inner relative z-10 w-full max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* LEFT COLUMN: CTA Content */}
+        <div className="contact-copy lg:col-span-7 flex flex-col items-start text-left">
+          {/* Eyebrow Pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono tracking-wider text-gov-accent uppercase mb-1"
           >
-            <FileText />
-          </motion.span>
+            <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
+            <span>TRANSFORM YOUR BANKING OPERATIONS</span>
+          </motion.div>
 
-          {/* Orbiting Banking Node 2: Institution Building */}
-          <motion.span
-            animate={{
-              y: [6, -6, 6],
-              rotate: [4, -4, 4],
-            }}
-            transition={{
-              duration: 5.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="contact-node contact-node--two"
-          >
-            <Building2 />
-          </motion.span>
-
-          {/* Orbiting Banking Node 3: Intelligence Sparkles */}
-          <motion.span
-            animate={{
-              scale: [1, 1.18, 1],
-              opacity: [0.85, 1, 0.85],
-              rotate: [0, 10, 0],
-            }}
-            transition={{
-              duration: 3.6,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="contact-node contact-node--three !text-gov-accent shadow-sm"
-          >
-            <Sparkles />
-          </motion.span>
-        </div>
-
-        {/* 4. Centered Content Block with Kinetic Text Animations */}
-        <div className="contact-copy !max-w-[780px] w-full">
+          {/* Strictly 2-Line Headline: Line 1 White, Line 2 Orange */}
           <motion.h2
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{
@@ -149,7 +134,7 @@ function ContactSection() {
               delay: 0.08,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="text-[28px] sm:text-[36px] lg:text-[44px] font-medium tracking-tight leading-[1.2] mt-4"
+            className="text-[28px] sm:text-[34px] lg:text-[40px] font-medium tracking-tight leading-[1.18] mt-2"
           >
             <span
               className="block whitespace-nowrap !text-white"
@@ -164,9 +149,9 @@ function ContactSection() {
               <motion.span
                 animate={{
                   filter: [
-                    "drop-shadow(0 0 10px rgba(235,94,40,0.35))",
-                    "drop-shadow(0 0 24px rgba(235,94,40,0.7))",
-                    "drop-shadow(0 0 10px rgba(235,94,40,0.35))",
+                    "drop-shadow(0 0 8px rgba(235,94,40,0.35))",
+                    "drop-shadow(0 0 20px rgba(235,94,40,0.7))",
+                    "drop-shadow(0 0 8px rgba(235,94,40,0.35))",
                   ],
                 }}
                 transition={{
@@ -181,16 +166,17 @@ function ContactSection() {
             </span>
           </motion.h2>
 
-          {/* Supporting Copy with Smooth Fade & Glide */}
+          {/* Supporting Copy */}
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true }}
             transition={{
-              duration: 0.85,
-              delay: 0.45,
+              duration: 0.8,
+              delay: 0.16,
               ease: [0.16, 1, 0.3, 1],
             }}
+            className="text-[13px] sm:text-[13.5px] text-white/70 leading-relaxed max-w-[540px] mt-2.5"
           >
             Empower your branch teams with instant, grounded policy
             intelligence. Discover how Governix unifies regulatory circulars,
@@ -198,17 +184,17 @@ function ContactSection() {
             velocity.
           </motion.p>
 
-          {/* Action CTAs with Shimmer Beam Flare */}
+          {/* Action CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true }}
             transition={{
-              duration: 0.85,
-              delay: 0.52,
+              duration: 0.8,
+              delay: 0.24,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="contact-actions"
+            className="contact-actions !justify-start mt-5 flex items-center gap-4"
           >
             <motion.div
               whileHover={{ scale: 1.05, y: -2 }}
@@ -224,7 +210,6 @@ function ContactSection() {
                   href="mailto:?subject=Governix%20Demo%20Request%20-%20Transform%20Your%20Banking%20Operations"
                   className="inline-flex items-center gap-2"
                 >
-                  {/* Subtle Light Flare Sweep across CTA button */}
                   <motion.span
                     animate={{ x: ["-140%", "240%"] }}
                     transition={{
@@ -252,51 +237,96 @@ function ContactSection() {
               <ArrowRight className="size-3.5" />
             </motion.a>
           </motion.div>
-
-          {/* Single-Line Institutional Trust Proof Points with Floating Micro-Interactions */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[11px] text-white/60 font-medium"
-          >
-            <motion.span
-              animate={{ y: [0, -2, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="flex items-center gap-1.5 hover:text-white/85 transition-colors cursor-default"
-            >
-              <CheckCircle2 className="size-3.5 text-emerald-400" />
-              <span>100% Zero-Hallucination Grounding</span>
-            </motion.span>
-            <span className="text-white/20 hidden sm:inline">·</span>
-            <motion.span
-              animate={{ y: [0, 2, 0] }}
-              transition={{
-                duration: 4.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="flex items-center gap-1.5 hover:text-white/85 transition-colors cursor-default"
-            >
-              <ShieldCheck className="size-3.5 text-gov-accent" />
-              <span>RBI Cyber & DPDP Compliant</span>
-            </motion.span>
-            <span className="text-white/20 hidden sm:inline">·</span>
-            <motion.span
-              animate={{ y: [0, -2, 0] }}
-              transition={{
-                duration: 3.8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="flex items-center gap-1.5 hover:text-white/85 transition-colors cursor-default"
-            >
-              <Sparkles className="size-3.5 text-amber-400" />
-              <span>Under 48-Hour Core Deployment</span>
-            </motion.span>
-          </motion.div>
         </div>
+
+        {/* RIGHT COLUMN: Interactive Banking FAQ Accordion */}
+        <motion.div
+          initial={{ opacity: 0, x: 28 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.85,
+            delay: 0.2,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="lg:col-span-5 w-full"
+        >
+          <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 sm:p-5 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
+            {/* FAQ Card Header */}
+            <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08]">
+              <div className="flex items-center gap-2">
+                <span className="relative flex size-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gov-accent opacity-75" />
+                  <span className="relative inline-flex rounded-full size-2 bg-gov-accent" />
+                </span>
+                <span className="text-[11px] font-mono tracking-wider text-white/80 uppercase">
+                  Deployment & Architecture FAQ
+                </span>
+              </div>
+              <span className="text-[9.5px] font-mono text-gov-accent bg-gov-accent/10 px-2 py-0.5 rounded border border-gov-accent/20 font-semibold">
+                4 Answers
+              </span>
+            </div>
+
+            {/* Accordion Questions List */}
+            <div className="divide-y divide-white/[0.07]">
+              {bankingFaqs.map((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                return (
+                  <div key={faq.q} className="py-2.5 first:pt-1 last:pb-1">
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(index)}
+                      className="w-full flex items-center justify-between gap-3 text-left group cursor-pointer py-1"
+                      aria-expanded={isOpen}
+                    >
+                      <span
+                        className={`text-[12.5px] sm:text-[13px] font-medium leading-snug transition-colors ${
+                          isOpen
+                            ? "text-gov-accent"
+                            : "text-white/90 group-hover:text-white"
+                        }`}
+                      >
+                        {faq.q}
+                      </span>
+                      <motion.span
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: 0.22, ease: "easeInOut" }}
+                        className={`size-5 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
+                          isOpen
+                            ? "border-gov-accent/50 bg-gov-accent/15 text-gov-accent"
+                            : "border-white/10 bg-white/5 text-white/50 group-hover:text-white group-hover:border-white/20"
+                        }`}
+                      >
+                        <ChevronDown className="size-3" />
+                      </motion.span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          key="answer"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: 0.26,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-1.5 pb-1 text-[11.5px] sm:text-[12px] text-white/65 leading-relaxed pr-4">
+                            {faq.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
