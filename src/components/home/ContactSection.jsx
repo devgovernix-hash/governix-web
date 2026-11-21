@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 
 const bankingFaqs = [
@@ -227,15 +228,18 @@ function ContactSection() {
               </Button>
             </motion.div>
 
-            <motion.a
+            <motion.div
               whileHover={{ x: 4 }}
               transition={{ duration: 0.18 }}
-              className="contact-secondary inline-flex items-center gap-1.5 text-white/80 hover:text-white font-medium text-[13px] transition-colors py-2 px-3"
-              href="#platform"
             >
-              <span>Explore the platform</span>
-              <ArrowRight className="size-3.5" />
-            </motion.a>
+              <Link
+                to="/platform"
+                className="contact-secondary inline-flex items-center gap-1.5 text-white/80 hover:text-white font-medium text-[13px] transition-colors py-2 px-3"
+              >
+                <span>Explore the platform</span>
+                <ArrowRight className="size-3.5" />
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
 

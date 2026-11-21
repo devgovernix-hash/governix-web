@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import { cn } from "@/utils/utils";
 
 function Brand({ nameClassName = "" }) {
   return (
-    <a
+    <Link
       className="inline-flex flex-none items-center gap-[9px]"
-      href="#top"
+      to="/"
       aria-label="Governix home"
     >
       <span
@@ -25,7 +26,7 @@ function Brand({ nameClassName = "" }) {
       >
         GOVERNIX
       </span>
-    </a>
+    </Link>
   );
 }
 

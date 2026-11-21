@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -88,13 +89,13 @@ function HeroSection() {
               transition={{ duration: 0.6, delay: 0.32, ease: "easeOut" }}
             >
               <Button asChild className="primary-cta">
-                <a href="#platform">
+                <Link to="/platform">
                   Explore Governix <ArrowRight />
-                </a>
+                </Link>
               </Button>
-              <a className="secondary-cta" href="#contact">
+              <Link className="secondary-cta" to="/#contact">
                 Book a demo <ArrowUpRight />
-              </a>
+              </Link>
             </motion.div>
             <motion.div
               className="hero-assurance"

@@ -3,13 +3,14 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Brand from "@/components/common/Brand";
 import { cn } from "@/utils/utils";
+import { Link } from "react-router-dom";
 
 const navItems = [
-  { label: "Platform", href: "#platform" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Features", href: "#features" },
-  { label: "Security", href: "#security" },
-  { label: "Resources", href: "#resources" },
+  { label: "Home", href: "/" },
+  { label: "Platform", href: "/platform" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Features", href: "/#features" },
+  { label: "Security", href: "/#use-cases" },
 ];
 
 function Navbar() {
@@ -28,25 +29,19 @@ function Navbar() {
           aria-label="Main navigation"
         >
           {navItems.map(({ label, href }) => (
-            <a
-              href={href}
+            <Link
+              to={href}
               key={label}
               onClick={() => setMenuOpen(false)}
               className="flex h-full items-center text-[13px] font-medium whitespace-nowrap text-gov-secondary transition-colors duration-180 hover:text-gov-accent tablet:text-[12px] mobile:min-h-[43px] mobile:justify-between mobile:border-b mobile:border-gov-border mobile:text-[12px] mobile:last:border-b-0"
             >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex flex-none items-center gap-[24px] tablet:gap-[16px] mobile:mr-[10px] mobile:ml-auto phone:mr-[6px] phone:gap-0">
-          <a
-            className="text-[13px] font-medium text-gov-secondary transition-colors duration-180 hover:text-gov-accent phone:hidden"
-            href="#contact"
-          >
-            Sign in
-          </a>
-          <a
-            href="#contact"
+          <Link
+            to="/#contact"
             className="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-[6px] bg-gov-accent px-[16px] text-[12px] font-semibold text-white shadow-none transition-all duration-180 hover:opacity-90 phone:h-[34px] phone:px-[10px] phone:text-[10px]"
             style={{ color: "#ffffff" }}
           >
@@ -55,7 +50,7 @@ function Navbar() {
               className="size-[13px] shrink-0 text-white phone:size-[12px]"
               style={{ color: "#ffffff" }}
             />
-          </a>
+          </Link>
         </div>
         <Button
           variant="ghost"
