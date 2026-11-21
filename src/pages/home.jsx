@@ -19,8 +19,8 @@ function Home() {
       <BankMarquee />
       <PlatformSection />
       <WorkflowSection />
-      <DocumentsSection />
       <AccessSection />
+      <DocumentsSection />
       <CapabilitiesSection />
       <UseCasesSection
         activeUseCase={activeUseCase}
