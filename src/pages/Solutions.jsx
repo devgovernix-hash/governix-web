@@ -1,7 +1,7 @@
 import React from "react";
 import SolutionsHero from "@/components/solutions/SolutionsHero";
 import BankingChallenges from "@/components/solutions/BankingChallenges";
-import SolutionsWorkflow from "@/components/solutions/SolutionsWorkflow";
+import OurBankingSolutions from "@/components/solutions/OurBankingSolutions";
 import SolutionsCTA from "@/components/solutions/SolutionsCTA";
 
 function Solutions() {
@@ -9,6 +9,7 @@ function Solutions() {
     <main id="top" className="governix-site">
       <SolutionsHero />
       <BankingChallenges />
+      <OurBankingSolutions />
       <SolutionsCTA />
     </main>
   );
