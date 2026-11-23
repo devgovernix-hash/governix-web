@@ -33,7 +33,7 @@ function Navbar() {
               to={href}
               key={label}
               onClick={() => setMenuOpen(false)}
-              className="flex h-full items-center text-[13px] font-medium whitespace-nowrap text-gov-secondary transition-colors duration-180 hover:text-gov-accent tablet:text-[12px] mobile:min-h-[43px] mobile:justify-between mobile:border-b mobile:border-gov-border mobile:text-[12px] mobile:last:border-b-0"
+              className="flex h-full items-center text-[13px] font-medium whitespace-nowrap text-gov-secondary transition-colors duration-180 hover:text-gov-accent tablet:text-[12px] mobile:min-h-[43px] mobile:justify-between mobile:border-b mobile:border-gov-border mobile:text-[12px] mobile:last:border-b-0 outline-none focus:outline-none focus-visible:outline-none"
             >
               {label}
             </Link>
