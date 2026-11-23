@@ -3,7 +3,7 @@ import { cn } from "@/utils/utils";
 
 function Brand({
   nameClassName = "",
-  showText = false,
+  showText = true,
   className = "",
   inverse = false,
 }) {
@@ -19,7 +19,12 @@ function Brand({
         <span />
       </span>
       {showText && (
-        <span className={cn("brand-name", nameClassName)}>
+        <span
+          className={cn(
+            "brand-name font-['Sora',sans-serif] text-[20px] font-semibold tracking-normal text-gov-text",
+            nameClassName,
+          )}
+        >
           governix
         </span>
       )}
