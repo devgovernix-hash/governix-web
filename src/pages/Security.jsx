@@ -1,13 +1,13 @@
 import React from "react";
 import SecurityHero from "@/components/security/SecurityHero";
-import EnterpriseSecuritySection from "@/components/features/EnterpriseSecuritySection";
+import SecurityCardsSection from "@/components/security/SecurityCardsSection";
 import ContactSection from "@/components/home/ContactSection";
 
 function Security() {
   return (
     <main id="top" className="governix-site">
       <SecurityHero />
-      <EnterpriseSecuritySection />
+      <SecurityCardsSection />
       <ContactSection />
     </main>
   );
