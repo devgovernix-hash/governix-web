@@ -54,71 +54,47 @@ const cardVariants = {
 };
 
 export default function FeatureOverview() {
-  const headlineWords = [
-    "Complete",
-    "Feature",
-    "Suite.",
-    "Engineered",
-    "for",
-    "Banking",
-    "Precision.",
-  ];
-
   return (
     <section
       id="core-features"
-      className="relative py-20 lg:py-28 bg-white border-t border-gov-border/60 overflow-hidden"
+      className="relative pt-6 sm:pt-8 lg:pt-10 pb-16 lg:pb-24 bg-white border-t border-gov-border/60 overflow-hidden"
     >
       {/* Background ambient radial aura */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-gradient-to-b from-gov-accent/6 via-gov-accent/2 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* SECTION HEADER: Two-column layout with animated typography */}
+        {/* SECTION HEADER: Two-column layout with 2-line title and baseline-aligned description */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-14 lg:mb-20"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 mb-6 lg:mb-8"
         >
-          {/* Left Column: Eyebrow + Headline */}
-          <div className="max-w-[720px] space-y-4">
-            <motion.div variants={titleWordVariants} className="inline-flex">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gov-border text-gov-accent text-[11px] font-mono font-semibold uppercase tracking-wider shadow-2xs">
-                <span className="size-2 rounded-full bg-gov-accent animate-pulse" />
-                Feature Overview
+          {/* Left Column: Exactly 2-Line Headline */}
+          <div className="max-w-[760px] shrink-0">
+            <h2 className="text-[clamp(24px,2.5vw,38px)] xl:text-[40px] font-semibold text-gov-text tracking-tight leading-[1.2] font-sans">
+              <span className="block sm:whitespace-nowrap">
+                Complete Feature Suite.
               </span>
-            </motion.div>
-
-            <h2 className="text-[clamp(30px,3.8vw,48px)] font-semibold text-gov-text tracking-tight leading-[1.18] font-sans flex flex-wrap gap-x-3 gap-y-1">
-              {headlineWords.map((word, index) => (
-                <motion.span
-                  key={index}
-                  variants={titleWordVariants}
-                  className={
-                    word.includes("Banking") || word.includes("Precision")
-                      ? "text-gov-accent font-semibold"
-                      : ""
-                  }
-                >
-                  {word}
-                </motion.span>
-              ))}
+              <span className="block sm:whitespace-nowrap">
+                Engineered for{" "}
+                <span className="text-gov-accent font-semibold">
+                  Banking Precision.
+                </span>
+              </span>
             </h2>
           </div>
 
           {/* Right Column: Narrative Description */}
-          <motion.div
-            variants={titleWordVariants}
-            className="max-w-[440px] lg:pb-2"
-          >
-            <p className="text-[14px] sm:text-[15px] text-gov-secondary leading-relaxed font-normal">
+          <div className="max-w-[400px] lg:pb-1 shrink-0">
+            <p className="text-[13.5px] sm:text-[14.5px] text-gov-secondary leading-relaxed font-normal">
               Presenting the complete feature collection in a unified
               architecture. From intelligent OCR parsing to automated delta
               diffing, Governix gives banking institutions zero-drift compliance
               control.
             </p>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* 6-CARD FEATURE GRID */}
