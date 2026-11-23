@@ -57,7 +57,7 @@ export default function FeatureOverview() {
   return (
     <section
       id="core-features"
-      className="relative pt-6 sm:pt-8 lg:pt-10 pb-16 lg:pb-24 bg-white border-t border-gov-border/60 overflow-hidden"
+      className="relative pt-10 sm:pt-12 lg:pt-14 pb-16 lg:pb-24 bg-white border-t border-gov-border/60 overflow-hidden"
     >
       {/* Background ambient radial aura */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-gradient-to-b from-gov-accent/6 via-gov-accent/2 to-transparent rounded-full blur-3xl pointer-events-none" />
@@ -69,7 +69,7 @@ export default function FeatureOverview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 mb-6 lg:mb-8"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10 mb-10 lg:mb-12"
         >
           {/* Left Column: Exactly 2-Line Headline */}
           <div className="max-w-[760px] shrink-0">
@@ -77,7 +77,7 @@ export default function FeatureOverview() {
               <span className="block sm:whitespace-nowrap">
                 Complete Feature Suite.
               </span>
-              <span className="block sm:whitespace-nowrap">
+              <span className="block sm:whitespace-nowrap mt-1.5 sm:mt-2">
                 Engineered for{" "}
                 <span className="text-gov-accent font-semibold">
                   Banking Precision.
