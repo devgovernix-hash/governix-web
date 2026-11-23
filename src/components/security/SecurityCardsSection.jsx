@@ -57,8 +57,9 @@ export default function SecurityCardsSection() {
           </h2>
           <p className="text-[14.5px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal">
             Explore our hardware-enforced cryptographic isolation, sub-second
-            telemetry radar, and automated compliance gates engineered specifically
-            for scheduled commercial banks and financial institutions.
+            telemetry radar, and automated compliance gates engineered
+            specifically for scheduled commercial banks and financial
+            institutions.
           </p>
         </div>
 
