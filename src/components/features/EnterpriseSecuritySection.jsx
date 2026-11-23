@@ -81,12 +81,13 @@ export default function EnterpriseSecuritySection() {
           >
             {/* Headline & Description */}
             <div className="space-y-2">
-              <h2 className="text-[clamp(26px,3.2vw,38px)] font-semibold text-white tracking-tight font-sans">
-                Enterprise Security
+              <h2 className="text-[clamp(26px,3.2vw,38px)] font-semibold text-white tracking-tight font-sans leading-tight">
+                Bank-Grade Security &amp;{" "}
+                <span className="text-gov-accent">Data Protection</span>
               </h2>
               <p className="text-[13.5px] sm:text-[14px] text-white/60 leading-relaxed font-normal max-w-[540px]">
-                Bank-grade cryptographic protection and access controls built
-                for strict institutional regulatory compliance.
+                Cryptographic isolation, role-based permissions, and immutable
+                audit trails built for strict institutional compliance.
               </p>
             </div>
 
