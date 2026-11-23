@@ -24,6 +24,7 @@ function Footer({ setActiveUseCase }) {
           <div className="footer-column">
             <span>PLATFORM</span>
             <Link to="/platform">Overview</Link>
+            <Link to="/features">Core features</Link>
             <Link to="/#documents">Document governance</Link>
             <Link to="/#intelligence">Knowledge intelligence</Link>
             <Link to="/#access">Access management</Link>

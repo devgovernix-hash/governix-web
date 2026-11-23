@@ -6,6 +6,7 @@ import ScrollToTop from "../components/common/ScrollToTop";
 import Home from "../pages/home";
 import Platform from "../pages/Platform";
 import Solutions from "../pages/Solutions";
+import Features from "../pages/Features";
 import NotFound from "../pages/NotFound";
 
 function routes() {
@@ -18,6 +19,7 @@ function routes() {
           <Route path="/" element={<Home />} />
           <Route path="/platform" element={<Platform />} />
           <Route path="/solutions" element={<Solutions />} />
+          <Route path="/features" element={<Features />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
