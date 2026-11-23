@@ -46,7 +46,7 @@ const KNOWLEDGE_PILLARS = [
 
 export default function IntelligentBankingKnowledge() {
   return (
-    <section className="relative py-24 sm:py-32 bg-white text-gov-text border-b border-gov-border overflow-hidden">
+    <section className="relative pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white text-gov-text border-b border-gov-border overflow-hidden">
       <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         {/* ============================================================ */}
         {/* CENTERED HEADER                                              */}
