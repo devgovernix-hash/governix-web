@@ -153,7 +153,11 @@ export default function FeatureOverview() {
               {/* Central Document Card Mockup */}
               <motion.div
                 animate={{ y: [0, -3, 0] }}
-                transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 4.5,
+                  ease: "easeInOut",
+                }}
                 className="relative z-10 w-[90%] max-w-[260px] rounded-xl bg-white border border-gov-border p-3.5 shadow-sm space-y-2.5"
               >
                 {/* File Header */}
@@ -219,7 +223,11 @@ export default function FeatureOverview() {
               {/* Floating Prompt Bar (similar to reference image "Ask me anything...") */}
               <motion.div
                 animate={{ y: [0, -3, 0] }}
-                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 4,
+                  ease: "easeInOut",
+                }}
                 className="relative z-10 w-full max-w-[250px] px-3.5 py-2 rounded-full bg-white border border-gov-border shadow-xs flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
@@ -288,7 +296,11 @@ export default function FeatureOverview() {
               {/* Floating Satellite Category Badges */}
               <motion.span
                 animate={{ y: [0, -3, 0] }}
-                transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 3.2,
+                  ease: "easeInOut",
+                }}
                 className="absolute top-4 left-4 z-10 px-2 py-1 rounded-full bg-white border border-gov-border text-[9.5px] font-mono text-gov-text shadow-xs"
               >
                 Video-KYC
@@ -296,7 +308,11 @@ export default function FeatureOverview() {
 
               <motion.span
                 animate={{ y: [0, 3, 0] }}
-                transition={{ repeat: Infinity, duration: 3.8, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 3.8,
+                  ease: "easeInOut",
+                }}
                 className="absolute top-5 right-4 z-10 px-2 py-1 rounded-full bg-white border border-gov-border text-[9.5px] font-mono text-gov-accent font-semibold shadow-xs"
               >
                 ANBC Limits
@@ -304,7 +320,11 @@ export default function FeatureOverview() {
 
               <motion.span
                 animate={{ y: [0, -2, 0] }}
-                transition={{ repeat: Infinity, duration: 4.1, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 4.1,
+                  ease: "easeInOut",
+                }}
                 className="absolute bottom-4 left-6 z-10 px-2 py-1 rounded-full bg-white border border-gov-border text-[9.5px] font-mono text-gov-text shadow-xs"
               >
                 Credit Risk
@@ -312,7 +332,11 @@ export default function FeatureOverview() {
 
               <motion.span
                 animate={{ y: [0, 3, 0] }}
-                transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 3.5,
+                  ease: "easeInOut",
+                }}
                 className="absolute bottom-5 right-5 z-10 px-2 py-1 rounded-full bg-white border border-gov-border text-[9.5px] font-mono text-gov-text shadow-xs"
               >
                 Audit SOP
@@ -333,22 +357,76 @@ export default function FeatureOverview() {
           </motion.div>
 
           {/* ==============================================================
-              CARD 4: Policy Version Control
+              ROW 2 - BOX 1: 2-BOX SPACING (Policy Version Control & Compliance Tracking)
               ============================================================== */}
           <motion.div
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 lg:col-span-2 md:col-span-2"
           >
-            {/* Visual Canvas Area: Delta Diff Comparison */}
-            <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex items-center justify-center p-4 select-none">
-              <motion.div
-                animate={{ y: [0, -3, 0] }}
-                transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-                className="relative z-10 w-[92%] max-w-[260px] rounded-xl bg-white border border-gov-border p-3 shadow-sm space-y-2"
-              >
-                {/* Version Branch Bar */}
+            {/* Left Narrative & Details */}
+            <div className="w-full lg:w-[48%] space-y-4 text-left">
+              {/* Feature Badges */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-gov-accent text-[10.5px] font-mono font-semibold">
+                  Policy Version Control
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-gov-soft border border-gov-border text-gov-secondary text-[10.5px] font-mono font-semibold">
+                  Compliance Tracking
+                </span>
+              </div>
+
+              {/* Headline */}
+              <h3 className="text-[20px] lg:text-[23px] font-semibold text-gov-text tracking-tight font-sans leading-snug group-hover:text-gov-accent transition-colors">
+                Automated Policy Version Control & Compliance Tracking
+              </h3>
+
+              {/* Description */}
+              <p className="text-[13px] text-gov-secondary leading-relaxed font-normal">
+                Automated line-by-line delta diffing instantly pinpoints
+                statutory amendments between central bank releases and internal
+                bank SOPs, while continuous cryptographic audit logging
+                guarantees zero compliance drift across branch banking
+                operations.
+              </p>
+
+              {/* Key Highlights */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[11px] font-mono text-gov-secondary">
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
+                  <span>Sub-second delta diffing</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
+                  <span>100% cryptographic audit SLA</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
+                  <span>Zonal amendment broadcast</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
+                  <span>Zero compliance blind spots</span>
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <div className="pt-2">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gov-accent hover:bg-gov-accent/90 text-white text-[12.5px] font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
+                >
+                  <span>Explore Compliance Diffing</span>
+                  <ArrowRight className="size-3.5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Dual Visual Canvas (Delta Diffing + Compliance Radar) */}
+            <div className="w-full lg:w-[50%] rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 p-4 space-y-3 select-none">
+              {/* 1) Version Diffing Card */}
+              <div className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2">
                 <div className="flex items-center justify-between text-[10px] font-mono border-b border-gov-border/60 pb-1.5">
                   <div className="flex items-center gap-1 text-gov-muted">
                     <GitCompare className="size-3 text-gov-accent" />
@@ -356,103 +434,53 @@ export default function FeatureOverview() {
                     <ArrowRight className="size-2.5" />
                     <span className="text-gov-accent font-bold">v2024.1</span>
                   </div>
-                  <span className="text-gov-accent font-bold">Active</span>
+                  <span className="text-gov-accent font-bold">
+                    Active Branch
+                  </span>
                 </div>
 
-                {/* Strikethrough & Added Lines */}
                 <div className="space-y-1 text-[9px] font-mono leading-tight">
                   <div className="p-1.5 rounded bg-rose-50 border border-rose-200/80 text-rose-700 line-through">
                     - Video KYC Retention: 5 Years
                   </div>
                   <div className="p-1.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">
-                    + Video KYC Retention: 10 Years
+                    + Video KYC Retention: 10 Years (Mandatory)
                   </div>
                 </div>
-
-                <div className="flex items-center justify-between text-[9px] font-mono text-gov-muted pt-0.5">
-                  <span>Delta Confirmed</span>
-                  <span className="text-emerald-700 font-medium">100% Conformance</span>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Text & Content */}
-            <div className="mt-6 text-center">
-              <h3 className="text-[18px] font-semibold text-gov-text tracking-tight font-sans group-hover:text-gov-accent transition-colors">
-                Policy Version Control
-              </h3>
-              <p className="mt-2.5 text-[13px] text-gov-secondary leading-relaxed font-normal">
-                Automated line-by-line delta diffing highlighting statutory
-                amendments between central bank releases and internal operating
-                guidelines.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* ==============================================================
-              CARD 5: Compliance Tracking
-              ============================================================== */}
-          <motion.div
-            variants={cardVariants}
-            whileHover={{ y: -6 }}
-            transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
-          >
-            {/* Visual Canvas Area: Live Compliance Radar */}
-            <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex flex-col items-center justify-center p-4 gap-2.5 select-none">
-              {/* Radar pulse background */}
-              <div className="absolute size-32 rounded-full border border-gov-accent/20 animate-ping opacity-25" />
-              <div className="absolute size-24 rounded-full border border-gov-accent/30" />
-
-              {/* Status Badge */}
-              <div className="relative z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gov-border shadow-xs">
-                <span className="flex size-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
-                  <ShieldCheck className="size-3.5" />
-                </span>
-                <span className="text-[11.5px] font-mono font-bold text-gov-text">
-                  Zero Compliance Drift
-                </span>
               </div>
 
-              {/* Multi-tier Alert Card */}
-              <div className="relative z-10 w-full max-w-[240px] p-2 rounded-xl bg-white/95 border border-gov-border shadow-2xs space-y-1 text-left">
-                <div className="flex items-center justify-between text-[9px] font-mono">
-                  <span className="text-gov-secondary font-medium">
-                    Continuous Audit SLA
+              {/* 2) Compliance Tracking Radar & SLA Bar */}
+              <div className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-bold text-gov-text">
+                    <ShieldCheck className="size-3.5 text-emerald-600" />
+                    <span>Zero Compliance Drift</span>
+                  </div>
+                  <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                    100% Sealed
                   </span>
-                  <span className="text-emerald-700 font-bold">100% Sealed</span>
                 </div>
+
                 <div className="h-1.5 w-full bg-gov-soft rounded-full overflow-hidden">
                   <div className="h-full w-full bg-gradient-to-r from-gov-accent to-emerald-500 rounded-full" />
                 </div>
-                <div className="text-[8.5px] font-mono text-gov-muted flex items-center justify-between">
-                  <span>Cryptographic Hash</span>
-                  <span>SHA-256 Valid</span>
+
+                <div className="flex items-center justify-between text-[8.5px] font-mono text-gov-muted">
+                  <span>Continuous Zonal Sync</span>
+                  <span>SHA-256 Cryptographic Hash</span>
                 </div>
               </div>
-            </div>
-
-            {/* Text & Content */}
-            <div className="mt-6 text-center">
-              <h3 className="text-[18px] font-semibold text-gov-text tracking-tight font-sans group-hover:text-gov-accent transition-colors">
-                Compliance Tracking
-              </h3>
-              <p className="mt-2.5 text-[13px] text-gov-secondary leading-relaxed font-normal">
-                Continuous statutory audit logging with automated deadline
-                alerts, operational gap detection, and sealed regulatory
-                reports.
-              </p>
             </div>
           </motion.div>
 
           {/* ==============================================================
-              CARD 6: Document Analytics
+              ROW 2 - BOX 2: SINGLE BOX SPACING (Document Analytics)
               ============================================================== */}
           <motion.div
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between lg:col-span-1 md:col-span-2"
           >
             {/* Visual Canvas Area: Analytics Telemetry */}
             <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex flex-col items-center justify-center p-4 gap-2.5 select-none">
