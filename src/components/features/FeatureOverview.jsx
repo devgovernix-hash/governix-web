@@ -366,14 +366,14 @@ export default function FeatureOverview() {
             className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 lg:col-span-2 md:col-span-2"
           >
             {/* Left Narrative & Details */}
-            <div className="w-full lg:w-[48%] space-y-4 text-left">
+            <div className="w-full lg:w-[48%] flex flex-col justify-center space-y-5 lg:space-y-6 text-left">
               {/* Headline */}
               <h3 className="text-[20px] lg:text-[23px] font-semibold text-gov-text tracking-tight font-sans leading-snug group-hover:text-gov-accent transition-colors">
                 Automated Policy Version Control & Compliance Tracking
               </h3>
 
               {/* Description */}
-              <p className="text-[13px] text-gov-secondary leading-relaxed font-normal">
+              <p className="text-[13px] lg:text-[13.5px] text-gov-secondary leading-relaxed font-normal">
                 Automated line-by-line delta diffing instantly pinpoints
                 statutory amendments between central bank releases and internal
                 bank SOPs, while continuous cryptographic audit logging
@@ -385,15 +385,24 @@ export default function FeatureOverview() {
             {/* Right Dual Visual Canvas (Delta Diffing + Compliance Radar) */}
             <div className="w-full lg:w-[50%] rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 p-4 space-y-3 select-none">
               {/* 1) Version Diffing Card */}
-              <div className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2">
+              <motion.div
+                animate={{ y: [0, -3, 0] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 4.2,
+                  ease: "easeInOut",
+                }}
+                className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2"
+              >
                 <div className="flex items-center justify-between text-[10px] font-mono border-b border-gov-border/60 pb-1.5">
-                  <div className="flex items-center gap-1 text-gov-muted">
+                  <div className="flex items-center gap-1.5 text-gov-muted">
                     <GitCompare className="size-3 text-gov-accent" />
                     <span>v2023.2</span>
                     <ArrowRight className="size-2.5" />
                     <span className="text-gov-accent font-bold">v2024.1</span>
                   </div>
-                  <span className="text-gov-accent font-bold">
+                  <span className="inline-flex items-center gap-1.5 text-gov-accent font-bold">
+                    <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
                     Active Branch
                   </span>
                 </div>
@@ -406,29 +415,49 @@ export default function FeatureOverview() {
                     + Video KYC Retention: 10 Years (Mandatory)
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* 2) Compliance Tracking Radar & SLA Bar */}
-              <div className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2">
+              <motion.div
+                animate={{ y: [0, 3, 0] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 4.8,
+                  ease: "easeInOut",
+                }}
+                className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2"
+              >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-bold text-gov-text">
                     <ShieldCheck className="size-3.5 text-emerald-600" />
                     <span>Zero Compliance Drift</span>
                   </div>
-                  <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                    <span className="size-1 rounded-full bg-emerald-500 animate-pulse" />
                     100% Sealed
                   </span>
                 </div>
 
                 <div className="h-1.5 w-full bg-gov-soft rounded-full overflow-hidden">
-                  <div className="h-full w-full bg-gradient-to-r from-gov-accent to-emerald-500 rounded-full" />
+                  <motion.div
+                    animate={{ width: ["82%", "100%", "82%"] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 3.6,
+                      ease: "easeInOut",
+                    }}
+                    className="h-full bg-gradient-to-r from-gov-accent to-emerald-500 rounded-full"
+                  />
                 </div>
 
                 <div className="flex items-center justify-between text-[8.5px] font-mono text-gov-muted">
-                  <span>Continuous Zonal Sync</span>
+                  <span className="flex items-center gap-1">
+                    <span className="size-1 rounded-full bg-emerald-500 animate-pulse" />
+                    Continuous Zonal Sync
+                  </span>
                   <span>SHA-256 Cryptographic Hash</span>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
 
