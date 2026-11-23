@@ -1,42 +1,46 @@
+import { useState } from "react";
 import {
   BookmarkCheck,
-  Bot,
   CheckCircle2,
-  FileCheck2,
   GitBranch,
-  Layers,
   MessageSquareCode,
   RefreshCw,
   Sparkles,
 } from "lucide-react";
 import { motion } from "motion/react";
+import documentImg from "@/assets/solution/document.jpg";
 
 const KNOWLEDGE_PILLARS = [
   {
+    id: "nlp",
     title: "Natural-Language Questions",
     desc: "Ask complex policy, credit underwriting limits, or branch SOP queries in everyday conversational language without syntax barriers.",
     badge: "Plain Language",
     icon: MessageSquareCode,
   },
   {
+    id: "grounded",
     title: "Contextual & Grounded Answers",
     desc: "Receive synthesized, accurate responses grounded strictly in official institutional manuals, completely eliminating guesswork and hallucination.",
     badge: "Zero Drift",
     icon: CheckCircle2,
   },
   {
+    id: "citations",
     title: "Exact Document Citations",
     desc: "Deep-link directly to official circulars with clause coordinates, paragraph numbers, and effective gazette dates for instant auditability.",
     badge: "Clause Verified",
     icon: BookmarkCheck,
   },
   {
+    id: "provenance",
     title: "Cross-Department Provenance",
     desc: "Automatically cross-reference central bank directives against regional credit addendums, guaranteeing zero policy conflicts between branches.",
     badge: "Multi-Zone",
     icon: GitBranch,
   },
   {
+    id: "sync",
     title: "Continuous Delta Synchronization",
     desc: "Automatically tracks circular revisions, partial supersessions, and regulatory amendments so bank teams always execute on current statutory law.",
     badge: "Real-Time Sync",
@@ -45,15 +49,23 @@ const KNOWLEDGE_PILLARS = [
 ];
 
 export default function IntelligentBankingKnowledge() {
+  const [activeItem, setActiveItem] = useState(0);
+
   return (
     <section className="relative pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white text-gov-text border-b border-gov-border overflow-hidden">
-      <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
+      {/* Background Subtle Ambience */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#f0f1f4_1px,transparent_1px)] [background-size:28px_28px] opacity-60"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         {/* ============================================================ */}
         {/* CENTERED HEADER                                              */}
         {/* ============================================================ */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-18">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -113,42 +125,50 @@ export default function IntelligentBankingKnowledge() {
             transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="mt-3 text-[14.5px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal"
           >
-            Access institutional banking information through natural-language questions,
-            contextual grounded answers, and exact document clause citations.
+            Access institutional banking information through natural-language
+            questions, contextual grounded answers, and exact document clause
+            citations.
           </motion.p>
         </div>
 
         {/* ============================================================ */}
-        {/* MAIN EMBEDDED CONTAINER (Coordinated Opposing Animation)     */}
+        {/* MAIN EMBEDDED CONTAINER (Loading & Scroll Animations)        */}
         {/* ============================================================ */}
-        <div className="rounded-3xl border border-gov-border bg-gov-background/40 p-6 sm:p-10 lg:p-12 shadow-xs overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-3xl border border-gov-border bg-gov-background/50 p-6 sm:p-10 lg:p-12 shadow-xs overflow-hidden backdrop-blur-xs"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* Left 5 Cols: Enters from the Left on load */}
+            {/* Left 5 Cols: Enters from the Left on scroll/load */}
             <motion.div
-              initial={{ opacity: 0, x: -50, scale: 0.95 }}
+              initial={{ opacity: 0, x: -50, scale: 0.96 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[4/3] lg:aspect-[4/4.8] w-full shadow-sm border border-gov-border/80 group">
+              <div className="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[4/3] lg:aspect-[4/4.8] w-full shadow-sm border border-gov-border group bg-white">
+                {/* Local Banking Document Image */}
                 <img
-                  src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80"
-                  alt="Banking professional accessing intelligent institutional knowledge on laptop"
+                  src={documentImg}
+                  alt="Banking documents and institutional knowledge copilot"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
 
-                {/* Ambient Bottom Gradient Overlay */}
+                {/* Subtle Ambient Bottom Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
-                {/* Floating Grounded Telemetry Badge */}
+                {/* Floating Bottom Telemetry Badge */}
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.45 }}
-                  className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/50 shadow-xs flex items-center justify-between"
+                  transition={{ duration: 0.6, delay: 0.35 }}
+                  className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-xs flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
                     <span className="flex size-6 items-center justify-center rounded-md bg-emerald-100 text-emerald-800">
@@ -166,32 +186,47 @@ export default function IntelligentBankingKnowledge() {
               </div>
             </motion.div>
 
-            {/* Right 7 Cols: Enters from the Right on load with Staggered Items */}
+            {/* Right 7 Cols: Enters from the Right on scroll/load with Staggered Items */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 space-y-4 sm:space-y-5 pl-0 lg:pl-2"
+              className="lg:col-span-7 space-y-3 sm:space-y-3.5 pl-0 lg:pl-2"
             >
               {KNOWLEDGE_PILLARS.map((item, idx) => {
                 const Icon = item.icon;
+                const isSelected = activeItem === idx;
 
                 return (
                   <motion.div
                     key={item.title}
-                    initial={{ opacity: 0, x: 30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-30px" }}
+                    initial={{ opacity: 0, x: 30, y: 10 }}
+                    whileInView={{ opacity: 1, x: 0, y: 0 }}
+                    viewport={{ once: true, margin: "-20px" }}
                     transition={{
-                      duration: 0.65,
-                      delay: 0.15 + idx * 0.1,
+                      duration: 0.6,
+                      delay: 0.12 + idx * 0.08,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    whileHover={{ x: 4, transition: { duration: 0.2 } }}
-                    className="group flex items-start gap-4 text-left p-2.5 rounded-2xl hover:bg-white/80 transition-all duration-200 cursor-pointer"
+                    whileHover={{
+                      x: 6,
+                      transition: { duration: 0.2, ease: "easeOut" },
+                    }}
+                    onClick={() => setActiveItem(idx)}
+                    className={`group flex items-start gap-4 text-left p-3.5 rounded-2xl transition-all duration-200 cursor-pointer border ${
+                      isSelected
+                        ? "bg-white border-gov-accent/40 shadow-xs"
+                        : "bg-transparent hover:bg-white border-transparent hover:border-gov-border/80 shadow-none hover:shadow-2xs"
+                    }`}
                   >
-                    <span className="flex size-9.5 shrink-0 items-center justify-center rounded-xl bg-white border border-gov-border text-gov-secondary group-hover:text-gov-accent group-hover:border-gov-accent/40 group-hover:bg-gov-soft/50 shadow-2xs transition-all duration-200 mt-0.5">
+                    <span
+                      className={`flex size-9.5 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 mt-0.5 ${
+                        isSelected
+                          ? "bg-gov-soft text-gov-accent border-gov-accent/40 scale-105"
+                          : "bg-white border-gov-border text-gov-secondary group-hover:text-gov-accent group-hover:border-gov-accent/40 group-hover:bg-gov-soft/60 group-hover:scale-105 shadow-2xs"
+                      }`}
+                    >
                       <Icon className="size-4.5" />
                     </span>
 
@@ -199,11 +234,21 @@ export default function IntelligentBankingKnowledge() {
                       <div className="flex items-center justify-between gap-2">
                         <h3
                           style={{ fontFamily: "Sora, sans-serif" }}
-                          className="text-[15.5px] sm:text-[16.5px] font-semibold text-gov-text tracking-tight group-hover:text-gov-accent transition-colors"
+                          className={`text-[15px] sm:text-[16px] font-semibold tracking-tight transition-colors ${
+                            isSelected
+                              ? "text-gov-accent"
+                              : "text-gov-text group-hover:text-gov-accent"
+                          }`}
                         >
                           {item.title}
                         </h3>
-                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-gov-background border border-gov-border text-gov-muted group-hover:border-gov-accent/30 group-hover:text-gov-accent transition-colors">
+                        <span
+                          className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border transition-colors ${
+                            isSelected
+                              ? "bg-gov-soft text-gov-accent border-gov-accent/30"
+                              : "bg-gov-background border-gov-border text-gov-muted group-hover:border-gov-accent/30 group-hover:text-gov-accent"
+                          }`}
+                        >
                           {item.badge}
                         </span>
                       </div>
@@ -216,7 +261,7 @@ export default function IntelligentBankingKnowledge() {
               })}
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
