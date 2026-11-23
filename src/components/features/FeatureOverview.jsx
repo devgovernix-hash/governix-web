@@ -57,7 +57,7 @@ export default function FeatureOverview() {
   return (
     <section
       id="core-features"
-      className="relative pt-10 sm:pt-12 lg:pt-14 pb-16 lg:pb-24 bg-white border-t border-gov-border/60 overflow-hidden"
+      className="relative pt-12 sm:pt-14 lg:pt-18 pb-16 lg:pb-24 bg-white border-t border-gov-border/60 overflow-hidden"
     >
       {/* Background ambient radial aura */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-gradient-to-b from-gov-accent/6 via-gov-accent/2 to-transparent rounded-full blur-3xl pointer-events-none" />
