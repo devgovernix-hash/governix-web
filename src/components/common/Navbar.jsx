@@ -10,7 +10,7 @@ const navItems = [
   { label: "Platform", href: "/platform" },
   { label: "Solutions", href: "/solutions" },
   { label: "Features", href: "/features" },
-  { label: "Security", href: "/#use-cases" },
+  { label: "Security", href: "/security" },
 ];
 
 function Navbar() {
