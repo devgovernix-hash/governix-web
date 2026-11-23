@@ -2,13 +2,10 @@ import { useState } from "react";
 import {
   ArrowRight,
   Bot,
-  Compass,
   FileCheck2,
-  Files,
   Search,
   ShieldCheck,
   Workflow,
-  Zap,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
@@ -166,19 +163,40 @@ export default function OurBankingSolutions() {
   const activeSolution = SOLUTIONS[activeIndex];
 
   return (
-    <section className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border">
+    <section className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden">
       <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         {/* ============================================================ */}
-        {/* TOP SECTION HEADER (Clean layout matching reference)         */}
+        {/* TOP SECTION HEADER (With Text & Entrance Animations)         */}
         {/* ============================================================ */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-gov-border/70">
           <div className="max-w-xl text-left">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-emerald-600 uppercase">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
+            {/* Eyebrow */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-emerald-600 uppercase"
+            >
+              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Our Banking Solutions</span>
-            </div>
+            </motion.div>
 
-            <h2
+            {/* Masked Kinetic Headline Reveal */}
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: {
+                    staggerChildren: 0.12,
+                    delayChildren: 0.08,
+                  },
+                },
+              }}
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 600,
@@ -187,22 +205,67 @@ export default function OurBankingSolutions() {
               }}
               className="mt-3 text-3xl sm:text-4xl lg:text-[44px] leading-tight"
             >
-              Intelligent Solutions <br className="hidden sm:inline" />
-              Built for Modern Banking
-            </h2>
+              <span className="block overflow-hidden py-0.5">
+                <motion.span
+                  className="block"
+                  variants={{
+                    hidden: { y: "115%", opacity: 0 },
+                    visible: {
+                      y: 0,
+                      opacity: 1,
+                      transition: {
+                        duration: 0.75,
+                        ease: [0.16, 1, 0.3, 1],
+                      },
+                    },
+                  }}
+                >
+                  Intelligent Solutions
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden py-0.5">
+                <motion.span
+                  className="block"
+                  variants={{
+                    hidden: { y: "115%", opacity: 0 },
+                    visible: {
+                      y: 0,
+                      opacity: 1,
+                      transition: {
+                        duration: 0.75,
+                        ease: [0.16, 1, 0.3, 1],
+                      },
+                    },
+                  }}
+                >
+                  Built for Modern Banking
+                </motion.span>
+              </span>
+            </motion.h2>
           </div>
 
-          <div className="max-w-md text-left lg:text-right">
+          {/* Subtitle Description */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              duration: 0.65,
+              delay: 0.2,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="max-w-md text-left lg:text-right"
+          >
             <p className="text-[14px] text-gov-secondary leading-relaxed font-normal">
               Introduce five core solution areas engineered to simplify
               institutional documentation, compliance verification, and branch
               execution.
             </p>
-          </div>
+          </motion.div>
         </div>
 
         {/* ============================================================ */}
-        {/* TWO-COLUMN MAIN WORKSPACE (Exact visual style from reference) */}
+        {/* TWO-COLUMN MAIN WORKSPACE                                    */}
         {/* ============================================================ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-12 items-center">
           {/* ========================================================== */}
@@ -214,13 +277,27 @@ export default function OurBankingSolutions() {
               const isActive = activeIndex === idx;
 
               return (
-                <div key={item.id}>
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-30px" }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.12 + idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
                   {isActive ? (
-                    // ACTIVE ITEM: Clean elevated white card with icon, title & description
+                    // ACTIVE ITEM: Elevated card with smooth spring layout transition
                     <motion.div
                       layoutId="active-solution-card"
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="p-4 sm:p-5 rounded-2xl bg-white border border-gov-border shadow-xs space-y-1.5"
+                      transition={{
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 30,
+                      }}
+                      className="p-4 sm:p-5 rounded-2xl bg-white border border-gov-accent/35 shadow-xs space-y-1.5"
                     >
                       <div className="flex items-center gap-3">
                         <span className="flex size-7 items-center justify-center rounded-lg bg-gov-soft text-gov-accent">
@@ -235,8 +312,10 @@ export default function OurBankingSolutions() {
                       </p>
                     </motion.div>
                   ) : (
-                    // INACTIVE ITEM: Clean minimal text row with icon
-                    <button
+                    // INACTIVE ITEM: Interactive hover row with micro-motion
+                    <motion.button
+                      whileHover={{ x: 5 }}
+                      transition={{ duration: 0.18, ease: "easeOut" }}
                       onClick={() => setActiveIndex(idx)}
                       className="w-full flex items-center gap-3 py-3 px-4 rounded-xl text-left text-gov-secondary hover:text-gov-text transition-colors duration-180 cursor-pointer group"
                     >
@@ -244,34 +323,46 @@ export default function OurBankingSolutions() {
                       <span className="text-[14px] font-medium tracking-tight">
                         {item.title}
                       </span>
-                    </button>
+                    </motion.button>
                   )}
-                </div>
+                </motion.div>
               );
             })}
 
             {/* Bottom CTA Button */}
-            <div className="pt-6">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.55 }}
+              className="pt-6"
+            >
               <Link
                 to="/#contact"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-6 text-[13px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-6 text-[13px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer"
                 style={{ color: "#ffffff" }}
               >
                 <span className="!text-white" style={{ color: "#ffffff" }}>
                   Explore Solutions Demo
                 </span>
                 <ArrowRight
-                  className="size-3.5 text-white"
+                  className="size-3.5 text-white group-hover:translate-x-1 transition-transform duration-200"
                   style={{ color: "#ffffff" }}
                 />
               </Link>
-            </div>
+            </motion.div>
           </div>
 
           {/* ========================================================== */}
           {/* RIGHT COLUMN: Soft Canvas with Floating Visual Metrics Card */}
           {/* ========================================================== */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: 40, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
             <div className="relative rounded-3xl bg-gov-background/60 border border-gov-border p-6 sm:p-12 lg:p-14 flex items-center justify-center min-h-[380px] sm:min-h-[420px] overflow-hidden">
               {/* Subtle Ambient Grid Background inside the Canvas */}
               <div
@@ -283,11 +374,11 @@ export default function OurBankingSolutions() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSolution.id}
-                  initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: -10 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative z-10 w-full max-w-[480px] rounded-2xl bg-white border border-gov-border p-6 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.05)] space-y-6"
+                  exit={{ opacity: 0, scale: 0.96, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative z-10 w-full max-w-[480px] rounded-2xl bg-white border border-gov-border p-6 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.06)] space-y-6"
                 >
                   {/* Visual Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-gov-border/70">
@@ -318,8 +409,8 @@ export default function OurBankingSolutions() {
                             initial={{ width: 0 }}
                             animate={{ width: `${bar.pct}%` }}
                             transition={{
-                              duration: 0.65,
-                              delay: 0.1 * i,
+                              duration: 0.75,
+                              delay: 0.12 + 0.1 * i,
                               ease: [0.16, 1, 0.3, 1],
                             }}
                             className={`h-full rounded-full ${bar.color}`}
@@ -333,8 +424,8 @@ export default function OurBankingSolutions() {
                               left: `calc(${bar.pct}% - 14px)`,
                             }}
                             transition={{
-                              duration: 0.65,
-                              delay: 0.1 * i,
+                              duration: 0.75,
+                              delay: 0.12 + 0.1 * i,
                               ease: [0.16, 1, 0.3, 1],
                             }}
                             className="absolute -top-6 flex flex-col items-center pointer-events-none"
@@ -359,7 +450,7 @@ export default function OurBankingSolutions() {
                 </motion.div>
               </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

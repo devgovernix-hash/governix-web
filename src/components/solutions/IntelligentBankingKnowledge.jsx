@@ -160,7 +160,7 @@ export default function IntelligentBankingKnowledge() {
                 />
 
                 {/* Subtle Ambient Bottom Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
 
                 {/* Floating Bottom Telemetry Badge */}
                 <motion.div
@@ -168,7 +168,7 @@ export default function IntelligentBankingKnowledge() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.35 }}
-                  className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-xs flex items-center justify-between"
+                  className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 h-auto p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-xs flex items-center justify-between pointer-events-auto"
                 >
                   <div className="flex items-center gap-2">
                     <span className="flex size-6 items-center justify-center rounded-md bg-emerald-100 text-emerald-800">
