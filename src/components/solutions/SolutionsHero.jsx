@@ -1,35 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Calendar, Sparkles } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowRight, ArrowUpRight, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-
-const HERO_PILLARS = [
-  {
-    title: "Banking Information",
-    subtitle: "Unified Knowledge",
-    description:
-      "Consolidate fragmented circulars, credit manuals, and branch SOPs into a single semantic layer for instant, verified retrieval.",
-  },
-  {
-    title: "Intelligent Documentation",
-    subtitle: "Clause-Level Index",
-    description:
-      "Transform static 500-page banking policies into living, clause-indexed assets with automated amendment diffing and version governance.",
-  },
-  {
-    title: "Regulatory Compliance",
-    subtitle: "Zero Compliance Drift",
-    description:
-      "Continuously synchronize with central bank directives, track revisions automatically, and provide immutable audit trails for inspections.",
-  },
-  {
-    title: "Operational Processes",
-    subtitle: "Frontline Velocity",
-    description:
-      "Empower branch tellers, credit underwriters, and customer service teams with sub-second procedural guidance and exact clause citations.",
-  },
-];
 
 export default function SolutionsHero() {
   const canvasRef = useRef(null);
@@ -109,7 +82,7 @@ export default function SolutionsHero() {
       currentOpacity = Math.min(1, easeProgress * 1.15);
 
       const cx = width / 2;
-      const cy = height / 2 - 15;
+      const cy = height / 2;
       const fov = 440;
 
       // Smooth rotation with mouse influence
@@ -177,7 +150,7 @@ export default function SolutionsHero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[calc(100vh-68px)] w-full overflow-hidden bg-gov-background text-gov-text flex flex-col justify-between selection:bg-gov-soft selection:text-gov-text"
+      className="relative min-h-[calc(100vh-68px)] w-full overflow-hidden bg-gov-background text-gov-text flex flex-col items-center justify-center border-b border-gov-border selection:bg-gov-soft selection:text-gov-text"
     >
       {/* Background Ambient Radial Glow */}
       <motion.div
@@ -197,7 +170,7 @@ export default function SolutionsHero() {
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 0.45, x: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 hidden xl:flex flex-col justify-between py-16 select-none"
+        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 hidden xl:flex flex-col justify-between py-20 select-none"
         aria-hidden="true"
       >
         <div className="border-l border-gov-border/70 h-full w-full relative">
@@ -250,7 +223,7 @@ export default function SolutionsHero() {
       {/* ============================================================ */}
       {/* CENTERED HERO CONTENT (Directly over the particle sphere)    */}
       {/* ============================================================ */}
-      <div className="relative z-10 mx-auto w-[min(calc(100%_-_40px),1380px)] px-4 pt-16 sm:pt-24 pb-12 flex-1 flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 mx-auto w-[min(calc(100%_-_40px),1380px)] px-4 py-20 sm:py-28 flex flex-col items-center justify-center text-center">
         {/* Eyebrow Tag: Smooth Fade & Spring */}
         <motion.div
           initial={{ opacity: 0, y: -14, scale: 0.95 }}
@@ -396,61 +369,6 @@ export default function SolutionsHero() {
           </motion.div>
         </motion.div>
       </div>
-
-      {/* ============================================================ */}
-      {/* BOTTOM FEATURE RAIL                                          */}
-      {/* Pure section background color (no white color), smooth anim  */}
-      {/* ============================================================ */}
-      <motion.div
-        initial={{ opacity: 0, y: 22 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: 0.8,
-          delay: 0.55,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        className="relative z-10 w-full border-t border-gov-border/70 bg-gov-background"
-      >
-        <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4 py-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-gov-border/70">
-            {HERO_PILLARS.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.62 + idx * 0.12,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                whileHover={{ y: -2 }}
-                className="lg:px-6 first:pl-0 last:pr-0 flex flex-col justify-between group transition-transform duration-200"
-              >
-                <div>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="size-1.5 rounded-full bg-gov-accent group-hover:scale-125 transition-transform" />
-                    <h3
-                      style={{ fontFamily: "Sora, sans-serif" }}
-                      className="text-[15px] font-semibold text-gov-text tracking-tight"
-                    >
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-[12.5px] text-gov-secondary leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-                <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gov-muted">
-                  <span>{item.subtitle}</span>
-                  <span className="text-gov-muted group-hover:text-gov-accent transition-colors">
-                    0{idx + 1}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
     </section>
   );
 }
