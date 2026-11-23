@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { cn } from "@/utils/utils";
+import logoImg from "@/assets/logo/logo.png";
 
 function Brand({
   nameClassName = "",
@@ -13,11 +14,11 @@ function Brand({
       to="/"
       aria-label="Governix home"
     >
-      <span className="brand-mark" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
+      <img
+        src={logoImg}
+        alt="Governix"
+        className="w-[24px] h-[26px] object-contain shrink-0"
+      />
       {showText && (
         <span
           className={cn(
