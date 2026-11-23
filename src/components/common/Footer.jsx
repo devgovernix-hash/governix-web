@@ -9,7 +9,7 @@ function Footer({ setActiveUseCase }) {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand-column">
-            <Brand />
+            <Brand showText />
             <p>
               Institutional knowledge, thoughtfully governed. Built to bring
               banking organizations, documents and people together.

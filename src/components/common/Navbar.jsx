@@ -18,7 +18,7 @@ function Navbar() {
   return (
     <header className="sticky top-0 z-40 h-[var(--header-height,68px)] border-b border-gov-border bg-[color-mix(in_oklab,var(--gov-surface)_94%,transparent)] backdrop-blur-[18px]">
       <div className="relative mx-auto flex h-full w-[min(calc(100%_-_64px),1380px)] items-center justify-between mobile:w-[calc(100%_-_40px)] phone:w-[calc(100%_-_32px)]">
-        <Brand />
+        <Brand showText={false} />
         <nav
           className={cn(
             "flex h-full items-center gap-[clamp(18px,2.4vw,34px)] tablet:gap-[16px]",
