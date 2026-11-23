@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
-import documentImg from "@/assets/solution/document.jpg";
+import documentImg from "@/assets/solution/document2.jpg";
 
 // The 5 clean Enterprise Security items requested by the user
 const SECURITY_ITEMS = [
