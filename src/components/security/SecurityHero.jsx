@@ -126,7 +126,7 @@ export default function SecurityHero() {
           </motion.div>
 
           {/* ============================================================ */}
-          {/* RIGHT COLUMN: LUMINOUS LIGHT-THEME 3D SECURITY SHIELD ART     */}
+          {/* RIGHT COLUMN: PURE GLOWING 3D FINTECH LOCK CENTERPIECE       */}
           {/* ============================================================ */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -138,8 +138,8 @@ export default function SecurityHero() {
             }}
             className="lg:col-span-6 relative w-full h-[360px] sm:h-[390px] lg:h-[410px] flex items-center justify-center select-none"
           >
-            {/* Ambient Radial Backlight Glow (Warm Orange-Amber Aura) */}
-            <div className="absolute size-[360px] sm:size-[400px] bg-gradient-to-tr from-gov-accent/20 via-[#ff7a45]/15 to-amber-300/10 rounded-full blur-3xl -z-10" />
+            {/* Ambient Radial Backlight Glow (Warm Governix Orange Aura) */}
+            <div className="absolute size-[360px] sm:size-[400px] bg-gradient-to-tr from-gov-accent/22 via-[#ff7a45]/18 to-amber-300/12 rounded-full blur-3xl -z-10" />
 
             {/* Concentric Orbital Security Radar Rings */}
             <div className="absolute size-[340px] sm:size-[380px] rounded-full border border-gov-accent/20 animate-[spin_55s_linear_infinite]" />
@@ -154,9 +154,9 @@ export default function SecurityHero() {
               </div>
             </div>
 
-            {/* Central Floating 3D Glowing Vault Shield (LIGHT THEME - NO DARK BG) */}
+            {/* Central Floating Glowing 3D Padlock (SHIELD REMOVED - ONLY LOCK ICON) */}
             <motion.div
-              animate={{ y: [0, -7, 0] }}
+              animate={{ y: [0, -8, 0] }}
               transition={{
                 repeat: Infinity,
                 duration: 4.5,
@@ -164,117 +164,117 @@ export default function SecurityHero() {
               }}
               className="relative z-20 flex flex-col items-center justify-center"
             >
-              <div className="relative size-48 sm:size-52 lg:size-56 flex items-center justify-center">
-                {/* Intense Ambient Neon Core */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-gov-accent/40 via-[#ff7a45]/30 to-amber-300/20 rounded-full blur-2xl opacity-60" />
+              <div className="relative size-44 sm:size-50 lg:size-54 flex items-center justify-center">
+                {/* Intense Ambient Neon Core Behind Lock */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-gov-accent/40 via-[#ff7a45]/30 to-amber-300/20 rounded-full blur-2xl opacity-75" />
 
-                {/* 3D Shield SVG with Pristine Light Luminous Gradient & Neon Rim */}
+                {/* Precision 3D FinTech Padlock SVG (Theme-Matched Governix Orange) */}
                 <svg
-                  className="size-full drop-shadow-[0_20px_40px_rgba(235,94,40,0.35)]"
-                  viewBox="0 0 140 165"
+                  className="w-28 sm:w-32 lg:w-36 h-36 sm:h-40 lg:h-44 drop-shadow-[0_18px_38px_rgba(235,94,40,0.42)]"
+                  viewBox="0 0 120 150"
                   fill="none"
                 >
                   <defs>
-                    {/* Clean Light-Theme Pristine Shield Gradients */}
+                    {/* Shackle Neon Orange-Copper Gradient */}
                     <linearGradient
-                      id="shieldLightGradient"
+                      id="shackleGradientFinal"
                       x1="0%"
                       y1="0%"
                       x2="100%"
                       y2="100%"
                     >
-                      <stop offset="0%" stopColor="#ffffff" />
-                      <stop offset="50%" stopColor="#fff8f4" />
-                      <stop offset="100%" stopColor="#ffede3" />
+                      <stop offset="0%" stopColor="#ffb054" />
+                      <stop offset="45%" stopColor="#eb5e28" />
+                      <stop offset="100%" stopColor="#d94e18" />
                     </linearGradient>
 
+                    {/* Padlock Body Luminous FinTech Gradient */}
                     <linearGradient
-                      id="shieldInnerLightPlate"
+                      id="lockBodyGradientFinal"
                       x1="0%"
                       y1="0%"
                       x2="100%"
                       y2="100%"
                     >
-                      <stop offset="0%" stopColor="#ffffff" />
-                      <stop offset="100%" stopColor="#fff3eb" />
+                      <stop offset="0%" stopColor="#ff7a45" />
+                      <stop offset="45%" stopColor="#eb5e28" />
+                      <stop offset="100%" stopColor="#cf4510" />
                     </linearGradient>
 
-                    <linearGradient
-                      id="shieldNeonRimOrange"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stopColor="#ff9f43" />
-                      <stop offset="50%" stopColor="#eb5e28" />
-                      <stop offset="100%" stopColor="#ff7a45" />
-                    </linearGradient>
-
+                    {/* Keyhole Glow Filter */}
                     <filter
-                      id="glowLightShield"
-                      x="-25%"
-                      y="-25%"
-                      width="150%"
-                      height="150%"
+                      id="keyholeWhiteGlow"
+                      x="-40%"
+                      y="-40%"
+                      width="180%"
+                      height="180%"
                     >
                       <feDropShadow
                         dx="0"
                         dy="0"
-                        stdDeviation="5"
-                        floodColor="#eb5e28"
-                        floodOpacity="0.45"
+                        stdDeviation="3"
+                        floodColor="#ffffff"
+                        floodOpacity="0.9"
                       />
                     </filter>
                   </defs>
 
-                  {/* Outer Bevel Contour: Pristine Luminous Light Face with Neon Orange Border */}
+                  {/* Shackle (Top Curved Loop) */}
                   <path
-                    d="M70 6 L128 27 C128 98, 70 152, 70 152 C70 152, 12 98, 12 27 Z"
-                    fill="url(#shieldLightGradient)"
-                    stroke="url(#shieldNeonRimOrange)"
-                    strokeWidth="4.5"
-                    filter="url(#glowLightShield)"
+                    d="M32 64 V38 C32 22.5 44.5 10 60 10 C75.5 10 88 22.5 88 38 V64"
+                    stroke="url(#shackleGradientFinal)"
+                    strokeWidth="12"
+                    strokeLinecap="round"
+                  />
+                  {/* Shackle Metallic Highlight */}
+                  <path
+                    d="M36 64 V38 C36 24.7 46.7 14 60 14 C73.3 14 84 24.7 84 38 V64"
+                    stroke="#ffffff"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeOpacity="0.45"
                   />
 
-                  {/* Inner Precision Plate: Clean Soft Cream with Warm Border */}
-                  <path
-                    d="M70 18 L116 37 C116 90, 70 135, 70 135 C70 135, 24 90, 24 37 Z"
-                    fill="url(#shieldInnerLightPlate)"
-                    stroke="#eb5e28"
-                    strokeWidth="2"
+                  {/* Padlock Vault Body */}
+                  <rect
+                    x="12"
+                    y="60"
+                    width="96"
+                    height="80"
+                    rx="22"
+                    fill="url(#lockBodyGradientFinal)"
+                    stroke="#ffffff"
+                    strokeWidth="2.2"
                     strokeOpacity="0.4"
                   />
 
-                  {/* Delicate High-Tech Circuit Accent Lines */}
-                  <line
-                    x1="70"
-                    y1="38"
-                    x2="70"
-                    y2="58"
-                    stroke="#eb5e28"
-                    strokeWidth="2"
+                  {/* Padlock Body Top Bevel Line */}
+                  <path
+                    d="M26 66 Q60 63 94 66"
+                    stroke="#ffffff"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
                     strokeOpacity="0.55"
                   />
-                  <circle cx="70" cy="58" r="3" fill="#eb5e28" />
-                  <line
-                    x1="52"
-                    y1="75"
-                    x2="88"
-                    y2="75"
-                    stroke="#eb5e28"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.4"
-                  />
-                </svg>
 
-                {/* Central Glowing 3D Padlock (Properly Displayed in Vibrant Governix Orange) */}
-                <div className="absolute z-10 flex flex-col items-center justify-center">
-                  <Lock
-                    className="size-15 sm:size-17 lg:size-19 text-gov-accent drop-shadow-[0_4px_16px_rgba(235,94,40,0.45)]"
-                    strokeWidth={2.4}
+                  {/* Glowing Keyhole */}
+                  <circle
+                    cx="60"
+                    cy="94"
+                    r="7.5"
+                    fill="#ffffff"
+                    filter="url(#keyholeWhiteGlow)"
                   />
-                </div>
+                  <path
+                    d="M57 98 L55 116 C55 118 57 120 60 120 C63 120 65 118 65 116 L63 98 Z"
+                    fill="#ffffff"
+                    filter="url(#keyholeWhiteGlow)"
+                  />
+
+                  {/* Keyhole Core Accent */}
+                  <circle cx="60" cy="94" r="3.5" fill="#eb5e28" />
+                  <path d="M58.5 98 L58 114 L62 114 L61.5 98 Z" fill="#eb5e28" />
+                </svg>
               </div>
             </motion.div>
 
