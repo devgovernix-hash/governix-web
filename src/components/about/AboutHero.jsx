@@ -53,7 +53,7 @@ export default function AboutHero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase"
+              className="flex items-center gap-2 text-[12px] font-mono font-bold tracking-widest text-gov-accent uppercase"
             >
               <span className="size-1.5 rounded-full bg-gov-accent" />
               <span>About Governix</span>
@@ -70,7 +70,7 @@ export default function AboutHero() {
                 letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="mt-4 text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
+              className="mt-4 text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.15] tracking-tight font-medium"
             >
               Redefining the
               <span className="block mt-1 text-gov-accent font-medium">
@@ -83,7 +83,7 @@ export default function AboutHero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="mt-4 font-sans text-[15px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-[540px]"
+              className="mt-4 font-sans text-[15.5px] sm:text-[17px] text-gov-secondary leading-relaxed font-normal max-w-[560px]"
             >
               Governix is an enterprise banking intelligence and AI governance
               platform engineered specifically for scheduled commercial banks
@@ -102,7 +102,7 @@ export default function AboutHero() {
             >
               <Link
                 to="/contact"
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-6 text-[13px] font-semibold !text-white shadow-sm transition-all hover:shadow-md cursor-pointer"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-6 text-[14px] font-semibold !text-white shadow-sm transition-all hover:shadow-md cursor-pointer"
                 style={{ color: "#ffffff" }}
               >
                 <span style={{ color: "#ffffff" }}>Contact Us</span>
@@ -114,7 +114,7 @@ export default function AboutHero() {
 
               <Link
                 to="/solutions"
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-text hover:bg-black px-5 text-[13px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-text hover:bg-black px-5 text-[14px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer"
                 style={{ color: "#ffffff" }}
               >
                 <span style={{ color: "#ffffff" }}>Explore Platform</span>
