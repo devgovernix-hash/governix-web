@@ -83,7 +83,7 @@ export default function Contact() {
       <section className="relative z-10 py-14 sm:py-18 lg:py-20 border-b border-gov-border/60">
         <div className="mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-10 sm:space-y-14">
           {/* Section Header */}
-          <div className="max-w-3xl text-left space-y-3.5">
+          <div className="max-w-3xl mx-auto text-center space-y-3.5">
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -104,7 +104,7 @@ export default function Contact() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12 }}
-              className="text-[14.5px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-2xl"
+              className="text-[14.5px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-2xl mx-auto"
             >
               Have questions about our banking AI governance platform or ready
               to schedule a live demonstration? Reach out to our regulatory and
