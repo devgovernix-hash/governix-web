@@ -11,7 +11,7 @@ function Solutions() {
   return (
     <main id="top" className="governix-site">
       <SolutionsHero />
-      <BankingChallenges />
+      {/* <BankingChallenges /> */}
       <OurBankingSolutions />
       <IntelligentBankingKnowledge />
       <SolutionsDocs />
