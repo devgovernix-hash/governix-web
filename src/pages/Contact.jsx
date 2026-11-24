@@ -2,21 +2,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Calendar,
   CheckCircle2,
   ChevronDown,
-  Clock,
-  Database,
-  FileText,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  Lock,
   HelpCircle,
 } from "lucide-react";
 
@@ -91,22 +78,12 @@ export default function Contact() {
       />
 
       {/* ================================================================ */}
-      {/* TOP SECTION: CONTACT HERO & 2-COLUMN CONTACT FORM                */}
+      {/* MAIN SECTION: CONTACT HERO & 2-COLUMN (FAQ LEFT, FORM RIGHT)     */}
       {/* ================================================================ */}
-      <section className="relative z-10 py-16 sm:py-20 lg:py-24 border-b border-gov-border/60">
-        <div className="mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-12 sm:space-y-16">
+      <section className="relative z-10 py-14 sm:py-18 lg:py-20 border-b border-gov-border/60">
+        <div className="mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-10 sm:space-y-14">
           {/* Section Header */}
           <div className="max-w-3xl text-left space-y-3.5">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase"
-            >
-              <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-              <span>GET IN TOUCH</span>
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -120,9 +97,7 @@ export default function Contact() {
               className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
               Let's Start a{" "}
-              <span className="text-gov-accent font-medium">
-                Conversation
-              </span>
+              <span className="text-gov-accent font-medium">Conversation</span>
             </motion.h1>
 
             <motion.p
@@ -137,131 +112,94 @@ export default function Contact() {
             </motion.p>
           </div>
 
-          {/* Main 2-Column Grid: Contact Details (Left) & Form (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Main 2-Column Grid: FAQ (Left) & Form (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* ============================================================ */}
-            {/* LEFT COLUMN: DIRECT CHANNELS & INSTITUTIONAL LIAISON         */}
+            {/* LEFT COLUMN: FAQ ACCORDION                                   */}
             {/* ============================================================ */}
-            <div className="lg:col-span-5 flex flex-col space-y-6 text-left">
-              {/* Card 1: Visit Our Office */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="p-5 rounded-2xl bg-white border border-gov-border/80 shadow-xs flex items-start gap-4"
-              >
-                <div className="size-10 rounded-xl bg-orange-50 text-gov-accent flex items-center justify-center shrink-0 border border-gov-accent/20">
-                  <MapPin className="size-5" />
-                </div>
-                <div>
-                  <h4
-                    style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
-                    className="text-[15px] text-[#17181a]"
-                  >
-                    Visit Our Office
-                  </h4>
-                  <p className="text-[13px] text-gray-500 leading-relaxed mt-1 font-normal">
-                    Bandra-Kurla Complex (BKC), G Block,
-                    <br />
-                    Mumbai, Maharashtra 400051, India
-                  </p>
-                </div>
-              </motion.div>
+            <div className="lg:col-span-6 flex flex-col space-y-5 text-left">
+              {/* 5 FAQs Stacked Accordion */}
+              <div className="space-y-3">
+                {BANKING_FAQS.map((faq, idx) => {
+                  const isOpen = openFaqIndex === idx;
 
-              {/* Card 2: Email Us */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.16 }}
-                className="p-5 rounded-2xl bg-white border border-gov-border/80 shadow-xs flex items-start gap-4"
-              >
-                <div className="size-10 rounded-xl bg-orange-50 text-gov-accent flex items-center justify-center shrink-0 border border-gov-accent/20">
-                  <Mail className="size-5" />
-                </div>
-                <div>
-                  <h4
-                    style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
-                    className="text-[15px] text-[#17181a]"
-                  >
-                    Email Us Directly
-                  </h4>
-                  <p className="text-[13px] text-gray-500 mt-1 font-normal">
-                    General Inquiries:{" "}
-                    <a
-                      href="mailto:contact@governix.ai"
-                      className="text-gov-accent font-mono font-medium hover:underline"
+                  return (
+                    <motion.div
+                      key={faq.id}
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: idx * 0.05 }}
+                      className={`rounded-2xl border transition-all duration-300 text-left overflow-hidden ${
+                        isOpen
+                          ? "bg-white border-gov-accent/40 shadow-sm"
+                          : "bg-white/80 hover:bg-white border-gov-border/80 hover:border-gov-accent/30"
+                      }`}
                     >
-                      contact@governix.ai
-                    </a>
-                  </p>
-                  <p className="text-[13px] text-gray-500 font-normal">
-                    Regulatory Solutions:{" "}
-                    <a
-                      href="mailto:solutions@governix.ai"
-                      className="text-gov-accent font-mono font-medium hover:underline"
-                    >
-                      solutions@governix.ai
-                    </a>
-                  </p>
-                </div>
-              </motion.div>
+                      <button
+                        type="button"
+                        onClick={() => toggleFaq(idx)}
+                        className="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none"
+                        aria-expanded={isOpen}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="text-[11px] font-mono font-bold text-gov-accent shrink-0">
+                            0{idx + 1}
+                          </span>
+                          <h3
+                            style={{
+                              fontFamily: "Sora, sans-serif",
+                              fontWeight: 600,
+                            }}
+                            className={`text-[14.5px] sm:text-[15.5px] tracking-tight leading-snug transition-colors ${
+                              isOpen ? "text-gov-accent" : "text-[#17181a]"
+                            }`}
+                          >
+                            {faq.q}
+                          </h3>
+                        </div>
 
-              {/* Card 3: Call Us */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.22 }}
-                className="p-5 rounded-2xl bg-white border border-gov-border/80 shadow-xs flex items-start gap-4"
-              >
-                <div className="size-10 rounded-xl bg-orange-50 text-gov-accent flex items-center justify-center shrink-0 border border-gov-accent/20">
-                  <Phone className="size-5" />
-                </div>
-                <div>
-                  <h4
-                    style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
-                    className="text-[15px] text-[#17181a]"
-                  >
-                    Call Our Team
-                  </h4>
-                  <p className="text-[13px] font-mono text-gray-800 font-semibold mt-1">
-                    +91 (022) 4890 2000
-                  </p>
-                  <p className="text-[12px] text-gray-400 font-mono mt-0.5">
-                    Monday to Friday, 9:00 AM – 6:00 PM IST
-                  </p>
-                </div>
-              </motion.div>
+                        <div
+                          className={`size-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                            isOpen
+                              ? "bg-gov-accent text-white rotate-180"
+                              : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                          }`}
+                        >
+                          <ChevronDown className="size-3.5" />
+                        </div>
+                      </button>
 
-              {/* Card 4: Response SLA & Security Assurance */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.28 }}
-                className="p-5 rounded-2xl bg-gradient-to-br from-orange-50/40 via-white to-gray-50/50 border border-gov-border/80 shadow-xs space-y-2.5"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[11px] font-mono font-bold text-emerald-700 uppercase tracking-wider">
-                    Institutional Response SLA
-                  </span>
-                </div>
-                <p className="text-[13px] text-gov-secondary leading-relaxed font-normal">
-                  Guaranteed response within 4 business hours for scheduled
-                  commercial banks, regional rural banks, and regulatory bodies.
-                </p>
-                <div className="pt-2 border-t border-gray-100 flex items-center gap-2 text-[11px] font-mono text-gray-500">
-                  <ShieldCheck className="size-3.5 text-gov-accent" />
-                  <span>Protected by TLS 1.3 & FIPS 140-3 Hardware HSM</span>
-                </div>
-              </motion.div>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            key="content"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3, ease: "easeInOut" }}
+                            className="overflow-hidden"
+                          >
+                            <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-[13px] sm:text-[13.5px] text-gov-secondary leading-relaxed font-normal border-t border-gray-100/80">
+                              {faq.a}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="lg:col-span-7">
+            {/* ============================================================ */}
+            {/* RIGHT COLUMN: CONTACT FORM                                   */}
+            {/* ============================================================ */}
+            <div className="lg:col-span-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.15 }}
-                className="rounded-3xl bg-white border border-gov-border/90 p-7 sm:p-9 shadow-[0_20px_50px_rgba(235,94,40,0.06)] text-left relative overflow-hidden"
+                className="rounded-3xl bg-white border border-gov-border/90 p-6 sm:p-8 shadow-[0_20px_50px_rgba(235,94,40,0.06)] text-left relative overflow-hidden"
               >
                 <AnimatePresence mode="wait">
                   {isSubmitted ? (
@@ -316,7 +254,7 @@ export default function Contact() {
                   ) : (
                     <form
                       onSubmit={handleSubmit}
-                      className="space-y-4 sm:space-y-5"
+                      className="space-y-4 sm:space-y-4.5"
                     >
                       <div className="border-b border-gray-100 pb-3">
                         <h3
@@ -465,124 +403,6 @@ export default function Contact() {
                 </AnimatePresence>
               </motion.div>
             </div>
-          </div>
-        </div>
-      </section>
-      <section id="faq" className="relative z-10 py-16 sm:py-20 lg:py-24 border-b border-gov-border/60">
-        <div className="mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-10 sm:space-y-14">
-          {/* FAQ Header */}
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase"
-            >
-              <HelpCircle className="size-3 text-gov-accent" />
-              <span>FREQUENTLY ASKED QUESTIONS</span>
-            </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: 0.06 }}
-              style={{
-                fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.5px",
-                color: "#17181a",
-              }}
-              className="text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.16]"
-            >
-              Common Questions About{" "}
-              <span className="text-gov-accent font-semibold">Governix</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: 0.12 }}
-              className="text-[14px] sm:text-[15.5px] text-gov-secondary leading-relaxed font-normal"
-            >
-              Everything you need to know about our deployment timeline, zero
-              CBS code refactoring, and deterministic compliance standards.
-            </motion.p>
-          </div>
-
-          {/* 5 FAQs Stacked Accordion */}
-          <div className="max-w-3xl mx-auto space-y-3.5 sm:space-y-4">
-            {BANKING_FAQS.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-
-              return (
-                <motion.div
-                  key={faq.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.07 }}
-                  className={`rounded-2xl border transition-all duration-300 text-left overflow-hidden ${
-                    isOpen
-                      ? "bg-white border-gov-accent/40 shadow-sm"
-                      : "bg-white/70 hover:bg-white border-gov-border/80 hover:border-gov-accent/30"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
-                    aria-expanded={isOpen}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-[11px] font-mono font-bold text-gov-accent">
-                        0{idx + 1}
-                      </span>
-                      <h3
-                        style={{
-                          fontFamily: "Sora, sans-serif",
-                          fontWeight: 600,
-                        }}
-                        className={`text-[15.5px] sm:text-[17px] tracking-tight leading-snug transition-colors ${
-                          isOpen ? "text-gov-accent" : "text-[#17181a]"
-                        }`}
-                      >
-                        {faq.q}
-                      </h3>
-                    </div>
-
-                    <div
-                      className={`size-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                        isOpen
-                          ? "bg-gov-accent text-white rotate-180"
-                          : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                      }`}
-                    >
-                      <ChevronDown className="size-4" />
-                    </div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-[13.5px] sm:text-[14.5px] text-gov-secondary leading-relaxed font-normal border-t border-gray-100/80">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
           </div>
         </div>
       </section>
