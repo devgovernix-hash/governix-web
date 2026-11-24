@@ -1,8 +1,9 @@
 import React from "react";
 import SecurityHero from "@/components/security/SecurityHero";
-import SecurityDeploymentSection from "@/components/security/SecurityDeploymentSection";
+import ContinuousSecuritySection from "@/components/security/ContinuousSecuritySection";
 import SecurityCardsSection from "@/components/security/SecurityCardsSection";
 import KeySecurityFeatures from "@/components/security/KeySecurityFeatures";
+import SecurityDeploymentSection from "@/components/security/SecurityDeploymentSection";
 import ContactSection from "@/components/home/ContactSection";
 
 function Security() {
@@ -12,6 +13,7 @@ function Security() {
       <SecurityCardsSection />
       <KeySecurityFeatures />
       <SecurityDeploymentSection />
+      <ContinuousSecuritySection />
       <ContactSection />
     </main>
   );

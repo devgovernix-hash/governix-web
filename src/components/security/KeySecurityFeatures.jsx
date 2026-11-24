@@ -106,7 +106,10 @@ export default function KeySecurityFeatures() {
               className="rounded-2xl bg-[#141519]/90 border border-white/[0.08] p-5 sm:p-6 flex items-start gap-4 text-left transition-all duration-200 shadow-sm select-none"
             >
               <div className="shrink-0 text-gov-accent mt-0.5">
-                <item.icon className="size-6 text-gov-accent" strokeWidth={2.2} />
+                <item.icon
+                  className="size-6 text-gov-accent"
+                  strokeWidth={2.2}
+                />
               </div>
               <div className="space-y-1.5">
                 <h3 className="text-[15px] sm:text-[16px] font-bold text-white tracking-tight leading-snug">
