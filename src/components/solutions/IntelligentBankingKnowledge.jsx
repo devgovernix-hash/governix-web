@@ -52,7 +52,10 @@ export default function IntelligentBankingKnowledge() {
   const [activeItem, setActiveItem] = useState(0);
 
   return (
-    <section className="relative pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white text-gov-text border-b border-gov-border overflow-hidden">
+    <section
+      id="knowledge"
+      className="relative pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
+    >
       {/* Background Subtle Ambience */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#f0f1f4_1px,transparent_1px)] [background-size:28px_28px] opacity-60"

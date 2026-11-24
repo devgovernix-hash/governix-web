@@ -163,7 +163,10 @@ export default function OurBankingSolutions() {
   const activeSolution = SOLUTIONS[activeIndex];
 
   return (
-    <section className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden">
+    <section
+      id="solutions-grid"
+      className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
+    >
       <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         {/* ============================================================ */}
         {/* TOP SECTION HEADER (With Text & Entrance Animations)         */}

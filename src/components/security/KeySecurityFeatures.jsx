@@ -56,7 +56,10 @@ const KEY_FEATURES = [
 
 export default function KeySecurityFeatures() {
   return (
-    <section className="relative w-full bg-[#0c0d10] text-white py-16 sm:py-20 lg:py-24 overflow-hidden border-t border-b border-white/[0.08]">
+    <section
+      id="security-features"
+      className="relative w-full bg-[#0c0d10] text-white py-16 sm:py-20 lg:py-24 overflow-hidden border-t border-b border-white/[0.08] scroll-mt-20"
+    >
       {/* Subtle Ambient Radial Lighting for Dark Theme */}
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[radial-gradient(ellipse_at_top,rgba(235,94,40,0.12),transparent_70%)] blur-3xl"

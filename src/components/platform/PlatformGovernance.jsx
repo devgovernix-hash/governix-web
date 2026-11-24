@@ -61,7 +61,10 @@ const HEADLINE_WORDS = [
 
 export default function PlatformGovernance() {
   return (
-    <section className="relative overflow-hidden bg-[#faede8] py-20 lg:py-28 border-t border-[#eddcd5]/80">
+    <section
+      id="governance"
+      className="relative overflow-hidden bg-[#faede8] py-20 lg:py-28 border-t border-[#eddcd5]/80 scroll-mt-20"
+    >
       <div className="relative mx-auto w-[min(calc(100%_-_40px),1340px)] px-2 sm:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* ============================================================ */}

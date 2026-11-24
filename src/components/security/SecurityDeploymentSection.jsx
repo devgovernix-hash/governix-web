@@ -56,7 +56,10 @@ export default function SecurityDeploymentSection() {
   }, [isManual]);
 
   return (
-    <section className="relative w-full bg-white text-gov-text pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 border-b border-gov-border/60 overflow-hidden select-none">
+    <section
+      id="deployment"
+      className="relative w-full bg-white text-gov-text pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 border-b border-gov-border/60 overflow-hidden select-none scroll-mt-20"
+    >
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1380px)] px-2 sm:px-4 lg:px-6 space-y-10 sm:space-y-12 lg:space-y-14">
         {/* ============================================================== */}
         {/* TOP SECTION: HERO INTRO & GOVERNIX PLATFORM ARCHITECTURE DECK */}

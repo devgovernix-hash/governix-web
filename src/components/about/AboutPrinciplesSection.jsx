@@ -37,7 +37,10 @@ const PRINCIPLES = [
 
 export default function AboutPrinciplesSection() {
   return (
-    <section className="relative w-full bg-white text-gov-text py-16 sm:py-22 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none">
+    <section
+      id="principles"
+      className="relative w-full bg-white text-gov-text py-16 sm:py-22 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none scroll-mt-20"
+    >
       {/* Subtle Ambient Radial Theme Halos */}
       <div
         className="pointer-events-none absolute top-1/3 left-10 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.04),transparent_70%)] blur-3xl"

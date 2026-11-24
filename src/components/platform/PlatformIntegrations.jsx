@@ -60,7 +60,10 @@ const HEADLINE_LINE2 = ["real", "banking", "operations."];
 
 export default function PlatformIntegrations() {
   return (
-    <section className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28 border-t border-gov-border/60">
+    <section
+      id="integrations"
+      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28 border-t border-gov-border/60 scroll-mt-20"
+    >
       {/* Subtle Ambient Radial Glow */}
       <div
         className="pointer-events-none absolute -top-32 right-1/4 h-[400px] w-[400px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(235,94,40,0.06),transparent_70%)] blur-3xl"

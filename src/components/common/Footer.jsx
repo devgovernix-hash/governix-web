@@ -1,9 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Brand from "@/components/common/Brand";
-import { capabilities, documents, workflow } from "@/utils/homeData";
 
-function Footer({ setActiveUseCase }) {
+function Footer() {
   return (
     <>
       <footer className="site-footer">
@@ -18,54 +17,58 @@ function Footer({ setActiveUseCase }) {
               Get in touch <ArrowUpRight />
             </Link>
           </div>
+
           <div className="footer-column">
             <span>PLATFORM</span>
             <Link to="/platform">Overview</Link>
-            <Link to="/features">Core features</Link>
-            <Link to="/#documents">Document governance</Link>
-            <Link to="/#intelligence">Knowledge intelligence</Link>
-            <Link to="/#access">Access management</Link>
+            <Link to="/platform#architecture">Architecture</Link>
+            <Link to="/platform#governance">Governance</Link>
+            <Link to="/platform#integrations">Integrations</Link>
+            <Link to="/features#core-features">Core Features</Link>
           </div>
+
           <div className="footer-column">
             <span>BANKING SOLUTIONS</span>
             <Link to="/solutions">Overview</Link>
-            <Link to="/#use-cases" onClick={() => setActiveUseCase?.(0)}>
-              Banking policies
-            </Link>
-            <Link to="/#use-cases" onClick={() => setActiveUseCase?.(1)}>
-              Branch operations
-            </Link>
-            <Link to="/#use-cases" onClick={() => setActiveUseCase?.(2)}>
-              Compliance knowledge
-            </Link>
-            <Link to="/#use-cases" onClick={() => setActiveUseCase?.(4)}>
-              Standard procedures
-            </Link>
+            <Link to="/solutions#challenges">Core Challenges</Link>
+            <Link to="/solutions#solutions-grid">Banking Solutions</Link>
+            <Link to="/solutions#knowledge">Knowledge Engine</Link>
+            <Link to="/#workflow">Operational Workflow</Link>
           </div>
+
           <div className="footer-column">
             <span>GOVERNIX</span>
             <Link to="/about">About Us</Link>
-            <Link to="/#organization">Organization</Link>
-            <Link to="/#workflow">How it works</Link>
-            <Link to="/#capabilities">Capabilities</Link>
-            <Link to="/contact">Contact</Link>
+            <Link to="/about#principles">Our Principles</Link>
+            <Link to="/about#values">Core Values</Link>
+            <Link to="/security">Security & Trust</Link>
+            <Link to="/contact">Get in Touch</Link>
           </div>
+
           <div className="footer-column footer-column--legal">
             <span>INFORMATION</span>
-            <Link to="/about">About Us</Link>
-            <Link to="/privacy-policy">Privacy policy</Link>
-            <Link to="/terms-conditions">Terms & conditions</Link>
-            <Link to="/#contact">
-              Sign in <ArrowUpRight />
-            </Link>
+            <Link to="/security#deployment">Deployment & Audit</Link>
+            <Link to="/security#security-features">Security Features</Link>
+            <Link to="/security#cryptographic-grid">Cryptographic Grid</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-conditions">Terms & Conditions</Link>
           </div>
         </div>
+
         <div className="footer-bottom">
           <span>© 2026 Governix. All rights reserved.</span>
           <span>Banking knowledge, governed with care.</span>
-          <Link to="/#top">
-            BACK TO TOP <ArrowUpRight />
-          </Link>
+          <span>
+            Developed by{" "}
+            <a
+              href="https://techrabbit.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gov-text hover:text-gov-accent font-semibold transition-colors underline-offset-2 hover:underline cursor-pointer"
+            >
+              TechRabbit
+            </a>
+          </span>
         </div>
       </footer>
     </>

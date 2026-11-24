@@ -52,7 +52,10 @@ const CHALLENGES = [
 
 export default function BankingChallenges() {
   return (
-    <section className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden">
+    <section
+      id="challenges"
+      className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
+    >
       {/* Background Architectural Grid Pattern */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#f0f1f4_1px,transparent_1px)] [background-size:28px_28px] opacity-75"

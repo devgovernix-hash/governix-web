@@ -57,7 +57,10 @@ const CORE_VALUES = [
 
 export default function AboutValuesSection() {
   return (
-    <section className="relative w-full bg-[#fbfbfe] text-gov-text py-16 sm:py-22 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none">
+    <section
+      id="values"
+      className="relative w-full bg-[#fbfbfe] text-gov-text py-16 sm:py-22 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none scroll-mt-20"
+    >
       {/* Subtle Ambient Radial Halos */}
       <div
         className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 h-[550px] w-[550px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.04),transparent_70%)] blur-3xl"

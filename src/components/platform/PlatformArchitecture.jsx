@@ -79,7 +79,10 @@ export default function PlatformArchitecture() {
     ENGINES.find((e) => e.id === activeEngineId) || ENGINES[1];
 
   return (
-    <section className="relative overflow-hidden bg-[#0c0e12] py-20 lg:py-28 text-white select-none border-t border-white/5">
+    <section
+      id="architecture"
+      className="relative overflow-hidden bg-[#0c0e12] py-20 lg:py-28 text-white select-none border-t border-white/5 scroll-mt-20"
+    >
       {/* Background Ambient Glow & Subtle Pattern */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(235,94,40,0.08),transparent_70%)]"

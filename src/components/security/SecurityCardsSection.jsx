@@ -27,7 +27,10 @@ export default function SecurityCardsSection() {
   };
 
   return (
-    <section className="relative w-full bg-[#fafafc] py-16 lg:py-24 border-b border-gov-border/60 overflow-hidden">
+    <section
+      id="cryptographic-grid"
+      className="relative w-full bg-[#fafafc] py-16 lg:py-24 border-b border-gov-border/60 overflow-hidden scroll-mt-20"
+    >
       {/* Ambient Radial Lights */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
