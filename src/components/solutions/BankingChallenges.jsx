@@ -1,10 +1,4 @@
-import {
-  Clock,
-  Compass,
-  Files,
-  History,
-  ShieldAlert,
-} from "lucide-react";
+import { Clock, Compass, Files, History, ShieldAlert } from "lucide-react";
 import { motion } from "motion/react";
 
 const CHALLENGES = [
@@ -54,7 +48,7 @@ export default function BankingChallenges() {
   return (
     <section
       id="challenges"
-      className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
+      className="relative py-8 sm:py-14 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
     >
       {/* Background Architectural Grid Pattern */}
       <div
@@ -71,18 +65,6 @@ export default function BankingChallenges() {
         {/* SECTION HEADER WITH GRACEFUL MASKED TEXT ANIMATION           */}
         {/* ============================================================ */}
         <div className="max-w-2xl mb-14 text-left">
-          {/* Eyebrow Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-gov-border bg-gov-background px-3.5 py-1 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase shadow-2xs"
-          >
-            <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-            <span>Banking Challenges</span>
-          </motion.div>
-
           {/* Masked Line-Reveal Headline Animation with Silky Pacing */}
           <motion.h2
             initial="hidden"
@@ -138,7 +120,8 @@ export default function BankingChallenges() {
             }}
             className="mt-3 text-[15px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal"
           >
-            Key operational, documentation, and compliance bottlenecks faced by modern financial institutions:
+            Key operational, documentation, and compliance bottlenecks faced by
+            modern financial institutions:
           </motion.p>
         </div>
 

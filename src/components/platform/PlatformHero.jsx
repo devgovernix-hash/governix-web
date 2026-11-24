@@ -15,7 +15,7 @@ import logoImg from "@/assets/logo/logo.png";
 
 function PlatformHero() {
   return (
-    <section className="relative min-h-[calc(100vh-68px)] overflow-hidden bg-gov-background py-10 lg:py-16 flex items-center">
+    <section className="relative overflow-hidden bg-gov-background py-8 sm:py-12 lg:py-14 flex items-center border-b border-gov-border">
       {/* Ambient Lighting & Subtle Grid Background */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-45"
@@ -32,11 +32,7 @@ function PlatformHero() {
 
       <div className="relative mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* ============================================================ */}
-          {/* LEFT COLUMN: Clean Executive Storytelling & Direct CTAs       */}
-          {/* ============================================================ */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
-            {/* Clean Typographic Eyebrow (Badge border removed as per reference) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}

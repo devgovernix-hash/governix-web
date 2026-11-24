@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight, Calendar } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, FileCheck2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
@@ -150,7 +150,7 @@ export default function SolutionsHero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[calc(100vh-68px)] w-full overflow-hidden bg-gov-background text-gov-text flex flex-col items-center justify-center border-b border-gov-border selection:bg-gov-soft selection:text-gov-text"
+      className="relative w-full overflow-hidden bg-gov-background text-gov-text flex flex-col items-center justify-center border-b border-gov-border selection:bg-gov-soft selection:text-gov-text"
     >
       {/* Background Ambient Radial Glow */}
       <motion.div
@@ -164,32 +164,6 @@ export default function SolutionsHero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e4e9_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
         aria-hidden="true"
       />
-
-      {/* Blueprint & Technical Measurement Marks on Right Side */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 0.45, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 hidden xl:flex flex-col justify-between py-20 select-none"
-        aria-hidden="true"
-      >
-        <div className="border-l border-gov-border/70 h-full w-full relative">
-          {[...Array(12)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute left-0 flex items-center gap-1.5"
-              style={{ top: `${(i / 11) * 94}%` }}
-            >
-              <span className="w-2.5 h-px bg-gov-border block" />
-              <span className="font-mono text-[9px] text-gov-muted">
-                0{i + 1}
-              </span>
-            </div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Left Blueprint Line */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 0.35, x: 0 }}
@@ -209,10 +183,6 @@ export default function SolutionsHero() {
           ))}
         </div>
       </motion.div>
-
-      {/* ============================================================ */}
-      {/* 3D PARTICLE SPHERE CANVAS (Behind content in the center)       */}
-      {/* ============================================================ */}
       <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center">
         <canvas
           ref={canvasRef}
@@ -223,19 +193,19 @@ export default function SolutionsHero() {
       {/* ============================================================ */}
       {/* CENTERED HERO CONTENT (Directly over the particle sphere)    */}
       {/* ============================================================ */}
-      <div className="relative z-10 mx-auto w-[min(calc(100%_-_40px),1380px)] px-4 py-20 sm:py-28 flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 mx-auto w-[min(calc(100%_-_40px),1380px)] px-4 pt-16 sm:pt-20 pb-20 sm:pb-28 flex flex-col items-center justify-center text-center">
         {/* Eyebrow Tag: Smooth Fade & Spring */}
         <motion.div
           initial={{ opacity: 0, y: -14, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2 rounded-full border border-gov-border bg-gov-soft/60 px-4 py-1.5 text-[11px] font-mono tracking-widest uppercase text-gov-accent backdrop-blur-xs shadow-2xs"
+          className="inline-flex items-center gap-2 rounded-full border border-gov-accent/20 bg-gov-accent/10 px-4 py-1.5 text-[11px] font-mono tracking-wider uppercase text-gov-accent font-bold backdrop-blur-xs shadow-2xs"
         >
           <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
           <span>Intelligent Banking Solutions</span>
         </motion.div>
 
-        {/* Main Headline with Masked Kinetic Line Reveals */}
+        {/* Main Headline with Proportional Executive Typography & Generous Space */}
         <motion.h1
           initial="hidden"
           animate="visible"
@@ -252,10 +222,10 @@ export default function SolutionsHero() {
           style={{
             fontFamily: "Sora, sans-serif",
             fontWeight: 500,
-            letterSpacing: "-1.5px",
+            letterSpacing: "-1.2px",
             color: "#17181a",
           }}
-          className="mt-6 text-[36px] sm:text-[54px] md:text-[66px] lg:text-[76px] leading-[1.08] max-w-[1120px]"
+          className="mt-7 text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.2] max-w-[880px] tracking-tight font-medium"
         >
           <span className="block overflow-hidden py-0.5">
             <motion.span
@@ -299,7 +269,7 @@ export default function SolutionsHero() {
           </span>
         </motion.h1>
 
-        {/* Supporting Narrative with Smooth Reveal */}
+        {/* Supporting Narrative with Spacious Margins & Clear Leading */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -308,7 +278,7 @@ export default function SolutionsHero() {
             delay: 0.3,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-6 text-[15px] sm:text-[17px] md:text-[18px] text-gov-secondary max-w-[760px] leading-relaxed font-normal"
+          className="mt-7 text-[15px] sm:text-[16.5px] text-gov-secondary max-w-[680px] leading-[1.75] font-normal"
         >
           Governix simplifies banking information, documentation, compliance,
           and operational processes. By unifying thousands of regulatory
@@ -353,7 +323,7 @@ export default function SolutionsHero() {
           {/* CTA 2: Book a Demo */}
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Link
-              to="/#contact"
+              to="/contact"
               className="group inline-flex h-12 items-center gap-2.5 rounded-xl bg-gov-text hover:bg-black px-6 text-[13.5px] font-semibold !text-white transition-all hover:shadow-md cursor-pointer shadow-xs"
               style={{ color: "#ffffff" }}
             >
