@@ -468,7 +468,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
-      <section className="relative z-10 py-16 sm:py-20 lg:py-24 border-b border-gov-border/60">
+      <section id="faq" className="relative z-10 py-16 sm:py-20 lg:py-24 border-b border-gov-border/60">
         <div className="mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-10 sm:space-y-14">
           {/* FAQ Header */}
           <div className="text-center max-w-2xl mx-auto space-y-3">
