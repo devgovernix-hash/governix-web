@@ -14,12 +14,9 @@ function Footer({ setActiveUseCase }) {
               Institutional knowledge, thoughtfully governed. Built to bring
               banking organizations, documents and people together.
             </p>
-            <a
-              className="footer-contact-link"
-              href="mailto:?subject=Governix%20enquiry"
-            >
+            <Link className="footer-contact-link" to="/contact">
               Get in touch <ArrowUpRight />
-            </a>
+            </Link>
           </div>
           <div className="footer-column">
             <span>PLATFORM</span>
@@ -51,7 +48,7 @@ function Footer({ setActiveUseCase }) {
             <Link to="/#organization">Organization</Link>
             <Link to="/#workflow">How it works</Link>
             <Link to="/#capabilities">Capabilities</Link>
-            <Link to="/#contact">Contact</Link>
+            <Link to="/contact">Contact</Link>
           </div>
           <div className="footer-column footer-column--legal">
             <span>INFORMATION</span>

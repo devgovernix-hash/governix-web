@@ -11,7 +11,6 @@ const navItems = [
   { label: "Solutions", href: "/solutions" },
   { label: "Features", href: "/features" },
   { label: "Security", href: "/security" },
-  { label: "About", href: "/about" },
 ];
 
 function Navbar() {
@@ -42,7 +41,7 @@ function Navbar() {
         </nav>
         <div className="flex flex-none items-center gap-[24px] tablet:gap-[16px] mobile:mr-[10px] mobile:ml-auto phone:mr-[6px] phone:gap-0">
           <Link
-            to="/#contact"
+            to="/contact"
             className="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-[6px] bg-gov-accent px-[16px] text-[12px] font-semibold text-white shadow-none transition-all duration-180 hover:opacity-90 phone:h-[34px] phone:px-[10px] phone:text-[10px]"
             style={{ color: "#ffffff" }}
           >
