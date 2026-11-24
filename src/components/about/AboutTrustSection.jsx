@@ -236,14 +236,14 @@ export default function AboutTrustSection() {
                 transition={{ duration: 0.55, delay: 0.08 }}
                 style={{
                   fontFamily: "Sora, sans-serif",
-                  fontWeight: 700,
-                  letterSpacing: "-1.8px",
+                  fontWeight: 600,
+                  letterSpacing: "-1.5px",
                   color: "#17181a",
                 }}
                 className="text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.12]"
               >
                 Redefining
-                <span className="block mt-1 text-gov-accent">
+                <span className="block mt-1 text-gov-accent font-semibold">
                   the Future of Finance
                 </span>
               </motion.h2>

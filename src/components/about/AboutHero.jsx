@@ -38,21 +38,21 @@ export default function AboutHero() {
               <span>About Governix</span>
             </motion.div>
 
-            {/* Scaled-Up Hero Headline */}
+            {/* Scaled-Up Hero Headline (Unified with Security Page Typography) */}
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 700,
-                letterSpacing: "-2px",
+                fontWeight: 600,
+                letterSpacing: "-1.5px",
                 color: "#17181a",
               }}
-              className="text-[44px] sm:text-[56px] lg:text-[66px] leading-[1.08]"
+              className="text-[40px] sm:text-[52px] lg:text-[62px] leading-[1.1]"
             >
               Redefining the
-              <span className="block mt-1 text-gov-accent">
+              <span className="block mt-1 text-gov-accent font-semibold">
                 Future of Banking AI
               </span>
             </motion.h1>
@@ -62,7 +62,7 @@ export default function AboutHero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="text-[16px] sm:text-[18px] text-gov-secondary leading-relaxed font-normal max-w-[580px]"
+              className="text-[14.5px] sm:text-[15.5px] lg:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-[580px]"
             >
               Governix is an enterprise banking intelligence and AI governance
               platform engineered specifically for scheduled commercial banks
@@ -117,10 +117,6 @@ export default function AboutHero() {
               </div>
             </motion.div>
           </div>
-
-          {/* ============================================================ */}
-          {/* RIGHT: EXECUTIVE PORTRAIT WITH BANKING GOVERNANCE RADAR WIDGET*/}
-          {/* ============================================================ */}
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}

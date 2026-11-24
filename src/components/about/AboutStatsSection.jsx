@@ -5,23 +5,23 @@ import { Link } from "react-router-dom";
 
 export default function AboutStatsSection() {
   return (
-    <section className="relative w-full bg-white text-gov-text py-16 sm:py-24 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none">
+    <section className="relative w-full bg-white text-gov-text py-16 sm:py-22 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none">
       {/* Subtle Ambient Radial Theme Halos */}
       <div
-        className="pointer-events-none absolute top-1/4 right-5 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.035),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-1/4 right-5 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.04),transparent_70%)] blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute bottom-10 left-10 h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.025),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute bottom-10 left-10 h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.03),transparent_70%)] blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6">
         {/* ============================================================== */}
-        {/* SECTION HEADER: 2-COLUMN SPLIT (TITLE LEFT, DESCRIPTION RIGHT) */}
+        {/* SECTION HEADER: 2-COLUMN SPLIT (CONSISTENT WITH SECURITY PAGE) */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-14 sm:mb-18 lg:mb-22">
-          {/* Left Column: Eyebrow + Title */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-end mb-14 sm:mb-18 lg:mb-20">
+          {/* Left Column: Eyebrow + Unified Sora Semibold Headline */}
           <div className="lg:col-span-7 text-left space-y-3.5">
             <motion.div
               initial={{ opacity: 0, y: -10 }}
@@ -41,33 +41,41 @@ export default function AboutStatsSection() {
               transition={{ duration: 0.55, delay: 0.06 }}
               style={{
                 fontFamily: "Sora, sans-serif",
+                fontWeight: 600,
                 letterSpacing: "-1.5px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[44px] lg:text-[52px] font-normal leading-[1.14]"
+              className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.14]"
             >
               Powering Growth for
-              <span className="block mt-1 text-gov-accent font-normal">
+              <span className="block mt-1 text-gov-accent font-semibold">
                 Businesses Everywhere
               </span>
             </motion.h2>
           </div>
 
-          {/* Right Column: Clean Description aligned with Title */}
-          <div className="lg:col-span-5 text-left lg:pb-2">
+          {/* Right Column: Clean Description Aligned with Security/About Tone */}
+          <div className="lg:col-span-5 text-left lg:pb-1.5">
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.12 }}
-              className="text-[15px] sm:text-[17px] text-gov-secondary leading-relaxed font-normal"
+              className="text-[15px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal"
             >
               More than 50,000 users in 25+ countries trust us with their
               payments, deterministic compliance, and financial growth.
             </motion.p>
           </div>
         </div>
-        <div className="relative w-full space-y-10 sm:space-y-14">
+
+        {/* ============================================================== */}
+        {/* STAGGERED STATS GRID WITH SORA SEMIBOLD (UNIFIED TYPOGRAPHY)   */}
+        {/* ============================================================== */}
+        <div className="relative w-full space-y-10 sm:space-y-12">
+          {/* ------------------------------------------------------------ */}
+          {/* TOP ROW: STAT 1 (LEFT) & STAT 2 (RIGHT)                      */}
+          {/* ------------------------------------------------------------ */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-baseline">
             {/* STAT 1: 150k+ (Left Aligned) */}
             <motion.div
@@ -80,9 +88,10 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
+                  fontWeight: 600,
                   letterSpacing: "-2px",
                 }}
-                className="text-[56px] sm:text-[72px] lg:text-[84px] font-light text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 150k+
               </div>
@@ -105,9 +114,10 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
+                  fontWeight: 600,
                   letterSpacing: "-2px",
                 }}
-                className="text-[56px] sm:text-[72px] lg:text-[84px] font-light text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 $2B+
               </div>
@@ -120,7 +130,7 @@ export default function AboutStatsSection() {
           {/* ------------------------------------------------------------ */}
           {/* SUBTLE HAIRLINE DIVIDER (MATCHING REFERENCE IMAGE)          */}
           {/* ------------------------------------------------------------ */}
-          <div className="w-full border-t border-gray-200/60" />
+          <div className="w-full border-t border-gray-200/70" />
 
           {/* ------------------------------------------------------------ */}
           {/* BOTTOM ROW: STAT 3 (CENTER OFFSET) & STAT 4 (FAR RIGHT)     */}
@@ -140,9 +150,10 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
+                  fontWeight: 600,
                   letterSpacing: "-2px",
                 }}
-                className="text-[56px] sm:text-[72px] lg:text-[84px] font-light text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 98%
               </div>
@@ -165,9 +176,10 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
+                  fontWeight: 600,
                   letterSpacing: "-2px",
                 }}
-                className="text-[56px] sm:text-[72px] lg:text-[84px] font-light text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 100+
               </div>
