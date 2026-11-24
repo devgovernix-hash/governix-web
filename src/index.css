@@ -772,13 +772,3 @@ button { font: inherit; }
   .docx-pillars { grid-template-columns: minmax(0, 1fr); }
   .docx-pillars > div + div { border-top: 1px solid var(--gov-border); border-left: 1px solid var(--gov-border); }
 }
-
-.footer-techrabbit-link {
-  color: #eb5e28 !important;
-  font-weight: 600;
-  transition: color 180ms ease;
-}
-.footer-techrabbit-link:hover {
-  color: #d44d18 !important;
-  text-decoration: underline;
-}
