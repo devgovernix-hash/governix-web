@@ -7,7 +7,14 @@ export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  // 1. Automatically scroll to top (or to hash anchor) on page navigation
+  // 1. Disable browser automatic scroll restoration so page navigation starts at top
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  // 2. Automatically scroll to top (or to hash anchor) on page navigation
   useEffect(() => {
     if (hash) {
       // If there's an anchor hash (e.g. #contact), scroll to that element
@@ -16,13 +23,35 @@ export default function ScrollToTop() {
         if (element) {
           element.scrollIntoView({ behavior: "smooth" });
         } else {
-          window.scrollTo(0, 0);
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
         }
-      }, 50);
+      }, 60);
       return () => clearTimeout(timer);
     } else {
       // Normal page navigation: immediately start at the very top
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+
+      // Ensure position is at the very top across render frames
+      const frame = requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+
+      const timer = setTimeout(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }, 40);
+
+      return () => {
+        cancelAnimationFrame(frame);
+        clearTimeout(timer);
+      };
     }
   }, [pathname, hash]);
 

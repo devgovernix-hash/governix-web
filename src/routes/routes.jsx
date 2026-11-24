@@ -1,5 +1,6 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import ScrollToTop from "../components/common/ScrollToTop";
@@ -14,13 +15,20 @@ import PrivacyPolicy from "../pages/legal/PrivacyPolicy";
 import TermsConditions from "../pages/legal/TermsConditions";
 import NotFound from "../pages/NotFound";
 
-function routes() {
+function AnimatedPageRoutes() {
+  const location = useLocation();
+
   return (
-    <div className="governix-site">
-      <BrowserRouter>
-        <ScrollToTop />
-        <Navbar />
-        <Routes>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full flex-1"
+      >
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/platform" element={<Platform />} />
           <Route path="/solutions" element={<Solutions />} />
@@ -32,6 +40,18 @@ function routes() {
           <Route path="/terms-conditions" element={<TermsConditions />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+function routes() {
+  return (
+    <div className="governix-site min-h-screen flex flex-col">
+      <BrowserRouter>
+        <ScrollToTop />
+        <Navbar />
+        <AnimatedPageRoutes />
         <Footer />
       </BrowserRouter>
     </div>

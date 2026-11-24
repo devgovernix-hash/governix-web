@@ -100,7 +100,7 @@ export default function FeaturesHero() {
   const activeFeature = CORE_PILLARS[activeIdx];
 
   return (
-    <section className="relative min-h-[calc(100vh-68px)] w-full overflow-hidden bg-gov-background text-gov-text flex flex-col justify-center py-6 sm:py-8 lg:py-10 border-b border-gov-border selection:bg-gov-soft selection:text-gov-text">
+    <section className="relative w-full overflow-hidden bg-gov-background text-gov-text flex flex-col justify-start pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 border-b border-gov-border selection:bg-gov-soft selection:text-gov-text">
       {/* Background Subtle Ambience & Radial Glow */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e4e9_1px,transparent_1px)] [background-size:24px_24px] opacity-45"

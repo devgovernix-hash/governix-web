@@ -11,8 +11,8 @@ function Security() {
     <main id="top" className="governix-site">
       <SecurityHero />
       <SecurityDeploymentSection />
-      <SecurityCardsSection />
       <KeySecurityFeatures />
+      <SecurityCardsSection />
       <ContinuousSecuritySection />
       <ContactSection />
     </main>
