@@ -2,19 +2,18 @@ import React from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
+  ArrowUpRight,
   TrendingUp,
   ShieldCheck,
-  CheckCircle2,
   FileText,
   Database,
-  Lock,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import aboutus from "../../assets/about/about.jpg";
 
 export default function AboutHero() {
   return (
-    <section className="relative w-full bg-white text-gov-text pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-22 lg:pb-28 border-b border-gov-border/60 overflow-hidden select-none">
+    <section className="relative w-full bg-gov-background text-gov-text py-10 sm:py-16 lg:py-24 border-b border-gov-border overflow-hidden select-none">
       {/* Subtle Ambient Radial Glow */}
       <div
         className="pointer-events-none absolute top-10 left-1/4 h-[550px] w-[550px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.06),transparent_70%)] blur-3xl"
@@ -22,23 +21,23 @@ export default function AboutHero() {
       />
 
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* ============================================================ */}
           {/* LEFT: SCALED EDITORIAL COPY & BANKING PLATFORM VALUE         */}
           {/* ============================================================ */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6 sm:space-y-7">
-            {/* Eyebrow Badge */}
+          <div className="lg:col-span-7 flex flex-col items-start text-left">
+            {/* Eyebrow Badge (Theme standard dot + font-mono) */}
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gov-accent/10 border border-gov-accent/25 text-[12px] font-mono font-bold tracking-widest text-gov-accent uppercase"
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase"
             >
-              <span className="size-2 rounded-full bg-gov-accent animate-pulse" />
+              <span className="size-1.5 rounded-full bg-gov-accent" />
               <span>About Governix</span>
             </motion.div>
 
-            {/* Scaled-Up Hero Headline (Unified with Security Page Typography) */}
+            {/* Main Headline (Theme standard Sora 500 font-medium, consistent thickness) */}
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -49,74 +48,64 @@ export default function AboutHero() {
                 letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
+              className="mt-4 text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
               Redefining the
-              <span className="block mt-1 text-gov-accent font-semibold">
-                Future of Banking AI
+              <span className="block mt-1 text-gov-accent font-medium">
+                Future of Banking AI.
               </span>
             </motion.h1>
 
-            {/* Comprehensive Banking Description */}
+            {/* Supporting Description */}
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="text-[14.5px] sm:text-[15.5px] lg:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-[580px]"
+              className="mt-4 font-sans text-[15px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-[540px]"
             >
               Governix is an enterprise banking intelligence and AI governance
               platform engineered specifically for scheduled commercial banks
               and financial institutions. We bridge Core Banking Systems (CBS),
               RBI regulatory circulars, and branch operations with
-              hardware-enforced cryptographic isolation, deterministic
-              grounding, and zero compliance drift.
+              hardware-enforced cryptographic isolation and deterministic grounding.
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons (Theme standard dimensions and typography) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
-              className="flex flex-wrap items-center gap-4 pt-1"
+              className="mt-7 flex flex-wrap items-center gap-4"
             >
               <Link
-                to="/#contact"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gov-accent hover:opacity-95 px-8 py-4 text-[15px] font-semibold text-white shadow-lg shadow-gov-accent/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                to="/contact"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-6 text-[13px] font-semibold !text-white shadow-sm transition-all hover:shadow-md cursor-pointer"
                 style={{ color: "#ffffff" }}
               >
                 <span style={{ color: "#ffffff" }}>Contact Us</span>
-                <ArrowRight className="size-4 text-white transition-transform group-hover:translate-x-1" />
+                <ArrowRight
+                  className="size-3.5 text-white transition-transform group-hover:translate-x-1"
+                  style={{ color: "#ffffff" }}
+                />
               </Link>
 
               <Link
-                to="/features"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-gray-50 border border-gov-border/90 px-7 py-4 text-[15px] font-semibold text-gray-800 hover:text-[#111215] shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                to="/solutions"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gov-text hover:bg-black px-5 text-[13px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer"
+                style={{ color: "#ffffff" }}
               >
-                <span>Explore Platform</span>
+                <span style={{ color: "#ffffff" }}>Explore Platform</span>
+                <ArrowUpRight
+                  className="size-3.5 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  style={{ color: "#ffffff" }}
+                />
               </Link>
             </motion.div>
-
-            {/* Institutional Proof Points */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22 }}
-              className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-6 sm:gap-8 text-[12.5px] font-mono text-gray-600"
-            >
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-gov-accent" />
-                <span>Zero CBS Code Refactoring</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-emerald-600" />
-                <span>100% Deterministic Grounding</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-gov-text" />
-                <span>FIPS 140-3 Hardware HSM</span>
-              </div>
-            </motion.div>
           </div>
+
+          {/* ============================================================ */}
+          {/* RIGHT: EXECUTIVE PORTRAIT & GOVERNANCE RADAR CARD            */}
+          {/* ============================================================ */}
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}

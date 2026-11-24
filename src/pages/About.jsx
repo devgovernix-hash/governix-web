@@ -11,9 +11,9 @@ function About() {
     <main id="top" className="governix-site">
       <AboutHero />
       <AboutTrustSection />
+      <AboutStatsSection />
       <AboutPrinciplesSection />
       <AboutValuesSection />
-      <AboutStatsSection />
       <ContactSection />
     </main>
   );
