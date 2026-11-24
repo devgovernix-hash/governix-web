@@ -193,7 +193,7 @@ export default function SolutionsHero() {
       {/* ============================================================ */}
       {/* CENTERED HERO CONTENT (Directly over the particle sphere)    */}
       {/* ============================================================ */}
-      <div className="relative z-10 mx-auto w-[min(calc(100%_-_40px),1380px)] px-4 pt-16 sm:pt-20 pb-20 sm:pb-28 flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 mx-auto px-4 pt-16 sm:pt-20 pb-20 sm:pb-28 flex flex-col items-center justify-center text-center">
         {/* Eyebrow Tag: Smooth Fade & Spring */}
         <motion.div
           initial={{ opacity: 0, y: -14, scale: 0.95 }}

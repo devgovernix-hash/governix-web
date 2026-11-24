@@ -103,7 +103,7 @@ export default function FeatureOverview() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
         >
           {/* ==============================================================
               CARD 1: Intelligent Document Management
@@ -112,7 +112,7 @@ export default function FeatureOverview() {
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
           >
             {/* Visual Canvas Area */}
             <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex items-center justify-center p-4 select-none">
@@ -189,7 +189,7 @@ export default function FeatureOverview() {
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
           >
             {/* Visual Canvas Area */}
             <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex flex-col items-center justify-center p-4 gap-3 select-none">
@@ -256,7 +256,7 @@ export default function FeatureOverview() {
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between"
           >
             {/* Visual Canvas Area (Orbiting Categorical Nodes like reference image) */}
             <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex items-center justify-center p-4 select-none">
@@ -320,11 +320,11 @@ export default function FeatureOverview() {
             </div>
 
             {/* Text & Content */}
-            <div className="mt-6 text-center">
+            <div className="mt-5 text-center">
               <h3 className="text-[18px] font-semibold text-gov-text tracking-tight font-sans group-hover:text-gov-accent transition-colors">
                 Smart Search
               </h3>
-              <p className="mt-2.5 text-[13px] text-gov-secondary leading-relaxed font-normal">
+              <p className="mt-2 text-[13px] text-gov-secondary leading-relaxed font-normal">
                 Deterministic sub-second vector search indexing 150,000+
                 internal banking circulars, procedural manuals, and master
                 guidance directives.
@@ -339,17 +339,17 @@ export default function FeatureOverview() {
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 lg:col-span-2 md:col-span-2"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6 lg:col-span-2 md:col-span-2"
           >
             {/* Left Narrative & Details */}
-            <div className="w-full lg:w-[48%] flex flex-col justify-center space-y-5 lg:space-y-6 text-left">
+            <div className="w-full lg:w-[48%] flex flex-col justify-center space-y-2.5 sm:space-y-3 text-left">
               {/* Headline */}
-              <h3 className="text-[20px] lg:text-[23px] font-semibold text-gov-text tracking-tight font-sans leading-snug group-hover:text-gov-accent transition-colors">
+              <h3 className="text-[18px] lg:text-[20px] font-semibold text-gov-text tracking-tight font-sans leading-snug group-hover:text-gov-accent transition-colors">
                 Automated Policy Version Control & Compliance Tracking
               </h3>
 
               {/* Description */}
-              <p className="text-[13px] lg:text-[13.5px] text-gov-secondary leading-relaxed font-normal">
+              <p className="text-[13px] text-gov-secondary leading-relaxed font-normal">
                 Automated line-by-line delta diffing instantly pinpoints
                 statutory amendments between central bank releases and internal
                 bank SOPs, while continuous cryptographic audit logging
@@ -359,7 +359,7 @@ export default function FeatureOverview() {
             </div>
 
             {/* Right Dual Visual Canvas (Delta Diffing + Compliance Radar) */}
-            <div className="w-full lg:w-[50%] rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 p-4 space-y-3 select-none">
+            <div className="w-full lg:w-[50%] rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 p-3 sm:p-3.5 space-y-2.5 select-none">
               {/* 1) Version Diffing Card */}
               <motion.div
                 animate={{ y: [0, -3, 0] }}
@@ -368,7 +368,7 @@ export default function FeatureOverview() {
                   duration: 4.2,
                   ease: "easeInOut",
                 }}
-                className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2"
+                className="rounded-xl bg-white border border-gov-border p-2.5 sm:p-3 shadow-2xs space-y-1.5"
               >
                 <div className="flex items-center justify-between text-[10px] font-mono border-b border-gov-border/60 pb-1.5">
                   <div className="flex items-center gap-1.5 text-gov-muted">
@@ -401,7 +401,7 @@ export default function FeatureOverview() {
                   duration: 4.8,
                   ease: "easeInOut",
                 }}
-                className="rounded-xl bg-white border border-gov-border p-3 shadow-2xs space-y-2"
+                className="rounded-xl bg-white border border-gov-border p-2.5 sm:p-3 shadow-2xs space-y-1.5"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-[10.5px] font-mono font-bold text-gov-text">
@@ -444,7 +444,7 @@ export default function FeatureOverview() {
             variants={cardVariants}
             whileHover={{ y: -6 }}
             transition={{ duration: 0.25 }}
-            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-6 lg:p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between lg:col-span-1 md:col-span-2"
+            className="group rounded-3xl bg-white border border-gov-border/90 hover:border-gov-accent/60 p-5 sm:p-6 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(235,94,40,0.09)] transition-all duration-300 flex flex-col justify-between lg:col-span-1 md:col-span-2"
           >
             {/* Visual Canvas Area: Analytics Telemetry */}
             <div className="relative h-[210px] w-full rounded-2xl bg-gradient-to-b from-gov-soft/70 via-gov-soft/30 to-white border border-gov-border/60 overflow-hidden flex flex-col items-center justify-center p-4 gap-2.5 select-none">
