@@ -7,7 +7,7 @@ import {
   Landmark,
   UserCheck,
   Building2,
-  ShieldCheck,
+  Scale,
   Headphones,
   ArrowUpRight,
   Terminal,
@@ -26,7 +26,7 @@ const SOURCES = [
 const TEAMS = [
   { id: "creditofficers", title: "Credit officers", icon: UserCheck },
   { id: "branchmanagers", title: "Branch managers", icon: Building2 },
-  { id: "compliance", title: "Compliance", icon: ShieldCheck },
+  { id: "risk-audit", title: "Risk & audit", icon: Scale },
   { id: "operations", title: "Operations", icon: Headphones },
 ];
 
