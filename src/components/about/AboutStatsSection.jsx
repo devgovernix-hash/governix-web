@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 export default function AboutStatsSection() {
   return (
-    <section className="relative w-full bg-white text-gov-text py-16 sm:py-22 lg:py-28 border-b border-gov-border/60 overflow-hidden select-none">
+    <section className="relative w-full bg-white text-gov-text py-16 sm:py-20 lg:py-24 border-b border-gov-border/60 overflow-hidden select-none">
       {/* Subtle Ambient Radial Theme Halos */}
       <div
         className="pointer-events-none absolute top-1/4 right-5 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.04),transparent_70%)] blur-3xl"
@@ -18,22 +18,11 @@ export default function AboutStatsSection() {
 
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6">
         {/* ============================================================== */}
-        {/* SECTION HEADER: 2-COLUMN SPLIT (CONSISTENT WITH SECURITY PAGE) */}
+        {/* SECTION HEADER: 2-COLUMN SPLIT (PLATFORM-FOCUSED, NO BADGE)    */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-end mb-14 sm:mb-18 lg:mb-20">
-          {/* Left Column: Eyebrow + Unified Sora Semibold Headline */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-end mb-12 sm:mb-16">
+          {/* Left Column: Platform Headline (Orange badge removed) */}
           <div className="lg:col-span-7 text-left space-y-3.5">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase"
-            >
-              <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-              <span>Institutional Scale & Velocity</span>
-            </motion.div>
-
             <motion.h2
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -41,38 +30,39 @@ export default function AboutStatsSection() {
               transition={{ duration: 0.55, delay: 0.06 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.5px",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.14]"
+              className="text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.14] font-medium"
             >
-              Powering Growth for
-              <span className="block mt-1 text-gov-accent font-semibold">
-                Businesses Everywhere
+              Engineered for Institutional
+              <span className="block mt-1 text-gov-accent font-medium">
+                and Platform Velocity.
               </span>
             </motion.h2>
           </div>
 
-          {/* Right Column: Clean Description Aligned with Security/About Tone */}
+          {/* Right Column: Platform Description */}
           <div className="lg:col-span-5 text-left lg:pb-1.5">
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: 0.12 }}
-              className="text-[15px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal"
+              className="text-[14.5px] sm:text-[15.5px] text-gov-secondary leading-relaxed font-normal"
             >
-              More than 50,000 users in 25+ countries trust us with their
-              payments, deterministic compliance, and financial growth.
+              Connecting institutional circulars, core banking databases, and
+              branch operational SOPs into a single connected platform with zero
+              compliance drift.
             </motion.p>
           </div>
         </div>
 
         {/* ============================================================== */}
-        {/* STAGGERED STATS GRID WITH SORA SEMIBOLD (UNIFIED TYPOGRAPHY)   */}
+        {/* STAGGERED STATS GRID WITH CURVED DIVIDER & CURVED PILL TAGS    */}
         {/* ============================================================== */}
-        <div className="relative w-full space-y-10 sm:space-y-12">
+        <div className="relative w-full space-y-8 sm:space-y-10">
           {/* ------------------------------------------------------------ */}
           {/* TOP ROW: STAT 1 (LEFT) & STAT 2 (RIGHT)                      */}
           {/* ------------------------------------------------------------ */}
@@ -88,22 +78,28 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
-                  fontWeight: 600,
-                  letterSpacing: "-2px",
+                  fontWeight: 500,
+                  letterSpacing: "-1.5px",
                 }}
-                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 150k+
               </div>
-              <p className="text-[14px] sm:text-[15.5px] text-gray-500 font-normal mt-3">
-                50,000+ Active Users
-              </p>
+              <div className="mt-3 flex flex-col items-start gap-1">
+                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+                  Active Banking Operators
+                </span>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-50/80 border border-gov-accent/20 text-[11px] font-mono text-gov-accent mt-0.5">
+                  <span className="size-1 rounded-full bg-gov-accent" />
+                  <span>Branch managers & credit desks</span>
+                </div>
+              </div>
             </motion.div>
 
             {/* Middle Spacer */}
             <div className="hidden md:block md:col-span-1" />
 
-            {/* STAT 2: $2B+ (Right Aligned) */}
+            {/* STAT 2: 148k+ (Right Aligned) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -114,23 +110,69 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
-                  fontWeight: 600,
-                  letterSpacing: "-2px",
+                  fontWeight: 500,
+                  letterSpacing: "-1.5px",
                 }}
-                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
-                $2B+
+                148k+
               </div>
-              <p className="text-[14px] sm:text-[15.5px] text-gray-500 font-normal mt-3">
-                Billion Transactions
-              </p>
+              <div className="mt-3 flex flex-col items-start gap-1">
+                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+                  Grounded Policy Clauses
+                </span>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50/80 border border-emerald-200 text-[11px] font-mono text-emerald-700 mt-0.5">
+                  <span className="size-1 rounded-full bg-emerald-600" />
+                  <span>148,200+ indexed directives</span>
+                </div>
+              </div>
             </motion.div>
           </div>
 
           {/* ------------------------------------------------------------ */}
-          {/* SUBTLE HAIRLINE DIVIDER (MATCHING REFERENCE IMAGE)          */}
+          {/* SMOOTH CURVED VECTOR DIVIDER (REPLACES STRAIGHT LINE)        */}
           {/* ------------------------------------------------------------ */}
-          <div className="w-full border-t border-gray-200/70" />
+          <div className="relative w-full py-2 my-2 overflow-visible">
+            <svg
+              className="w-full h-7 overflow-visible pointer-events-none"
+              viewBox="0 0 1200 28"
+              fill="none"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient
+                  id="curvedDividerGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stopColor="#e5e7eb" stopOpacity="0.3" />
+                  <stop offset="30%" stopColor="#eb5e28" stopOpacity="0.45" />
+                  <stop offset="50%" stopColor="#eb5e28" stopOpacity="0.75" />
+                  <stop offset="70%" stopColor="#eb5e28" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#e5e7eb" stopOpacity="0.3" />
+                </linearGradient>
+              </defs>
+
+              {/* Dynamic Smooth Wave Curve */}
+              <path
+                d="M 0 14 Q 300 2 600 16 T 1200 14"
+                stroke="url(#curvedDividerGrad)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+
+              {/* Glowing Center Pulse Node */}
+              <circle
+                cx="600"
+                cy="16"
+                r="3.5"
+                fill="#eb5e28"
+                className="animate-pulse"
+              />
+            </svg>
+          </div>
 
           {/* ------------------------------------------------------------ */}
           {/* BOTTOM ROW: STAT 3 (CENTER OFFSET) & STAT 4 (FAR RIGHT)     */}
@@ -150,22 +192,28 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
-                  fontWeight: 600,
-                  letterSpacing: "-2px",
+                  fontWeight: 500,
+                  letterSpacing: "-1.5px",
                 }}
-                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 98%
               </div>
-              <p className="text-[14px] sm:text-[15.5px] text-gray-500 font-normal mt-3">
-                Customer Satisfaction
-              </p>
+              <div className="mt-3 flex flex-col items-start gap-1">
+                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+                  Regulatory Concordance Rate
+                </span>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50/80 border border-blue-200 text-[11px] font-mono text-blue-700 mt-0.5">
+                  <span className="size-1 rounded-full bg-blue-600" />
+                  <span>Zero hallucination certainty</span>
+                </div>
+              </div>
             </motion.div>
 
             {/* Spacer */}
             <div className="hidden md:block md:col-span-1" />
 
-            {/* STAT 4: 100+ (Far Right) */}
+            {/* STAT 4: 99.98% (Far Right) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -176,55 +224,25 @@ export default function AboutStatsSection() {
               <div
                 style={{
                   fontFamily: "Sora, sans-serif",
-                  fontWeight: 600,
-                  letterSpacing: "-2px",
+                  fontWeight: 500,
+                  letterSpacing: "-1.5px",
                 }}
-                className="text-[54px] sm:text-[68px] lg:text-[80px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
-                100+
+                99.98%
               </div>
-              <p className="text-[14px] sm:text-[15.5px] text-gray-500 font-normal mt-3">
-                Team Member
-              </p>
+              <div className="mt-3 flex flex-col items-start gap-1">
+                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+                  CBS System Synchronization
+                </span>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50/80 border border-amber-200 text-[11px] font-mono text-amber-700 mt-0.5">
+                  <span className="size-1 rounded-full bg-amber-600" />
+                  <span>High availability CBS connectors</span>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
-
-        {/* ============================================================== */}
-        {/* SUBTLE INSTITUTIONAL BOTTOM CITATION BAR                       */}
-        {/* ============================================================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.38 }}
-          className="mt-16 sm:mt-20 pt-8 border-t border-gray-100 flex flex-wrap items-center justify-between gap-6"
-        >
-          <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-[12px] font-mono text-gray-500">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="size-3.5 text-gov-accent" />
-              <span>FIPS 140-3 Hardware HSM Enforced</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="size-3.5 text-emerald-600" />
-              <span>Zero Compliance Drift Guarantee</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="size-3.5 text-gray-600" />
-              <span>Sub-Second Regulatory Delta Diffing</span>
-            </div>
-          </div>
-
-          <div>
-            <Link
-              to="/#contact"
-              className="group inline-flex items-center gap-2 text-[13px] font-semibold text-gov-accent hover:text-gov-accent/90 transition-colors"
-            >
-              <span>Explore Platform Capabilities</span>
-              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
