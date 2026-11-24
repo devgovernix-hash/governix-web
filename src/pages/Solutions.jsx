@@ -5,6 +5,7 @@ import OurBankingSolutions from "@/components/solutions/OurBankingSolutions";
 import IntelligentBankingKnowledge from "@/components/solutions/IntelligentBankingKnowledge";
 import SolutionsDocs from "@/components/solutions/SolutionsDocs";
 import SolutionsCTA from "@/components/solutions/SolutionsCTA";
+import FeatureOverview from "@/components/features/FeatureOverview";
 
 function Solutions() {
   return (
@@ -14,10 +15,10 @@ function Solutions() {
       <OurBankingSolutions />
       <IntelligentBankingKnowledge />
       <SolutionsDocs />
+      <FeatureOverview />
       <SolutionsCTA />
     </main>
   );
 }
 
 export default Solutions;
- 
