@@ -1,9 +1,4 @@
-import {
-  FileCheck2,
-  ShieldCheck,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+import { FileCheck2, ShieldCheck, Sparkles, Workflow } from "lucide-react";
 import { motion } from "motion/react";
 
 const PLATFORM_MODULES = [
@@ -47,18 +42,6 @@ export default function SolutionsDocs() {
         {/* CENTERED HEADER (Platform regarding content)                 */}
         {/* ============================================================ */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          {/* Eyebrow Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-gov-accent/20 bg-gov-accent/5 px-3.5 py-1 text-[11px] font-mono font-semibold tracking-wider text-gov-accent uppercase mb-3.5 shadow-2xs"
-          >
-            <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-            <span>Platform Architecture & Modules</span>
-          </motion.div>
-
           {/* Masked Headline Animation */}
           <motion.h2
             initial="hidden"
@@ -97,28 +80,8 @@ export default function SolutionsDocs() {
                   },
                 }}
               >
-                Enterprise Platform Capabilities
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden py-0.5">
-              <motion.span
-                className="block"
-                variants={{
-                  hidden: { y: "115%", opacity: 0 },
-                  visible: {
-                    y: 0,
-                    opacity: 1,
-                    transition: {
-                      duration: 0.75,
-                      ease: [0.16, 1, 0.3, 1],
-                    },
-                  },
-                }}
-              >
-                Engineered for{" "}
-                <span className="text-gov-accent">
-                  Regulated Banking Operations.
-                </span>
+                Regulated Banking{" "}
+                <span className="text-gov-accent">Operations.</span>
               </motion.span>
             </span>
           </motion.h2>

@@ -11,10 +11,10 @@ function Solutions() {
   return (
     <main id="top" className="governix-site">
       <SolutionsHero />
+      <SolutionsDocs />
       {/* <BankingChallenges /> */}
       <OurBankingSolutions />
       <IntelligentBankingKnowledge />
-      <SolutionsDocs />
       <FeatureOverview />
       <SolutionsCTA />
     </main>
