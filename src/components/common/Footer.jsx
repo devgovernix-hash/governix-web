@@ -55,7 +55,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="footer-bottom">
+        <div className="footer-bottom !text-[14px]">
           <span>© 2026 Governix. All rights reserved.</span>
           <span>Banking knowledge, governed with care.</span>
           <span>
@@ -64,7 +64,8 @@ function Footer() {
               href="https://techrabbit.io/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gov-text hover:text-gov-accent font-semibold transition-colors underline-offset-2 hover:underline cursor-pointer"
+              style={{ color: "#eb5e28", fontWeight: 600 }}
+              className="footer-techrabbit-link font-semibold transition-colors underline-offset-4 hover:underline cursor-pointer"
             >
               TechRabbit
             </a>
