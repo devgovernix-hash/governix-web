@@ -166,8 +166,16 @@ export default function ContinuousSecuritySection() {
                       y2="100%"
                     >
                       <stop offset="0%" stopColor="#eb5e28" stopOpacity="0.9" />
-                      <stop offset="50%" stopColor="#ff7a45" stopOpacity="0.75" />
-                      <stop offset="100%" stopColor="#ffb054" stopOpacity="0.9" />
+                      <stop
+                        offset="50%"
+                        stopColor="#ff7a45"
+                        stopOpacity="0.75"
+                      />
+                      <stop
+                        offset="100%"
+                        stopColor="#ffb054"
+                        stopOpacity="0.9"
+                      />
                     </linearGradient>
 
                     <filter
@@ -178,7 +186,11 @@ export default function ContinuousSecuritySection() {
                       height="140%"
                     >
                       <feGaussianBlur stdDeviation="3.5" result="blur" />
-                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                      <feComposite
+                        in="SourceGraphic"
+                        in2="blur"
+                        operator="over"
+                      />
                     </filter>
                   </defs>
 
@@ -383,7 +395,9 @@ export default function ContinuousSecuritySection() {
               className="text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.12]"
             >
               Why security needs
-              <span className="block mt-1 text-gov-accent">to be continuous</span>
+              <span className="block mt-1 text-gov-accent">
+                to be continuous
+              </span>
             </motion.h3>
 
             <motion.p
@@ -393,8 +407,8 @@ export default function ContinuousSecuritySection() {
               transition={{ duration: 0.55, delay: 0.14 }}
               className="text-[15px] sm:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-[500px]"
             >
-              Growing banking systems create new risks. Continuous security keeps
-              them visible and under control.
+              Growing banking systems create new risks. Continuous security
+              keeps them visible and under control.
             </motion.p>
 
             <motion.p
@@ -407,8 +421,9 @@ export default function ContinuousSecuritySection() {
               Regulatory circulars evolve daily and branch operations expand
               rapidly across thousands of desks. Periodic audits leave critical
               blind spots. Governix provides continuous AI governance, ensuring
-              every banker query, circular citation, and core banking policy check
-              remains strictly grounded, auditable, and compliant in real time.
+              every banker query, circular citation, and core banking policy
+              check remains strictly grounded, auditable, and compliant in real
+              time.
             </motion.p>
 
             {/* 3 Core Continuous Safeguards in Governix Theme */}

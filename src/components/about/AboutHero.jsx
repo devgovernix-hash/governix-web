@@ -150,98 +150,108 @@ export default function AboutHero() {
                   delay: 0.22,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="absolute -bottom-6 -left-4 sm:-left-8 w-[270px] sm:w-[310px] rounded-2xl bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-[0_24px_45px_rgba(0,0,0,0.14)] border border-gray-100 z-20 text-left"
+                className="absolute -bottom-6 -left-4 sm:-left-8 z-20 pointer-events-auto"
               >
-                {/* Header Label & Verified Badge */}
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold text-gray-500 uppercase tracking-wider">
-                    Governance Radar
-                  </span>
-                  <div className="flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full text-[10.5px] font-bold font-mono">
-                    <TrendingUp className="size-3 text-emerald-600" />
-                    <span>100% Grounded</span>
-                  </div>
-                </div>
-
-                {/* Quantitative Metric */}
-                <div className="mt-1.5 flex items-baseline gap-2">
-                  <span
-                    style={{ fontFamily: "Sora, sans-serif" }}
-                    className="text-[26px] sm:text-[30px] font-bold text-[#111215] tracking-tight leading-none"
-                  >
-                    148,200+
-                  </span>
-                  <span className="text-[11px] font-mono text-gray-400">
-                    Clauses Indexed
-                  </span>
-                </div>
-
-                {/* Active Banking Streams */}
-                <div className="mt-3.5 pt-3 border-t border-gray-100 space-y-2.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-semibold block">
-                    Active Policy Streams
-                  </span>
-
-                  {/* Banking Stream 1 */}
-                  <div className="flex items-center justify-between text-[12px]">
-                    <div className="flex items-center gap-2">
-                      <div className="size-7 rounded-lg bg-orange-50 text-gov-accent flex items-center justify-center shrink-0 border border-gov-accent/20">
-                        <FileText className="size-3.5" />
-                      </div>
-                      <div>
-                        <span className="font-semibold text-gray-800 block leading-tight">
-                          RBI Master Directions
-                        </span>
-                        <span className="text-[10px] text-gray-400 block">
-                          Housing Finance · 0.12ms
-                        </span>
-                      </div>
+                <motion.div
+                  animate={{ y: [-5, 5, -5] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 4.2,
+                    ease: "easeInOut",
+                  }}
+                  className="w-[270px] sm:w-[310px] rounded-2xl bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-[0_24px_45px_rgba(0,0,0,0.14)] border border-gray-100 text-left"
+                >
+                  {/* Header Label & Verified Badge */}
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-gray-500 uppercase tracking-wider">
+                      Governance Radar
+                    </span>
+                    <div className="flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full text-[10.5px] font-bold font-mono">
+                      <TrendingUp className="size-3 text-emerald-600" />
+                      <span>100% Grounded</span>
                     </div>
-                    <span className="text-[10.5px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-                      Verified
+                  </div>
+
+                  {/* Quantitative Metric */}
+                  <div className="mt-1.5 flex items-baseline gap-2">
+                    <span
+                      style={{ fontFamily: "Sora, sans-serif" }}
+                      className="text-[26px] sm:text-[30px] font-bold text-[#111215] tracking-tight leading-none"
+                    >
+                      148,200+
+                    </span>
+                    <span className="text-[11px] font-mono text-gray-400">
+                      Clauses Indexed
                     </span>
                   </div>
 
-                  {/* Banking Stream 2 */}
-                  <div className="flex items-center justify-between text-[12px]">
-                    <div className="flex items-center gap-2">
-                      <div className="size-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
-                        <ShieldCheck className="size-3.5" />
-                      </div>
-                      <div>
-                        <span className="font-semibold text-gray-800 block leading-tight">
-                          Branch Clearance RBAC
-                        </span>
-                        <span className="text-[10px] text-gray-400 block">
-                          Dual-Custody Approvals
-                        </span>
-                      </div>
-                    </div>
-                    <span className="text-[10.5px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-                      Sealed
+                  {/* Active Banking Streams */}
+                  <div className="mt-3.5 pt-3 border-t border-gray-100 space-y-2.5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-semibold block">
+                      Active Policy Streams
                     </span>
-                  </div>
 
-                  {/* Banking Stream 3 */}
-                  <div className="flex items-center justify-between text-[12px]">
-                    <div className="flex items-center gap-2">
-                      <div className="size-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200">
-                        <Database className="size-3.5" />
+                    {/* Banking Stream 1 */}
+                    <div className="flex items-center justify-between text-[12px]">
+                      <div className="flex items-center gap-2">
+                        <div className="size-7 rounded-lg bg-orange-50 text-gov-accent flex items-center justify-center shrink-0 border border-gov-accent/20">
+                          <FileText className="size-3.5" />
+                        </div>
+                        <div>
+                          <span className="font-semibold text-gray-800 block leading-tight">
+                            RBI Master Directions
+                          </span>
+                          <span className="text-[10px] text-gray-400 block">
+                            Housing Finance · 0.12ms
+                          </span>
+                        </div>
                       </div>
-                      <div>
-                        <span className="font-semibold text-gray-800 block leading-tight">
-                          Core Banking (CBS)
-                        </span>
-                        <span className="text-[10px] text-gray-400 block">
-                          Finacle & BaNCS Gateway
-                        </span>
-                      </div>
+                      <span className="text-[10.5px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                        Verified
+                      </span>
                     </div>
-                    <span className="text-[10.5px] font-mono font-bold text-gov-accent bg-orange-50 px-1.5 py-0.5 rounded">
-                      Active
-                    </span>
+
+                    {/* Banking Stream 2 */}
+                    <div className="flex items-center justify-between text-[12px]">
+                      <div className="flex items-center gap-2">
+                        <div className="size-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
+                          <ShieldCheck className="size-3.5" />
+                        </div>
+                        <div>
+                          <span className="font-semibold text-gray-800 block leading-tight">
+                            Branch Clearance RBAC
+                          </span>
+                          <span className="text-[10px] text-gray-400 block">
+                            Dual-Custody Approvals
+                          </span>
+                        </div>
+                      </div>
+                      <span className="text-[10.5px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                        Sealed
+                      </span>
+                    </div>
+
+                    {/* Banking Stream 3 */}
+                    <div className="flex items-center justify-between text-[12px]">
+                      <div className="flex items-center gap-2">
+                        <div className="size-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200">
+                          <Database className="size-3.5" />
+                        </div>
+                        <div>
+                          <span className="font-semibold text-gray-800 block leading-tight">
+                            Core Banking (CBS)
+                          </span>
+                          <span className="text-[10px] text-gray-400 block">
+                            Finacle & BaNCS Gateway
+                          </span>
+                        </div>
+                      </div>
+                      <span className="text-[10.5px] font-mono font-bold text-gov-accent bg-orange-50 px-1.5 py-0.5 rounded">
+                        Active
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
             </motion.div>
           </div>

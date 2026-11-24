@@ -321,7 +321,9 @@ export default function BankingAssistantSection() {
                           >
                             <span className="text-gov-secondary flex items-center gap-1.5 truncate max-w-[210px]">
                               <BookmarkCheck className="size-3 text-gov-accent shrink-0" />
-                              <span className="truncate">{activeConv.mockupData.citation}</span>
+                              <span className="truncate">
+                                {activeConv.mockupData.citation}
+                              </span>
                             </span>
                             <span className="text-emerald-700 font-semibold flex items-center gap-1 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
                               <CheckCircle2 className="size-3 text-emerald-600" />
@@ -530,20 +532,25 @@ export default function BankingAssistantSection() {
                           {/* If Summary Items are present */}
                           {activeGround.mockupData.summaryItems ? (
                             <div className="space-y-2 pt-0.5">
-                              {activeGround.mockupData.summaryItems.map((point, idx) => (
-                                <motion.div
-                                  key={idx}
-                                  initial={{ opacity: 0, x: -6 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{ duration: 0.3, delay: idx * 0.08 }}
-                                  className="flex items-start gap-2 text-[12px] sm:text-[12.5px] text-gov-text leading-snug"
-                                >
-                                  <span className="p-0.5 rounded-full bg-gov-accent/10 text-gov-accent mt-0.5 shrink-0">
-                                    <Check className="size-3 text-gov-accent" />
-                                  </span>
-                                  <span>{point}</span>
-                                </motion.div>
-                              ))}
+                              {activeGround.mockupData.summaryItems.map(
+                                (point, idx) => (
+                                  <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, x: -6 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{
+                                      duration: 0.3,
+                                      delay: idx * 0.08,
+                                    }}
+                                    className="flex items-start gap-2 text-[12px] sm:text-[12.5px] text-gov-text leading-snug"
+                                  >
+                                    <span className="p-0.5 rounded-full bg-gov-accent/10 text-gov-accent mt-0.5 shrink-0">
+                                      <Check className="size-3 text-gov-accent" />
+                                    </span>
+                                    <span>{point}</span>
+                                  </motion.div>
+                                ),
+                              )}
                             </div>
                           ) : (
                             /* If Verified Quote is present */
@@ -563,7 +570,9 @@ export default function BankingAssistantSection() {
                           >
                             <span className="text-gov-secondary flex items-center gap-1.5 truncate max-w-[210px]">
                               <BookmarkCheck className="size-3 text-gov-accent shrink-0" />
-                              <span className="truncate">{activeGround.mockupData.citation}</span>
+                              <span className="truncate">
+                                {activeGround.mockupData.citation}
+                              </span>
                             </span>
                             <span className="text-emerald-700 font-semibold flex items-center gap-1 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 shrink-0">
                               <CheckCircle2 className="size-3 text-emerald-600" />
