@@ -89,11 +89,11 @@ export default function PlatformIntegrations() {
               viewport={{ once: true, amount: 0.1 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 650,
-                letterSpacing: "-1.3px",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.14]"
+              className="text-[32px] sm:text-[42px] lg:text-[48px] leading-[40px] sm:leading-[52px] lg:leading-[56px]"
             >
               {/* Line 1: "Designed around" */}
               <span className="block overflow-hidden py-0.5">
@@ -122,7 +122,7 @@ export default function PlatformIntegrations() {
               </span>
 
               {/* Line 2: "real banking operations." */}
-              <span className="block overflow-hidden py-0.5 text-gov-accent font-semibold">
+              <span className="block overflow-hidden py-0.5 text-gov-accent">
                 {HEADLINE_LINE2.map((word, idx) => (
                   <motion.span
                     key={idx}
@@ -241,7 +241,7 @@ export default function PlatformIntegrations() {
 
                   <h3
                     style={{ fontFamily: "Sora, sans-serif" }}
-                    className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight transition-colors duration-200 group-hover:text-gov-accent"
+                    className="text-[17px] sm:text-[18px] font-medium text-gov-text tracking-tight transition-colors duration-200 group-hover:text-gov-accent"
                   >
                     {card.title}
                   </h3>
