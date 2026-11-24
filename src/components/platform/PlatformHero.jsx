@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
+import logoImg from "@/assets/logo/logo.png";
 
 function PlatformHero() {
   return (
@@ -227,8 +228,12 @@ function PlatformHero() {
               {/* Chatbot Header */}
               <div className="flex items-center justify-between pb-3.5 border-b border-gov-border">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-lg bg-gov-accent/10 border border-gov-accent/25 text-gov-accent">
-                    <Sparkles className="size-4" />
+                  <span className="flex size-8 items-center justify-center rounded-lg bg-gov-soft border border-gov-border/70 shrink-0">
+                    <img
+                      src={logoImg}
+                      alt="Governix"
+                      className="w-5 h-5 object-contain"
+                    />
                   </span>
                   <div>
                     <b className="text-[13px] font-semibold text-gov-text block leading-tight">
@@ -286,19 +291,19 @@ function PlatformHero() {
                   }}
                   className="flex items-start gap-2.5"
                 >
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-gov-accent text-white shrink-0 mt-0.5 shadow-xs">
-                    <Bot className="size-4" />
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-gov-soft border border-gov-border/70 shrink-0 mt-0.5 shadow-2xs">
+                    <img
+                      src={logoImg}
+                      alt="Governix"
+                      className="w-4 h-4 object-contain"
+                    />
                   </span>
-
                   <div className="flex-1 rounded-2xl rounded-tl-xs border border-gov-border bg-gov-surface p-4 text-left shadow-xs space-y-3">
-                    {/* Response Top Bar (Clean & unbadged) */}
                     <div className="pb-2 border-b border-gov-border/70">
                       <b className="text-[13px] font-semibold text-gov-text">
                         Governix Intelligence
                       </b>
                     </div>
-
-                    {/* Grounded Answer Text */}
                     <p className="text-[13px] text-gov-text leading-relaxed">
                       Under{" "}
                       <strong className="font-semibold text-gov-text">
