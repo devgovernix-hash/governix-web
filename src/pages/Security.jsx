@@ -10,9 +10,9 @@ function Security() {
   return (
     <main id="top" className="governix-site">
       <SecurityHero />
+      <SecurityDeploymentSection />
       <SecurityCardsSection />
       <KeySecurityFeatures />
-      <SecurityDeploymentSection />
       <ContinuousSecuritySection />
       <ContactSection />
     </main>

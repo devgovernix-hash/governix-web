@@ -11,6 +11,7 @@ const navItems = [
   { label: "Solutions", href: "/solutions" },
   { label: "Features", href: "/features" },
   { label: "Security", href: "/security" },
+  { label: "About", href: "/about" },
 ];
 
 function Navbar() {

@@ -8,6 +8,7 @@ import Platform from "../pages/Platform";
 import Solutions from "../pages/Solutions";
 import Features from "../pages/Features";
 import Security from "../pages/Security";
+import About from "../pages/About";
 import NotFound from "../pages/NotFound";
 
 function routes() {
@@ -22,6 +23,7 @@ function routes() {
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/features" element={<Features />} />
           <Route path="/security" element={<Security />} />
+          <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />

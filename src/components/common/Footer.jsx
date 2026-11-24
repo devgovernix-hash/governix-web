@@ -47,6 +47,7 @@ function Footer({ setActiveUseCase }) {
           </div>
           <div className="footer-column">
             <span>GOVERNIX</span>
+            <Link to="/about">About Us</Link>
             <Link to="/#organization">Organization</Link>
             <Link to="/#workflow">How it works</Link>
             <Link to="/#capabilities">Capabilities</Link>
@@ -54,6 +55,7 @@ function Footer({ setActiveUseCase }) {
           </div>
           <div className="footer-column footer-column--legal">
             <span>INFORMATION</span>
+            <Link to="/about">About Us</Link>
             <Link to="/#contact">Privacy policy</Link>
             <Link to="/#contact">Terms & conditions</Link>
             <Link to="/#contact">
