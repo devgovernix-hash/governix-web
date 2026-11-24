@@ -129,17 +129,6 @@ export default function AboutTrustSection() {
         <div className="space-y-6 sm:space-y-8">
           {/* Header Title & Description */}
           <div className="text-center max-w-3xl mx-auto space-y-3.5 sm:space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase"
-            >
-              <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-              <span>Enterprise Institutional Trust</span>
-            </motion.div>
-
             <motion.h3
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -167,35 +156,6 @@ export default function AboutTrustSection() {
               financial institutions with deterministic AI governance,
               regulatory compliance, and zero-drift operational precision.
             </motion.p>
-          </div>
-
-          {/* Full-Width Smooth Continuous Infinite Marquee Ticker */}
-          <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_6%,_black_94%,transparent_100%)] pt-2 pb-2">
-            <motion.div
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{
-                repeat: Infinity,
-                duration: 28,
-                ease: "linear",
-              }}
-              className="flex w-max items-center gap-14 sm:gap-20"
-            >
-              {[...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS].map(
-                (client, idx) => (
-                  <div
-                    key={`${client.name}-${idx}`}
-                    className="flex items-center justify-center shrink-0 px-4 opacity-65 hover:opacity-100 transition-opacity cursor-pointer"
-                  >
-                    <img
-                      src={client.logo}
-                      alt={client.name}
-                      className="h-7 sm:h-8.5 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                      loading="lazy"
-                    />
-                  </div>
-                ),
-              )}
-            </motion.div>
           </div>
         </div>
 

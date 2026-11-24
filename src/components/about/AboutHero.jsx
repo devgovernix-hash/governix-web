@@ -11,16 +11,38 @@ import {
 import { Link } from "react-router-dom";
 import aboutus from "../../assets/about/about.jpg";
 
+// Premier Bank Logos for Marquee Ticker
+import sbiLogo from "@/assets/banks/sbi.png";
+import hdfcLogo from "@/assets/banks/hdfc.png";
+import iciciLogo from "@/assets/banks/icici.png";
+import axisLogo from "@/assets/banks/axis.png";
+import bobLogo from "@/assets/banks/bob.png";
+import pnbLogo from "@/assets/banks/pnb.png";
+import canaraLogo from "@/assets/banks/canara.png";
+
+const CLIENT_LOGOS = [
+  { name: "State Bank of India", logo: sbiLogo },
+  { name: "HDFC Bank", logo: hdfcLogo },
+  { name: "ICICI Bank", logo: iciciLogo },
+  { name: "Axis Bank", logo: axisLogo },
+  { name: "Bank of Baroda", logo: bobLogo },
+  { name: "Punjab National Bank", logo: pnbLogo },
+  { name: "Canara Bank", logo: canaraLogo },
+];
+
 export default function AboutHero() {
   return (
-    <section className="relative w-full bg-gov-background text-gov-text py-10 sm:py-16 lg:py-24 border-b border-gov-border overflow-hidden select-none">
+    <section className="relative w-full bg-gov-background text-gov-text py-10 sm:py-16 lg:py-20 border-b border-gov-border overflow-hidden select-none">
       {/* Subtle Ambient Radial Glow */}
       <div
         className="pointer-events-none absolute top-10 left-1/4 h-[550px] w-[550px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.06),transparent_70%)] blur-3xl"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6">
+      <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-14 sm:space-y-18">
+        {/* ============================================================ */}
+        {/* TOP: HERO 2-COLUMN (COPY LEFT & EXECUTIVE PORTRAIT RIGHT)     */}
+        {/* ============================================================ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* ============================================================ */}
           {/* LEFT: SCALED EDITORIAL COPY & BANKING PLATFORM VALUE         */}
@@ -67,7 +89,8 @@ export default function AboutHero() {
               platform engineered specifically for scheduled commercial banks
               and financial institutions. We bridge Core Banking Systems (CBS),
               RBI regulatory circulars, and branch operations with
-              hardware-enforced cryptographic isolation and deterministic grounding.
+              hardware-enforced cryptographic isolation and deterministic
+              grounding.
             </motion.p>
 
             {/* CTA Buttons (Theme standard dimensions and typography) */}
@@ -238,6 +261,40 @@ export default function AboutHero() {
                   </div>
                 </motion.div>
               </motion.div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* ============================================================== */}
+        {/* BOTTOM: MARQUEE TAB (TITLE, DESCRIPTION & LOGO TICKER)        */}
+        {/* ============================================================== */}
+        <div className="pt-10 sm:pt-14 border-t border-gov-border/60 space-y-6 sm:space-y-8">
+          {/* Full-Width Smooth Continuous Infinite Marquee Ticker */}
+          <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_6%,_black_94%,transparent_100%)] pt-2 pb-2">
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                repeat: Infinity,
+                duration: 28,
+                ease: "linear",
+              }}
+              className="flex w-max items-center gap-14 sm:gap-20"
+            >
+              {[...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS].map(
+                (client, idx) => (
+                  <div
+                    key={`${client.name}-${idx}`}
+                    className="flex items-center justify-center shrink-0 px-4 opacity-65 hover:opacity-100 transition-opacity cursor-pointer"
+                  >
+                    <img
+                      src={client.logo}
+                      alt={client.name}
+                      className="h-7 sm:h-8.5 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                ),
+              )}
             </motion.div>
           </div>
         </div>
