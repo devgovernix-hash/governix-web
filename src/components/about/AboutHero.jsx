@@ -3,68 +3,73 @@ import { motion } from "motion/react";
 import {
   ArrowRight,
   TrendingUp,
-  Receipt,
-  Zap,
-  Building2,
   ShieldCheck,
-  Sparkles,
+  CheckCircle2,
+  FileText,
+  Database,
+  Lock,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import aboutus from "../../assets/about/about.jpg";
 
 export default function AboutHero() {
   return (
-    <section className="relative w-full bg-white text-gov-text pt-10 sm:pt-14 lg:pt-18 pb-16 sm:pb-20 lg:pb-26 border-b border-gov-border/60 overflow-hidden select-none">
+    <section className="relative w-full bg-white text-gov-text pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-22 lg:pb-28 border-b border-gov-border/60 overflow-hidden select-none">
       {/* Subtle Ambient Radial Glow */}
       <div
-        className="pointer-events-none absolute top-10 left-1/4 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.05),transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-10 left-1/4 h-[550px] w-[550px] rounded-full bg-[radial-gradient(circle_at_center,rgba(235,94,40,0.06),transparent_70%)] blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* ============================================================ */}
-          {/* LEFT: EDITORIAL COPY & CALLS TO ACTION                       */}
+          {/* LEFT: SCALED EDITORIAL COPY & BANKING PLATFORM VALUE         */}
           {/* ============================================================ */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left space-y-5 sm:space-y-6">
+          <div className="lg:col-span-7 flex flex-col items-start text-left space-y-6 sm:space-y-7">
             {/* Eyebrow Badge */}
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[12px] font-semibold text-gov-accent"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gov-accent/10 border border-gov-accent/25 text-[12px] font-mono font-bold tracking-widest text-gov-accent uppercase"
             >
               <span className="size-2 rounded-full bg-gov-accent animate-pulse" />
-              <span>About Us</span>
+              <span>About Governix</span>
             </motion.div>
 
-            {/* Main Headline */}
+            {/* Scaled-Up Hero Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.5px",
+                fontWeight: 700,
+                letterSpacing: "-2px",
                 color: "#17181a",
               }}
-              className="text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.12]"
+              className="text-[44px] sm:text-[56px] lg:text-[66px] leading-[1.08]"
             >
               Redefining the
-              <span className="block mt-1">Future of Finance</span>
+              <span className="block mt-1 text-gov-accent">
+                Future of Banking AI
+              </span>
             </motion.h1>
 
-            {/* Subtitle Description */}
+            {/* Comprehensive Banking Description */}
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="text-[15px] sm:text-[16.5px] text-gov-secondary leading-relaxed font-normal max-w-[540px]"
+              className="text-[16px] sm:text-[18px] text-gov-secondary leading-relaxed font-normal max-w-[580px]"
             >
-              We are a fintech company dedicated to making financial services
-              smarter, faster, and more accessible. With innovation, trust, and
-              technology at our core, we empower businesses and individuals to
-              take control of their financial journey.
+              Governix is an enterprise banking intelligence and AI governance
+              platform engineered specifically for scheduled commercial banks
+              and financial institutions. We bridge Core Banking Systems (CBS),
+              RBI regulatory circulars, and branch operations with
+              hardware-enforced cryptographic isolation, deterministic
+              grounding, and zero compliance drift.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -72,11 +77,11 @@ export default function AboutHero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16 }}
-              className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2"
+              className="flex flex-wrap items-center gap-4 pt-1"
             >
               <Link
                 to="/#contact"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gov-accent hover:opacity-95 px-7 py-3.5 text-[14px] font-semibold text-white shadow-md shadow-gov-accent/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gov-accent hover:opacity-95 px-8 py-4 text-[15px] font-semibold text-white shadow-lg shadow-gov-accent/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                 style={{ color: "#ffffff" }}
               >
                 <span style={{ color: "#ffffff" }}>Contact Us</span>
@@ -85,28 +90,49 @@ export default function AboutHero() {
 
               <Link
                 to="/features"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-gray-50 border border-gov-border/90 px-6 py-3.5 text-[14px] font-semibold text-gray-700 hover:text-[#111215] shadow-2xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-gray-50 border border-gov-border/90 px-7 py-4 text-[15px] font-semibold text-gray-800 hover:text-[#111215] shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
-                <span>Explore Features</span>
+                <span>Explore Platform</span>
               </Link>
+            </motion.div>
+
+            {/* Institutional Proof Points */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22 }}
+              className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-6 sm:gap-8 text-[12.5px] font-mono text-gray-600"
+            >
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-gov-accent" />
+                <span>Zero CBS Code Refactoring</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-emerald-600" />
+                <span>100% Deterministic Grounding</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-gov-text" />
+                <span>FIPS 140-3 Hardware HSM</span>
+              </div>
             </motion.div>
           </div>
 
           {/* ============================================================ */}
-          {/* RIGHT: PORTRAIT CARD WITH FLOATING ACCOUNT BALANCE WIDGET    */}
+          {/* RIGHT: EXECUTIVE PORTRAIT WITH BANKING GOVERNANCE RADAR WIDGET*/}
           {/* ============================================================ */}
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[420px]"
+              className="relative w-full max-w-[440px]"
             >
-              {/* Main Rounded Portrait Container */}
-              <div className="relative aspect-[4/4.8] w-full rounded-[34px] overflow-hidden shadow-[0_24px_50px_rgba(0,0,0,0.08)] border border-gray-100 bg-[#e7ded6]">
+              {/* Main Executive Portrait Container */}
+              <div className="relative aspect-[4/4.8] w-full rounded-[36px] overflow-hidden shadow-[0_24px_50px_rgba(0,0,0,0.08)] border border-gray-100 bg-[#ebe5de]">
                 <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
-                  alt="Fintech Leadership"
+                  src={aboutus}
+                  alt="Banking Executive Leadership"
                   className="w-full h-full object-cover object-top"
                   loading="eager"
                 />
@@ -115,75 +141,104 @@ export default function AboutHero() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* Floating Glass Balance & Transaction Card (Matches Reference Image) */}
+              {/* Floating Banking Governance Radar Card */}
               <motion.div
                 initial={{ opacity: 0, y: 24, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute -bottom-6 -left-4 sm:-left-8 w-[250px] sm:w-[280px] rounded-2xl bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-[0_20px_40px_rgba(0,0,0,0.12)] border border-gray-100 z-20 text-left"
+                transition={{
+                  duration: 0.65,
+                  delay: 0.22,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="absolute -bottom-6 -left-4 sm:-left-8 w-[270px] sm:w-[310px] rounded-2xl bg-white/95 backdrop-blur-md p-4 sm:p-5 shadow-[0_24px_45px_rgba(0,0,0,0.14)] border border-gray-100 z-20 text-left"
               >
-                {/* Header Label & Growth Trend */}
+                {/* Header Label & Verified Badge */}
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-medium text-gray-500 uppercase tracking-wider">
-                    Account Balance
+                  <span className="text-[11px] font-mono font-bold text-gray-500 uppercase tracking-wider">
+                    Governance Radar
                   </span>
-                  <div className="flex items-center gap-1 text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md text-[10.5px] font-bold font-mono">
-                    <TrendingUp className="size-3" />
-                    <span>+18.4%</span>
+                  <div className="flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full text-[10.5px] font-bold font-mono">
+                    <TrendingUp className="size-3 text-emerald-600" />
+                    <span>100% Grounded</span>
                   </div>
                 </div>
 
-                {/* Balance Amount */}
-                <div
-                  style={{ fontFamily: "Sora, sans-serif" }}
-                  className="text-[24px] sm:text-[28px] font-bold text-[#111215] mt-1 tracking-tight"
-                >
-                  $3534.01
+                {/* Quantitative Metric */}
+                <div className="mt-1.5 flex items-baseline gap-2">
+                  <span
+                    style={{ fontFamily: "Sora, sans-serif" }}
+                    className="text-[26px] sm:text-[30px] font-bold text-[#111215] tracking-tight leading-none"
+                  >
+                    148,200+
+                  </span>
+                  <span className="text-[11px] font-mono text-gray-400">
+                    Clauses Indexed
+                  </span>
                 </div>
 
-                {/* Recent Transactions List */}
+                {/* Active Banking Streams */}
                 <div className="mt-3.5 pt-3 border-t border-gray-100 space-y-2.5">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-semibold block">
-                    Recent
+                    Active Policy Streams
                   </span>
 
-                  {/* Transaction 1 */}
+                  {/* Banking Stream 1 */}
                   <div className="flex items-center justify-between text-[12px]">
                     <div className="flex items-center gap-2">
-                      <div className="size-7 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
-                        <Building2 className="size-3.5" />
+                      <div className="size-7 rounded-lg bg-orange-50 text-gov-accent flex items-center justify-center shrink-0 border border-gov-accent/20">
+                        <FileText className="size-3.5" />
                       </div>
                       <div>
                         <span className="font-semibold text-gray-800 block leading-tight">
-                          Bill & Taxes
+                          RBI Master Directions
                         </span>
                         <span className="text-[10px] text-gray-400 block">
-                          Today
+                          Housing Finance · 0.12ms
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono font-semibold text-red-500">
-                      -20.22
+                    <span className="text-[10.5px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                      Verified
                     </span>
                   </div>
 
-                  {/* Transaction 2 */}
+                  {/* Banking Stream 2 */}
                   <div className="flex items-center justify-between text-[12px]">
                     <div className="flex items-center gap-2">
-                      <div className="size-7 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center shrink-0">
-                        <Zap className="size-3.5" />
+                      <div className="size-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
+                        <ShieldCheck className="size-3.5" />
                       </div>
                       <div>
                         <span className="font-semibold text-gray-800 block leading-tight">
-                          Car Energy
+                          Branch Clearance RBAC
                         </span>
                         <span className="text-[10px] text-gray-400 block">
-                          Yesterday
+                          Dual-Custody Approvals
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono font-semibold text-red-500">
-                      -20.22
+                    <span className="text-[10.5px] font-mono font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+                      Sealed
+                    </span>
+                  </div>
+
+                  {/* Banking Stream 3 */}
+                  <div className="flex items-center justify-between text-[12px]">
+                    <div className="flex items-center gap-2">
+                      <div className="size-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200">
+                        <Database className="size-3.5" />
+                      </div>
+                      <div>
+                        <span className="font-semibold text-gray-800 block leading-tight">
+                          Core Banking (CBS)
+                        </span>
+                        <span className="text-[10px] text-gray-400 block">
+                          Finacle & BaNCS Gateway
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-[10.5px] font-mono font-bold text-gov-accent bg-orange-50 px-1.5 py-0.5 rounded">
+                      Active
                     </span>
                   </div>
                 </div>
