@@ -165,7 +165,7 @@ export default function OurBankingSolutions() {
   return (
     <section
       id="solutions-grid"
-      className="relative py-20 sm:py-28 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
+      className="relative py-16 sm:py-20 bg-white text-gov-text border-b border-gov-border overflow-hidden scroll-mt-20"
     >
       <div className="mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         {/* ============================================================ */}

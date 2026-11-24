@@ -150,7 +150,7 @@ export default function SolutionsHero() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full overflow-hidden bg-gov-background text-gov-text flex flex-col items-center justify-center border-b border-gov-border selection:bg-gov-soft selection:text-gov-text"
+      className="relative w-full overflow-hidden bg-gov-background text-gov-text flex flex-col items-center justify-center border-b border-gov-border selection:bg-gov-soft selection:text-gov-text min-h-[580px] sm:min-h-[660px] lg:min-h-[754px] py-12 sm:py-16"
     >
       {/* Background Ambient Radial Glow */}
       <motion.div
@@ -189,23 +189,17 @@ export default function SolutionsHero() {
           className="w-full h-full max-w-[1100px] max-h-[850px]"
         />
       </div>
-
-      {/* ============================================================ */}
-      {/* CENTERED HERO CONTENT (Directly over the particle sphere)    */}
-      {/* ============================================================ */}
-      <div className="relative z-10 mx-auto px-4 pt-16 sm:pt-20 pb-20 sm:pb-28 flex flex-col items-center justify-center text-center">
-        {/* Eyebrow Tag: Smooth Fade & Spring */}
+      <div className="relative z-10 mx-auto px-4 flex flex-col items-center justify-center text-center max-w-[920px]">
         <motion.div
           initial={{ opacity: 0, y: -14, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2 rounded-full border border-gov-accent/20 bg-gov-accent/10 px-4 py-1.5 text-[11px] font-mono tracking-wider uppercase text-gov-accent font-bold backdrop-blur-xs shadow-2xs"
+          className="inline-flex items-center gap-2 rounded-full border border-gov-accent/20 bg-gov-accent/10 px-4 py-1.5 text-[11px] font-mono tracking-wider uppercase text-gov-accent font-bold backdrop-blur-xs shadow-2xs mb-5"
         >
           <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
           <span>Intelligent Banking Solutions</span>
         </motion.div>
 
-        {/* Main Headline with Proportional Executive Typography & Generous Space */}
         <motion.h1
           initial="hidden"
           animate="visible"
@@ -225,7 +219,7 @@ export default function SolutionsHero() {
             letterSpacing: "-1.2px",
             color: "#17181a",
           }}
-          className="mt-7 text-[32px] sm:text-[44px] lg:text-[52px] leading-[1.2] max-w-[880px] tracking-tight font-medium"
+          className="text-[32px] sm:text-[44px] lg:text-[50px] leading-[1.2] max-w-[880px] tracking-tight font-medium"
         >
           <span className="block overflow-hidden py-0.5">
             <motion.span
@@ -269,7 +263,6 @@ export default function SolutionsHero() {
           </span>
         </motion.h1>
 
-        {/* Supporting Narrative with Spacious Margins & Clear Leading */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -278,7 +271,7 @@ export default function SolutionsHero() {
             delay: 0.3,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-7 text-[15px] sm:text-[16.5px] text-gov-secondary max-w-[680px] leading-[1.75] font-normal"
+          className="mt-4 text-[15px] sm:text-[16px] text-gov-secondary max-w-[660px] leading-[1.7] font-normal"
         >
           Governix simplifies banking information, documentation, compliance,
           and operational processes. By unifying thousands of regulatory
@@ -296,9 +289,8 @@ export default function SolutionsHero() {
             delay: 0.42,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-4"
+          className="mt-6 flex flex-wrap items-center justify-center gap-4"
         >
-          {/* CTA 1: Explore Solutions */}
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button
               asChild
