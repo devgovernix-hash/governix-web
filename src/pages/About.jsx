@@ -5,6 +5,7 @@ import AboutPrinciplesSection from "@/components/about/AboutPrinciplesSection";
 import AboutStatsSection from "@/components/about/AboutStatsSection";
 import AboutValuesSection from "@/components/about/AboutValuesSection";
 import ContactSection from "@/components/home/ContactSection";
+import HowItWorksSection from "@/components/features/HowItWorksSection";
 
 function About() {
   return (
@@ -14,6 +15,7 @@ function About() {
       <AboutStatsSection />
       <AboutPrinciplesSection />
       <AboutValuesSection />
+      <HowItWorksSection />
       <ContactSection />
     </main>
   );
