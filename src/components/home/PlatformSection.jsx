@@ -54,7 +54,10 @@ const bankingChallenges = [
 
 function PlatformSection() {
   return (
-    <section id="platform" className="platform-section !pt-8 md:!pt-10 !pb-16">
+    <section
+      id="platform"
+      className="platform-section bg-white !pt-8 md:!pt-10 !pb-16"
+    >
       <div className="platform-inner">
         {/* Split Header: Left Title + Eyebrow, Right Description */}
         <motion.div
@@ -104,7 +107,7 @@ function PlatformSection() {
           {bankingChallenges.map(
             (
               { title, text, icon: Icon, symbolBg, symbolColor, target },
-              index
+              index,
             ) => (
               <motion.article
                 key={title}
@@ -147,7 +150,7 @@ function PlatformSection() {
                   <ArrowUpRight />
                 </motion.a>
               </motion.article>
-            )
+            ),
           )}
         </div>
 

@@ -62,31 +62,38 @@ export default function PlatformIntegrations() {
   return (
     <section
       id="integrations"
-      className="relative overflow-hidden bg-white py-8 sm:py-12 lg:py-12 border-t border-gov-border/60 scroll-mt-20"
+      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24 border-t border-gov-border/60 scroll-mt-20"
     >
-      {/* Subtle Ambient Radial Glow */}
-      <div
-        className="pointer-events-none absolute -top-32 right-1/4 h-[400px] w-[400px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(235,94,40,0.06),transparent_70%)] blur-3xl"
-        aria-hidden="true"
-      />
-
       <div className="relative mx-auto w-[min(calc(100%_-_40px),1340px)] px-2 sm:px-4">
         {/* ============================================================ */}
-        {/* SECTION HEADER WITH PREMIUM REVEAL ANIMATIONS                */}
+        {/* SECTION HEADER: Left Title, Right Description                */}
         {/* ============================================================ */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 sm:pb-16">
-          <div className="max-w-[720px] text-left">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 lg:items-end justify-between pb-12 sm:pb-16">
+          {/* Left Column: Eyebrow + Title */}
+          <div className="lg:col-span-7 text-left">
+            {/* Animated Eyebrow Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase mb-3.5"
+            >
+              <span className="size-1.5 rounded-full bg-gov-accent" />
+              <span>MADE FOR THE WAY BANKS WORK</span>
+            </motion.div>
+
             <motion.h2
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.2px",
+                fontWeight: 650,
+                letterSpacing: "-1.3px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[40px] sm:leading-[52px] lg:leading-[58px]"
+              className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.14]"
             >
               {/* Line 1: "Designed around" */}
               <span className="block overflow-hidden py-0.5">
@@ -95,7 +102,7 @@ export default function PlatformIntegrations() {
                     key={idx}
                     custom={idx}
                     variants={{
-                      hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
+                      hidden: { opacity: 0, y: 35, filter: "blur(4px)" },
                       visible: (i) => ({
                         opacity: 1,
                         y: 0,
@@ -115,13 +122,13 @@ export default function PlatformIntegrations() {
               </span>
 
               {/* Line 2: "real banking operations." */}
-              <span className="block overflow-hidden py-0.5 text-gov-accent">
+              <span className="block overflow-hidden py-0.5 text-gov-accent font-semibold">
                 {HEADLINE_LINE2.map((word, idx) => (
                   <motion.span
                     key={idx}
                     custom={idx + HEADLINE_LINE1.length}
                     variants={{
-                      hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
+                      hidden: { opacity: 0, y: 35, filter: "blur(4px)" },
                       visible: (i) => ({
                         opacity: 1,
                         y: 0,
@@ -140,50 +147,47 @@ export default function PlatformIntegrations() {
                 ))}
               </span>
             </motion.h2>
+          </div>
 
-            {/* Fluid Description Slide & Blur Reveal */}
+          {/* Right Column: Description + Badge */}
+          <div className="lg:col-span-5 lg:justify-self-end text-left flex flex-col items-start gap-4 lg:pb-1.5">
             <motion.p
-              initial={{ opacity: 0, y: 22, filter: "blur(4px)" }}
+              initial={{ opacity: 0, y: 18, filter: "blur(4px)" }}
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{
-                duration: 0.7,
-                delay: 0.35,
+                duration: 0.65,
+                delay: 0.22,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-4 font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[620px]"
+              className="font-sans text-[15px] sm:text-[16px] leading-[1.7] text-[#4b5563] max-w-[480px] font-normal"
             >
               From head office to department teams, bring important day-to-day
               knowledge and organizational context together.
             </motion.p>
-          </div>
 
-          {/* Right-Side Institutional Badge Animation */}
-          <motion.div
-            initial={{ opacity: 0, x: 25, scale: 0.94 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{
-              duration: 0.65,
-              delay: 0.38,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="flex items-center gap-3 self-start lg:self-end text-left pb-1"
-          >
-            <motion.span
-              whileHover={{ rotate: [0, -7, 7, 0], scale: 1.08 }}
-              transition={{ duration: 0.4 }}
-              className="flex size-9 items-center justify-center rounded-lg bg-gov-accent/10 text-gov-accent shrink-0 shadow-2xs border border-gov-accent/20 cursor-pointer"
+            <motion.div
+              initial={{ opacity: 0, y: 14, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.32,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-gov-border/80 bg-gov-background/60 px-3.5 py-1.5 text-[12px] text-gov-secondary shadow-2xs"
             >
-              <Landmark className="size-4.5" />
-            </motion.span>
-            <span className="font-sans text-[12px] sm:text-[12.5px] leading-snug text-gov-secondary">
-              <strong className="block font-semibold text-gov-text">
-                Institutional knowledge,
-              </strong>
-              not generic workflows.
-            </span>
-          </motion.div>
+              <span className="flex size-5 items-center justify-center rounded-full bg-gov-accent text-white shrink-0 shadow-2xs">
+                <Landmark className="size-3" />
+              </span>
+              <span>
+                <strong className="font-semibold text-gov-text">
+                  Institutional knowledge,
+                </strong>{" "}
+                not generic workflows.
+              </span>
+            </motion.div>
+          </div>
         </div>
 
         {/* ============================================================ */}

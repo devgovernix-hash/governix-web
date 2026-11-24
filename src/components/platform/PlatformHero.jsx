@@ -15,7 +15,7 @@ import logoImg from "@/assets/logo/logo.png";
 
 function PlatformHero() {
   return (
-    <section className="relative overflow-hidden bg-gov-background py-8 sm:py-12 lg:py-14 flex items-center border-b border-gov-border">
+    <section className="relative overflow-hidden bg-gov-background py-8 sm:py-14 lg:py-28 flex items-center border-b border-gov-border">
       {/* Ambient Lighting & Subtle Grid Background */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-45"
