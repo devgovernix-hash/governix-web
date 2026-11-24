@@ -54,39 +54,45 @@ export default function AboutPrinciplesSection() {
 
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-12 sm:space-y-16">
         {/* ============================================================== */}
-        {/* SECTION HEADER: GUIDED BY PRINCIPLES, DRIVEN BY INNOVATION     */}
+        {/* SECTION HEADER: TITLE (LEFT) & DESCRIPTION (RIGHT)             */}
         {/* ============================================================== */}
-        <div className="max-w-3xl text-left space-y-3.5">
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.06 }}
-            style={{
-              fontFamily: "Sora, sans-serif",
-              fontWeight: 600,
-              letterSpacing: "-1.5px",
-              color: "#17181a",
-            }}
-            className="text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.14]"
-          >
-            Guided by Principles,
-            <span className="block mt-1 text-gov-accent font-semibold">
-              Driven by Innovation
-            </span>
-          </motion.h2>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-end">
+          {/* Title on the Leftside */}
+          <div className="lg:col-span-7 text-left">
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.06 }}
+              style={{
+                fontFamily: "Sora, sans-serif",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
+                color: "#17181a",
+              }}
+              className="text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.14] font-medium"
+            >
+              Guided by Principles,
+              <span className="block mt-1 text-gov-accent font-medium">
+                Driven by Innovation.
+              </span>
+            </motion.h2>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.12 }}
-            className="text-[14.5px] sm:text-[15.5px] lg:text-[16px] text-gov-secondary leading-relaxed font-normal max-w-2xl"
-          >
-            We believe in building deterministic banking solutions that
-            prioritize sovereign compliance, cryptographic trust, and
-            institutional operational success.
-          </motion.p>
+          {/* Description on the Rightside */}
+          <div className="lg:col-span-5 text-left lg:pb-1.5">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.12 }}
+              className="text-[14.5px] sm:text-[15.5px] text-gov-secondary leading-relaxed font-normal"
+            >
+              We believe in building deterministic banking solutions that
+              prioritize sovereign compliance, cryptographic trust, and
+              institutional operational success.
+            </motion.p>
+          </div>
         </div>
 
         {/* ============================================================== */}
@@ -96,7 +102,7 @@ export default function AboutPrinciplesSection() {
           {/* ============================================================ */}
           {/* LEFTSIDE: 3 STACKED PRINCIPLE ITEMS WITH HAIRLINE DIVIDERS   */}
           {/* ============================================================ */}
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-7 sm:space-y-8 text-left">
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-6 sm:space-y-7 text-left">
             {PRINCIPLES.map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -108,7 +114,7 @@ export default function AboutPrinciplesSection() {
               >
                 {/* Horizontal Divider Line above items 2 and 3 */}
                 {idx > 0 && (
-                  <div className="w-full border-t border-gray-200/70 mb-7 sm:mb-8" />
+                  <div className="w-full border-t border-gray-200/70 mb-6 sm:mb-7" />
                 )}
 
                 <div className="space-y-2">
@@ -116,10 +122,10 @@ export default function AboutPrinciplesSection() {
                     <h3
                       style={{
                         fontFamily: "Sora, sans-serif",
-                        fontWeight: 600,
+                        fontWeight: 500,
                         letterSpacing: "-0.5px",
                       }}
-                      className="text-[19px] sm:text-[21px] text-[#17181a] tracking-tight leading-snug group-hover:text-gov-accent transition-colors duration-200"
+                      className="text-[18.5px] sm:text-[20px] text-[#17181a] tracking-tight leading-snug group-hover:text-gov-accent transition-colors duration-200"
                     >
                       {item.title}
                     </h3>
@@ -134,18 +140,18 @@ export default function AboutPrinciplesSection() {
           </div>
 
           {/* ============================================================ */}
-          {/* RIGHTSIDE: MODERN BANKING TEAM COLLABORATION IMAGE           */}
+          {/* RIGHTSIDE: BALANCED PROPORTIONED COLLABORATION IMAGE         */}
           {/* ============================================================ */}
-          <div className="lg:col-span-6 relative flex items-center justify-center">
+          <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[560px]"
+              className="relative w-full max-w-[580px]"
             >
-              {/* Image Container with Rounded Corners & Subtle Border */}
-              <div className="relative aspect-[4/3] sm:aspect-[4/3.1] w-full rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-200/80 bg-gray-100">
+              {/* Image Container with Natural Aspect Ratio (No Stretching) */}
+              <div className="relative aspect-[4/3] sm:aspect-[4/3.1] w-full rounded-[30px] sm:rounded-[34px] overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.08)] border border-gray-200/80 bg-gray-100">
                 <img
                   src={aboutus}
                   alt="Governix Banking AI Product & Compliance Team"
