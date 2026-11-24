@@ -68,21 +68,7 @@ export default function AboutValuesSection() {
       />
 
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1340px)] px-2 sm:px-4 lg:px-6 space-y-12 sm:space-y-16">
-        {/* ============================================================== */}
-        {/* SECTION HEADER: OUR CORE VALUES                                */}
-        {/* ============================================================== */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase"
-          >
-            <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-            <span>Foundational Principles</span>
-          </motion.div>
-
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
