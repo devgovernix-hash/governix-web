@@ -53,8 +53,8 @@ function Footer({ setActiveUseCase }) {
           <div className="footer-column footer-column--legal">
             <span>INFORMATION</span>
             <Link to="/about">About Us</Link>
-            <Link to="/#contact">Privacy policy</Link>
-            <Link to="/#contact">Terms & conditions</Link>
+            <Link to="/privacy-policy">Privacy policy</Link>
+            <Link to="/terms-conditions">Terms & conditions</Link>
             <Link to="/#contact">
               Sign in <ArrowUpRight />
             </Link>
