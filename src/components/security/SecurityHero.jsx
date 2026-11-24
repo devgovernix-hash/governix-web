@@ -145,16 +145,6 @@ export default function SecurityHero() {
             <div className="absolute size-[340px] sm:size-[380px] rounded-full border border-gov-accent/20 animate-[spin_55s_linear_infinite]" />
             <div className="absolute size-[260px] sm:size-[290px] rounded-full border border-dashed border-gov-accent/30 animate-[spin_38s_linear_infinite_reverse]" />
             <div className="absolute size-[180px] sm:size-[200px] rounded-full border border-gov-accent/35" />
-
-            {/* Pedestal Base Floor Reflection */}
-            <div className="absolute bottom-4 sm:bottom-6 flex flex-col items-center pointer-events-none">
-              <div className="w-48 sm:w-60 h-2.5 rounded-full bg-gradient-to-r from-gov-border/40 via-gov-border to-gov-border/40 border border-gov-border/60 shadow-xs" />
-              <div className="w-64 sm:w-80 h-5 rounded-full bg-gradient-to-b from-white via-gov-soft to-gov-border/80 border border-gov-border shadow-md flex items-center justify-center -mt-1">
-                <div className="w-52 sm:w-68 h-2 rounded-full bg-gradient-to-r from-gov-accent/15 via-gov-accent/50 to-gov-accent/15 blur-sm" />
-              </div>
-            </div>
-
-            {/* Central Floating Glowing 3D Padlock (SHIELD REMOVED - ONLY LOCK ICON) */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{
@@ -273,7 +263,10 @@ export default function SecurityHero() {
 
                   {/* Keyhole Core Accent */}
                   <circle cx="60" cy="94" r="3.5" fill="#eb5e28" />
-                  <path d="M58.5 98 L58 114 L62 114 L61.5 98 Z" fill="#eb5e28" />
+                  <path
+                    d="M58.5 98 L58 114 L62 114 L61.5 98 Z"
+                    fill="#eb5e28"
+                  />
                 </svg>
               </div>
             </motion.div>
