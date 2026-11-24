@@ -12,8 +12,8 @@ function About() {
       <AboutHero />
       <AboutTrustSection />
       <AboutPrinciplesSection />
-      <AboutStatsSection />
       <AboutValuesSection />
+      <AboutStatsSection />
       <ContactSection />
     </main>
   );
