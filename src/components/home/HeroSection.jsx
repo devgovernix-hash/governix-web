@@ -8,7 +8,6 @@ import {
   FileCheck2,
   ShieldCheck,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import ProductWindow from "@/components/home/ProductWindow";
 import { documents } from "@/utils/homeData";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
@@ -94,12 +93,14 @@ function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.32, ease: "easeOut" }}
             >
-              <Button asChild className="primary-cta">
-                <Link to="/platform">
-                  Explore Governix <ArrowRight />
-                </Link>
-              </Button>
-              <Link className="secondary-cta" to="/#contact">
+              <Link
+                to="/platform"
+                className="primary-cta group inline-flex items-center gap-2 !bg-gov-accent hover:!bg-[#d94e18] !text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md cursor-pointer"
+              >
+                Explore Platform{" "}
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link className="secondary-cta" to="/contact">
                 Book a demo <ArrowUpRight />
               </Link>
             </motion.div>

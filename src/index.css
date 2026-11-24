@@ -257,7 +257,7 @@ button { font: inherit; }
 .hero-copy > p { max-width: 590px; margin: 0 auto; color: var(--gov-muted); font-size: 14px; line-height: 1.8; }
 .hero-actions { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 26px; }
 .governix-site .primary-cta, .governix-site .contact-cta { height: 45px; padding: 0 18px; border-radius: 4px; background: var(--gov-accent); color: var(--gov-surface); font-size: 12px; font-weight: 600; box-shadow: none; transition: background 180ms ease, transform 180ms ease; }
-.governix-site .primary-cta:hover, .governix-site .contact-cta:hover { background: var(--gov-text); transform: translateY(-1px); }
+.governix-site .primary-cta:hover, .governix-site .contact-cta:hover { background: color-mix(in oklab, var(--gov-accent) 88%, black); color: var(--gov-surface); box-shadow: 0 4px 14px -2px color-mix(in oklab, var(--gov-accent) 40%, transparent); transform: translateY(-1px); }
 .governix-site .primary-cta svg, .governix-site .contact-cta svg { width: 15px; height: 15px; }
 .secondary-cta { display: inline-flex; align-items: center; gap: 8px; color: var(--gov-text); font-size: 12px; font-weight: 500; transition: color 180ms ease; }
 .secondary-cta:hover { color: var(--gov-accent); }
