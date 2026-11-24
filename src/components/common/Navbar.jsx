@@ -9,8 +9,6 @@ const navItems = [
   { label: "Home", href: "/" },
   { label: "Platform", href: "/platform" },
   { label: "Solutions", href: "/solutions" },
-  { label: "Features", href: "/features" },
-  { label: "Security", href: "/security" },
 ];
 
 function Navbar() {
