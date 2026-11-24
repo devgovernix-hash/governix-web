@@ -6,87 +6,69 @@ import {
   ShieldCheck,
   Zap,
   Lock,
-  Radio,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-// 5 Enterprise Banking & Security Integration connectors with banking platform content
-const INTEGRATIONS = [
+// 5 Core Governix Platform Architecture Layers (Clean, Single Content)
+const PLATFORM_LAYERS = [
   {
-    id: "oracle",
-    name: "Oracle CBS & Infosys Finacle",
-    shortName: "Oracle CBS",
-    category: "Core Banking System (CBS) Ledger",
-    protocol: "ISO 20022 Financial Gateway",
-    telemetry: "100% Deterministic CBS Grounding",
-    latency: "0.12ms",
+    id: "cbs",
+    title: "Core Banking Systems (CBS)",
+    description: "Native connectors for Infosys Finacle, TCS BaNCS, and Oracle FLEXCUBE.",
+    status: "Verified",
   },
   {
-    id: "azure",
-    name: "Microsoft Entra ID / Azure AD",
-    shortName: "Azure AD",
-    category: "Enterprise IAM & Branch RBAC",
-    protocol: "Dual-Custody SAML 2.0 / OIDC",
-    telemetry: "Branch Clearance RBAC Gate",
-    latency: "0.14ms",
+    id: "regulatory",
+    title: "Regulatory Circular Repositories",
+    description: "Continuous clause-level ingestion of RBI Master Directions and bank SOPs.",
+    status: "Active",
   },
   {
-    id: "crowdstrike",
-    name: "CrowdStrike Falcon Zero-Trust",
-    shortName: "CrowdStrike",
-    category: "Endpoint Defense & Threat Stream",
-    protocol: "Kernel-Level Zero-Trust Intercept",
-    telemetry: "Real-Time Threat Radar (Zero Drift)",
-    latency: "0.08ms",
+    id: "iam",
+    title: "Enterprise Identity & Branch RBAC",
+    description: "Role-based branch clearance and dual-custody access governance.",
+    status: "Enforced",
   },
   {
-    id: "1password",
-    name: "1Password Enterprise Vault",
-    shortName: "1Password",
-    category: "Cryptographic Secrets & Key Custody",
-    protocol: "FIPS 140-3 Hardware HSM",
-    telemetry: "Zero-Knowledge Sealed Partition",
-    latency: "0.02ms",
+    id: "hsm",
+    title: "Hardware HSM Cryptographic Vault",
+    description: "FIPS 140-3 Level 3 hardware security modules sealing all institutional data.",
+    status: "Sealed",
   },
   {
-    id: "splunk",
-    name: "Splunk Enterprise SIEM",
-    shortName: "Splunk SIEM",
-    category: "Continuous Audit & Telemetry",
-    protocol: "Sub-Second TLS 1.3 Audit Stream",
-    telemetry: "RBI Master Direction Audit Live",
-    latency: "0.19ms",
+    id: "audit",
+    title: "Immutable Compliance Audit Stream",
+    description: "Sub-second query traceability and tamper-proof logs for RBI inspections.",
+    status: "Active",
   },
 ];
 
 export default function SecurityDeploymentSection() {
-  const [activeIdx, setActiveIdx] = useState(0); // default Oracle CBS
+  const [activeIdx, setActiveIdx] = useState(0);
   const [isManual, setIsManual] = useState(false);
 
-  // Auto-cycle gently through integrations every 3.8s when not manually clicked
+  // Auto-cycle gently through platform layers every 4s when not manually clicked
   useEffect(() => {
     if (isManual) return;
     const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % INTEGRATIONS.length);
-    }, 3800);
+      setActiveIdx((prev) => (prev + 1) % PLATFORM_LAYERS.length);
+    }, 4000);
     return () => clearInterval(timer);
   }, [isManual]);
-
-  const activeItem = INTEGRATIONS[activeIdx];
 
   return (
     <section className="relative w-full bg-white text-gov-text pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 lg:pb-20 border-b border-gov-border/60 overflow-hidden select-none">
       <div className="relative z-10 mx-auto w-[min(calc(100%_-_32px),1380px)] px-2 sm:px-4 lg:px-6 space-y-10 sm:space-y-12 lg:space-y-14">
         {/* ============================================================== */}
-        {/* TOP SECTION: HERO INTRO & ENTERPRISE CONNECTOR DECK            */}
+        {/* TOP SECTION: HERO INTRO & GOVERNIX PLATFORM ARCHITECTURE DECK */}
         {/* ============================================================== */}
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[380px]">
-          {/* LEFT: TEXT CONTENT & ACTIONS (CLEAN, NO GRAPHIC OVERLAY) */}
+          {/* LEFT: TEXT CONTENT & ACTIONS */}
           <div className="lg:col-span-5 relative z-10 flex flex-col items-start text-left space-y-4 sm:space-y-4.5">
-            {/* Platform Tag */}
+            {/* Platform Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase">
               <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-              <span>Platform Deployment & CBS Connectors</span>
+              <span>Platform Deployment & Architecture</span>
             </div>
 
             <motion.h2
@@ -147,36 +129,35 @@ export default function SecurityDeploymentSection() {
           </div>
 
           {/* ============================================================ */}
-          {/* RIGHT: PREMIUM ENTERPRISE CONNECTOR DECK (NO ICONS)          */}
+          {/* RIGHT: CLEAN SINGLE-CONTENT ARCHITECTURE CARDS               */}
           {/* ============================================================ */}
           <div className="lg:col-span-7 relative flex flex-col items-center justify-center">
-            {/* Interactive Console Shell */}
-            <div className="relative w-full max-w-[620px] bg-gradient-to-br from-white via-orange-50/15 to-gray-50/50 rounded-3xl p-4 sm:p-6 border border-gov-border/80 shadow-[0_16px_40px_rgba(0,0,0,0.04)] overflow-hidden">
+            {/* Clean Container (No awkward tabs, no multiple badges) */}
+            <div className="relative w-full max-w-[620px] bg-gradient-to-br from-white via-orange-50/15 to-gray-50/50 rounded-3xl p-5 sm:p-6 border border-gov-border/80 shadow-[0_16px_40px_rgba(0,0,0,0.04)] overflow-hidden">
               {/* Subtle Ambient Orange Glow */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-gov-accent/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
-              {/* Console Header Bar */}
+              {/* Minimal Clean Header */}
               <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-gray-200/80">
                 <div className="flex items-center gap-2">
                   <div className="size-2 rounded-full bg-gov-accent animate-ping" />
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-gov-accent">
-                    Enterprise Connector Mesh
+                    Governix Platform Architecture
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[11px] font-mono text-gray-500">
-                  <Radio className="size-3.5 text-emerald-600 animate-pulse" />
-                  <span>5/5 Banking Connectors Operational</span>
-                </div>
+                <span className="text-[11px] font-mono text-gray-400">
+                  5 Core Banking Layers
+                </span>
               </div>
 
-              {/* 5 Clean Enterprise Integration Cards (Icon-Free & Theme Aligned) */}
-              <div className="space-y-2.5">
-                {INTEGRATIONS.map((item, idx) => {
+              {/* 5 Clean Platform Architecture Cards (Single Content, No Badge Overload) */}
+              <div className="space-y-3">
+                {PLATFORM_LAYERS.map((layer, idx) => {
                   const isActive = activeIdx === idx;
 
                   return (
                     <motion.div
-                      key={item.id}
+                      key={layer.id}
                       onClick={() => {
                         setActiveIdx(idx);
                         setIsManual(true);
@@ -188,11 +169,11 @@ export default function SecurityDeploymentSection() {
                           : "bg-white/70 hover:bg-white border border-gray-200/80 hover:border-gov-accent/40"
                       }`}
                     >
-                      {/* Left: Active Accent Bar + Title & Category */}
-                      <div className="flex items-center gap-3.5 text-left">
+                      {/* Left: Active Accent Bar + Title & Single Clean Description */}
+                      <div className="flex items-center gap-3.5 text-left pr-3">
                         {/* Governix Flame Orange Active Indicator Bar */}
                         <div
-                          className={`w-1 rounded-full transition-all duration-200 ${
+                          className={`w-1 rounded-full transition-all duration-200 shrink-0 ${
                             isActive
                               ? "h-9 bg-gov-accent shadow-[0_0_8px_#eb5e28]"
                               : "h-6 bg-gray-200 group-hover:bg-gov-accent/40"
@@ -200,40 +181,29 @@ export default function SecurityDeploymentSection() {
                         />
 
                         <div>
-                          <div className="flex items-center gap-2">
-                            <span
-                              style={{ fontFamily: "Sora, sans-serif" }}
-                              className={`text-[14.5px] sm:text-[15.5px] tracking-tight block leading-tight transition-colors duration-200 ${
-                                isActive
-                                  ? "text-[#111215] font-bold"
-                                  : "text-gray-800 font-semibold"
-                              }`}
-                            >
-                              {item.name}
-                            </span>
-                            {isActive && (
-                              <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold text-gov-accent uppercase bg-gov-accent/10 px-2 py-0.5 rounded-md border border-gov-accent/20">
-                                Active Gateway
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-[11px] font-mono text-gray-500 block mt-0.5">
-                            {item.category}
+                          <span
+                            style={{ fontFamily: "Sora, sans-serif" }}
+                            className={`text-[14.5px] sm:text-[15.5px] tracking-tight block leading-tight transition-colors duration-200 ${
+                              isActive
+                                ? "text-[#111215] font-bold"
+                                : "text-gray-800 font-semibold"
+                            }`}
+                          >
+                            {layer.title}
+                          </span>
+                          <span className="text-[12px] sm:text-[12.5px] text-gray-500 block mt-1 leading-normal">
+                            {layer.description}
                           </span>
                         </div>
                       </div>
 
-                      {/* Right: Protocol Tag & Live Telemetry Pill */}
-                      <div className="flex items-center gap-2.5">
-                        <span className="hidden md:inline-block text-[10.5px] font-mono text-gray-500 bg-gray-50 px-2.5 py-1 rounded-lg border border-gray-100">
-                          {item.protocol}
-                        </span>
-
+                      {/* Right: Single Subtle Status Dot */}
+                      <div className="shrink-0 pl-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-mono font-semibold transition-colors duration-200 ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-colors duration-200 ${
                             isActive
-                              ? "bg-emerald-50 border border-emerald-200 text-emerald-700"
-                              : "bg-gray-100 text-gray-500"
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-semibold"
+                              : "bg-gray-50 text-gray-500 border border-gray-200/60"
                           }`}
                         >
                           <span
@@ -243,7 +213,7 @@ export default function SecurityDeploymentSection() {
                                 : "bg-gray-400"
                             }`}
                           />
-                          <span>{item.latency}</span>
+                          <span>{layer.status}</span>
                         </span>
                       </div>
                     </motion.div>
