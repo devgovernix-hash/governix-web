@@ -10,6 +10,7 @@ import {
   Award,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import aboutus from "../../assets/about/about2.jpg";
 
 const PRINCIPLES = [
   {
@@ -56,17 +57,6 @@ export default function AboutPrinciplesSection() {
         {/* SECTION HEADER: GUIDED BY PRINCIPLES, DRIVEN BY INNOVATION     */}
         {/* ============================================================== */}
         <div className="max-w-3xl text-left space-y-3.5">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gov-accent/10 border border-gov-accent/20 text-[11px] font-mono font-bold tracking-wider text-gov-accent uppercase"
-          >
-            <span className="size-1.5 rounded-full bg-gov-accent animate-pulse" />
-            <span>Institutional Principles & Mission</span>
-          </motion.div>
-
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -133,9 +123,6 @@ export default function AboutPrinciplesSection() {
                     >
                       {item.title}
                     </h3>
-                    <span className="text-[10px] font-mono font-bold text-gov-accent bg-orange-50 border border-gov-accent/20 px-2.5 py-0.5 rounded-full">
-                      {item.badge}
-                    </span>
                   </div>
 
                   <p className="text-[13.5px] sm:text-[14.5px] text-gov-secondary leading-relaxed font-normal">
@@ -160,7 +147,7 @@ export default function AboutPrinciplesSection() {
               {/* Image Container with Rounded Corners & Subtle Border */}
               <div className="relative aspect-[4/3] sm:aspect-[4/3.1] w-full rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-200/80 bg-gray-100">
                 <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+                  src={aboutus}
                   alt="Governix Banking AI Product & Compliance Team"
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
