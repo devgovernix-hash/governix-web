@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import logoImg from "@/assets/logo/logo.png";
 
 const chatSessions = [
   {
@@ -185,13 +186,11 @@ function ProductWindow() {
         {/* Brand Header */}
         <div className="flex items-center justify-between pb-3 border-b border-gov-border">
           <div className="flex items-center gap-2">
-            <span className="flex h-[22px] w-[22px] items-center justify-center rounded-[4px] bg-gov-accent text-white shadow-2xs">
-              <span className="flex items-end gap-[1px]">
-                <span className="h-[6px] w-[1.5px] rounded-[0.5px] bg-white opacity-80" />
-                <span className="h-[11px] w-[1.5px] rounded-[0.5px] bg-white" />
-                <span className="h-[8px] w-[1.5px] rounded-[0.5px] bg-white opacity-90" />
-              </span>
-            </span>
+            <img
+              src={logoImg}
+              alt="Governix"
+              className="w-[20px] h-[22px] object-contain shrink-0"
+            />
             <span className="text-[12px] font-bold tracking-[0.1em] text-gov-text uppercase">
               GOVERNIX<span className="text-gov-accent">.AI</span>
             </span>
@@ -267,9 +266,6 @@ function ProductWindow() {
         {/* Top Header */}
         <header className="flex h-[44px] flex-none items-center justify-between border-b border-gov-border px-5 py-2 bg-gov-surface/90 backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-gov-soft text-gov-accent">
-              <Sparkles size={11} />
-            </span>
             <span className="text-[12px] font-semibold text-gov-text">
               Governix Intelligence
             </span>
@@ -307,12 +303,12 @@ function ProductWindow() {
 
                 {/* AI Response Card */}
                 <div className="flex items-start gap-3 pr-2">
-                  <span className="flex h-5 w-5 flex-none items-center justify-center rounded-[4px] bg-gov-accent text-white shadow-2xs mt-1">
-                    <span className="flex items-end gap-[1px]">
-                      <span className="h-[5px] w-[1px] rounded-[0.5px] bg-white opacity-80" />
-                      <span className="h-[9px] w-[1px] rounded-[0.5px] bg-white" />
-                      <span className="h-[7px] w-[1px] rounded-[0.5px] bg-white opacity-90" />
-                    </span>
+                  <span className="flex h-5 w-5 flex-none items-center justify-center rounded-[4px] bg-gov-soft border border-gov-border/60 shadow-2xs mt-1">
+                    <img
+                      src={logoImg}
+                      alt="Governix"
+                      className="w-3.5 h-3.5 object-contain"
+                    />
                   </span>
 
                   <div className="flex-1 space-y-2.5 rounded-[10px] border border-gov-border/80 bg-gov-surface p-3.5 shadow-2xs transition-all hover:border-gov-accent/30">
