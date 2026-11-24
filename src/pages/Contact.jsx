@@ -113,14 +113,14 @@ export default function Contact() {
               transition={{ duration: 0.55, delay: 0.06 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.5px",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.12]"
+              className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
               Let's Start a{" "}
-              <span className="text-gov-accent font-semibold">
+              <span className="text-gov-accent font-medium">
                 Conversation
               </span>
             </motion.h1>

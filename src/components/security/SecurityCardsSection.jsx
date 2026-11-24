@@ -50,7 +50,12 @@ export default function SecurityCardsSection() {
             <span>Comprehensive Zero-Trust Defense Grid</span>
           </div>
           <h2
-            style={{ fontFamily: "Sora, sans-serif" }}
+            style={{
+              fontFamily: "Sora, sans-serif",
+              fontWeight: 600,
+              letterSpacing: "-1.2px",
+              color: "#17181a",
+            }}
             className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold text-gov-text tracking-tight leading-[1.2]"
           >
             Multi-Layered Cryptographic Infrastructure
@@ -62,14 +67,7 @@ export default function SecurityCardsSection() {
             institutions.
           </p>
         </div>
-
-        {/* ============================================================== */}
-        {/* BENTO GRID: 7 ADVANCED SECURITY CARDS                          */}
-        {/* ============================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {/* ============================================================ */}
-          {/* CARD 1 (Top-Left, 2 COLS WIDE): Multi-Tenant Isolation       */}
-          {/* ============================================================ */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,8 +83,8 @@ export default function SecurityCardsSection() {
                 <span>Zero Cross-Entity Leakage</span>
               </div>
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[clamp(22px,2.6vw,30px)] font-bold text-gov-text tracking-tight leading-[1.2]"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[clamp(20px,2.4vw,28px)] font-semibold text-gov-text tracking-tight leading-[1.2]"
               >
                 Multi-Tenant Cryptographic Isolation & Zero-Drift Policy Control
               </h3>
@@ -124,8 +122,8 @@ export default function SecurityCardsSection() {
           >
             <div className="space-y-2 text-left">
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 Real-Time Zonal Policy Sync
               </h3>
@@ -169,8 +167,8 @@ export default function SecurityCardsSection() {
           >
             <div className="space-y-2 text-left">
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 24/7 Regulatory Threat Radar
               </h3>
@@ -200,10 +198,6 @@ export default function SecurityCardsSection() {
               </motion.div>
             </div>
           </motion.div>
-
-          {/* ============================================================ */}
-          {/* CARD 4 (Middle-Right, 2 COLS WIDE): HSM Key Lifecycle        */}
-          {/* ============================================================ */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -214,8 +208,8 @@ export default function SecurityCardsSection() {
           >
             <div className="space-y-2 text-left">
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[18px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[18px] sm:text-[19px] font-semibold text-gov-text tracking-tight"
               >
                 Hardware HSM Key Lifecycle & Entropy Management
               </h3>
@@ -283,8 +277,8 @@ export default function SecurityCardsSection() {
           >
             <div className="space-y-2 text-left">
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 Automated Delta Diffing
               </h3>
@@ -319,8 +313,8 @@ export default function SecurityCardsSection() {
           >
             <div className="space-y-2 text-left">
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 Institutional-Grade Encryption
               </h3>
@@ -361,8 +355,8 @@ export default function SecurityCardsSection() {
           >
             <div className="space-y-2 text-left">
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 Dual-Custody & Biometric Access
               </h3>

@@ -45,11 +45,11 @@ export default function AboutHero() {
               transition={{ duration: 0.55, delay: 0.05 }}
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.5px",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[40px] sm:text-[52px] lg:text-[62px] leading-[1.1]"
+              className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
               Redefining the
               <span className="block mt-1 text-gov-accent font-semibold">

@@ -81,11 +81,15 @@ export default function KeySecurityFeatures() {
 
           {/* Heading */}
           <h2
-            style={{ fontFamily: "Sora, sans-serif" }}
-            className="text-[28px] sm:text-[36px] lg:text-[42px] font-bold text-white tracking-tight leading-[1.2]"
+            style={{
+              fontFamily: "Sora, sans-serif",
+              fontWeight: 600,
+              letterSpacing: "-1.2px",
+            }}
+            className="text-[28px] sm:text-[36px] lg:text-[42px] font-semibold text-white tracking-tight leading-[1.2]"
           >
             Built for Trust. Designed for{" "}
-            <span className="text-gov-accent">Security.</span>
+            <span className="text-gov-accent font-semibold">Security.</span>
           </h2>
         </div>
 
@@ -112,10 +116,13 @@ export default function KeySecurityFeatures() {
                 />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-[15px] sm:text-[16px] font-bold text-white tracking-tight leading-snug">
+                <h3
+                  style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                  className="text-[15.5px] sm:text-[16.5px] font-semibold text-white tracking-tight leading-snug"
+                >
                   {item.title}
                 </h3>
-                <p className="text-[12.5px] sm:text-[13px] text-gray-400 leading-relaxed font-normal">
+                <p className="text-[12.5px] sm:text-[13px] text-gray-400 leading-relaxed font-normal font-sans">
                   {item.description}
                 </p>
               </div>

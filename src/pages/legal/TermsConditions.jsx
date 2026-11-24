@@ -102,13 +102,13 @@ export default function TermsConditions() {
             <h1
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.5px",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[44px] leading-[1.14]"
+              className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
-              Terms of <span className="text-gov-accent">Service</span>
+              Terms of <span className="text-gov-accent font-medium">Service</span>
             </h1>
 
             <p className="text-[14.5px] sm:text-[15.5px] text-gray-500 leading-relaxed font-normal">

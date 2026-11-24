@@ -49,11 +49,11 @@ export default function SecurityHero() {
             <h1
               style={{
                 fontFamily: "Sora, sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-1.4px",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[36px] sm:text-[44px] lg:text-[50px] xl:text-[54px] leading-[1.12]"
+              className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
               <span className="block whitespace-nowrap mobile:whitespace-normal">
                 Security at Every Layer.

@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ShieldCheck,
-  Zap,
-  Lock,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 
 // 5 Core Governix Platform Architecture Layers (Clean, Single Content)
@@ -14,31 +8,36 @@ const PLATFORM_LAYERS = [
   {
     id: "cbs",
     title: "Core Banking Systems (CBS)",
-    description: "Native connectors for Infosys Finacle, TCS BaNCS, and Oracle FLEXCUBE.",
+    description:
+      "Native connectors for Infosys Finacle, TCS BaNCS, and Oracle FLEXCUBE.",
     status: "Verified",
   },
   {
     id: "regulatory",
     title: "Regulatory Circular Repositories",
-    description: "Continuous clause-level ingestion of RBI Master Directions and bank SOPs.",
+    description:
+      "Continuous clause-level ingestion of RBI Master Directions and bank SOPs.",
     status: "Active",
   },
   {
     id: "iam",
     title: "Enterprise Identity & Branch RBAC",
-    description: "Role-based branch clearance and dual-custody access governance.",
+    description:
+      "Role-based branch clearance and dual-custody access governance.",
     status: "Enforced",
   },
   {
     id: "hsm",
     title: "Hardware HSM Cryptographic Vault",
-    description: "FIPS 140-3 Level 3 hardware security modules sealing all institutional data.",
+    description:
+      "FIPS 140-3 Level 3 hardware security modules sealing all institutional data.",
     status: "Sealed",
   },
   {
     id: "audit",
     title: "Immutable Compliance Audit Stream",
-    description: "Sub-second query traceability and tamper-proof logs for RBI inspections.",
+    description:
+      "Sub-second query traceability and tamper-proof logs for RBI inspections.",
     status: "Active",
   },
 ];
@@ -79,10 +78,10 @@ export default function SecurityDeploymentSection() {
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 600,
-                letterSpacing: "-1.5px",
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[36px] sm:text-[46px] lg:text-[50px] leading-[1.12]"
+              className="text-[32px] sm:text-[40px] lg:text-[44px] leading-[1.16] font-semibold tracking-tight"
             >
               <span className="block">Instant Setup,</span>
               <span className="block mt-1">Immediate Impact</span>
@@ -183,15 +182,13 @@ export default function SecurityDeploymentSection() {
                         <div>
                           <span
                             style={{ fontFamily: "Sora, sans-serif" }}
-                            className={`text-[14.5px] sm:text-[15.5px] tracking-tight block leading-tight transition-colors duration-200 ${
-                              isActive
-                                ? "text-[#111215] font-bold"
-                                : "text-gray-800 font-semibold"
+                            className={`text-[14.5px] sm:text-[15.5px] tracking-tight block leading-tight transition-colors duration-200 font-semibold ${
+                              isActive ? "text-[#111215]" : "text-gray-800"
                             }`}
                           >
                             {layer.title}
                           </span>
-                          <span className="text-[12px] sm:text-[12.5px] text-gray-500 block mt-1 leading-normal">
+                          <span className="text-[12px] sm:text-[12.5px] text-gray-500 block mt-1 leading-normal font-sans">
                             {layer.description}
                           </span>
                         </div>
@@ -223,10 +220,6 @@ export default function SecurityDeploymentSection() {
             </div>
           </div>
         </div>
-
-        {/* ============================================================== */}
-        {/* BOTTOM 3-COLUMN PLATFORM FEATURE PILLARS                       */}
-        {/* ============================================================== */}
         <div className="pt-6 sm:pt-8 border-t border-gov-border/70 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 text-left">
           {/* Pillar 1 */}
           <motion.div
@@ -241,8 +234,8 @@ export default function SecurityDeploymentSection() {
                 <Zap className="size-4 text-gov-accent" />
               </span>
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] sm:text-[18px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 One-Click Deployment
               </h3>
@@ -271,8 +264,8 @@ export default function SecurityDeploymentSection() {
                 <ShieldCheck className="size-4 text-gov-accent" />
               </span>
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] sm:text-[18px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 Instant Time to Value
               </h3>
@@ -301,8 +294,8 @@ export default function SecurityDeploymentSection() {
                 <Lock className="size-4 text-gov-accent" />
               </span>
               <h3
-                style={{ fontFamily: "Sora, sans-serif" }}
-                className="text-[17px] sm:text-[18px] font-bold text-gov-text tracking-tight"
+                style={{ fontFamily: "Sora, sans-serif", fontWeight: 600 }}
+                className="text-[17px] sm:text-[18px] font-semibold text-gov-text tracking-tight"
               >
                 Your Data Stays Yours
               </h3>

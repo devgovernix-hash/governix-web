@@ -51,8 +51,14 @@ function HeroSection() {
               BANKING KNOWLEDGE, CONNECTED
             </motion.span>
             <motion.h1
-              className="mx-auto !max-w-[920px] text-center !text-[clamp(32px,4.5vw,52px)] !leading-[1.18] tracking-tight"
-              style={{ maxWidth: "920px" }}
+              className="mx-auto !max-w-[920px] text-center text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
+              style={{
+                fontFamily: "Sora, sans-serif",
+                fontWeight: 500,
+                letterSpacing: "-1.2px",
+                color: "#17181a",
+                maxWidth: "920px",
+              }}
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{

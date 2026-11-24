@@ -143,11 +143,11 @@ export default function FeaturesHero() {
             }}
             style={{
               fontFamily: "Sora, sans-serif",
-              fontWeight: 600,
+              fontWeight: 500,
               letterSpacing: "-1.2px",
               color: "#17181a",
             }}
-            className="text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.14] text-center"
+            className="text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium text-center"
           >
             <span className="block overflow-hidden py-0.5">
               <motion.span

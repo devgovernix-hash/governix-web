@@ -63,10 +63,10 @@ function PlatformHero() {
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 500,
-                letterSpacing: "-1.24px",
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="mt-4 text-[34px] sm:text-[46px] lg:text-[62px] leading-[40px] sm:leading-[52px] lg:leading-[68px]"
+              className="mt-4 text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
             >
               <span className="block overflow-hidden py-0.5">
                 <motion.span

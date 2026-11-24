@@ -61,10 +61,10 @@ export default function ContinuousSecuritySection() {
             style={{
               fontFamily: "Sora, sans-serif",
               fontWeight: 600,
-              letterSpacing: "-1px",
+              letterSpacing: "-1.2px",
               color: "#17181a",
             }}
-            className="text-[26px] sm:text-[34px] lg:text-[40px] leading-[1.22]"
+            className="text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.2]"
           >
             Trusted by security teams
             <span className="block mt-1 text-gov-accent">
@@ -389,10 +389,10 @@ export default function ContinuousSecuritySection() {
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 600,
-                letterSpacing: "-1.5px",
+                letterSpacing: "-1.2px",
                 color: "#17181a",
               }}
-              className="text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.12]"
+              className="text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.16]"
             >
               Why security needs
               <span className="block mt-1 text-gov-accent">
