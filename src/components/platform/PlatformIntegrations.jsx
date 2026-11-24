@@ -62,7 +62,7 @@ export default function PlatformIntegrations() {
   return (
     <section
       id="integrations"
-      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-28 border-t border-gov-border/60 scroll-mt-20"
+      className="relative overflow-hidden bg-white py-8 sm:py-12 lg:py-12 border-t border-gov-border/60 scroll-mt-20"
     >
       {/* Subtle Ambient Radial Glow */}
       <div
@@ -76,27 +76,6 @@ export default function PlatformIntegrations() {
         {/* ============================================================ */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 sm:pb-16">
           <div className="max-w-[720px] text-left">
-            {/* Animated Eyebrow Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -12, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase mb-3.5"
-            >
-              <motion.span
-                animate={{ scale: [1, 1.45, 1], opacity: [0.7, 1, 0.7] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 2.2,
-                  ease: "easeInOut",
-                }}
-                className="size-1.5 rounded-full bg-gov-accent shadow-[0_0_8px_#eb5e28]"
-              />
-              <span>MADE FOR THE WAY BANKS WORK</span>
-            </motion.div>
-
-            {/* Kinetic Word-by-Word Masked Headline */}
             <motion.h2
               initial="hidden"
               whileInView="visible"
