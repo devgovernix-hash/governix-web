@@ -112,7 +112,7 @@ function ContactSection() {
       {/* 4. Split 2-Column Container: Leftside CTA Content + Rightside Banking FAQ */}
       <div className="contact-inner relative z-10 w-full max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* LEFT COLUMN: CTA Content */}
-        <div className="contact-copy lg:col-span-7 flex flex-col items-start text-left">
+        <div className="contact-copy lg:col-span-7 flex flex-col items-start text-left w-full min-w-0">
           {/* Eyebrow Pill */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -135,16 +135,16 @@ function ContactSection() {
               delay: 0.08,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="text-[28px] sm:text-[34px] lg:text-[40px] font-medium tracking-tight leading-[1.18] mt-2"
+            className="text-[clamp(24px,6.8vw,34px)] sm:text-[34px] lg:text-[40px] font-medium tracking-tight leading-[1.18] mt-2 max-w-full"
           >
             <span
-              className="block whitespace-nowrap !text-white"
+              className="block whitespace-normal sm:whitespace-nowrap !text-white"
               style={{ color: "#ffffff" }}
             >
               Move Towards Smarter,
             </span>
             <span
-              className="block whitespace-nowrap mt-1 !text-gov-accent font-semibold contact-accent"
+              className="block whitespace-normal sm:whitespace-nowrap mt-1 !text-gov-accent font-semibold contact-accent"
               style={{ color: "var(--gov-accent)" }}
             >
               <motion.span
@@ -195,17 +195,17 @@ function ContactSection() {
               delay: 0.24,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="contact-actions !justify-start mt-5 flex items-center gap-4"
+            className="contact-actions mt-5 w-full sm:w-auto flex flex-nowrap sm:flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-4"
           >
             <motion.div
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.96 }}
               transition={{ duration: 0.18 }}
-              className="relative rounded-lg overflow-hidden"
+              className="relative rounded-lg overflow-hidden shrink-0"
             >
               <Button
                 asChild
-                className="contact-cta relative overflow-hidden !h-11 !px-6 !rounded-lg !bg-gov-accent hover:!bg-gov-accent/90 !text-white font-semibold text-[13px] shadow-[0_0_22px_rgba(235,94,40,0.4)] hover:shadow-[0_0_34px_rgba(235,94,40,0.65)] transition-all cursor-pointer"
+                className="contact-cta relative overflow-hidden !h-10 sm:!h-11 !px-3.5 sm:!px-6 !rounded-lg !bg-gov-accent hover:!bg-gov-accent/90 !text-white font-semibold text-[12px] sm:text-[13px] whitespace-nowrap shadow-[0_0_22px_rgba(235,94,40,0.4)] hover:shadow-[0_0_34px_rgba(235,94,40,0.65)] transition-all cursor-pointer"
               >
                 <a
                   href="mailto:?subject=Governix%20Demo%20Request%20-%20Transform%20Your%20Banking%20Operations"
@@ -234,7 +234,7 @@ function ContactSection() {
             >
               <Link
                 to="/platform"
-                className="contact-secondary inline-flex items-center gap-1.5 text-white/80 hover:text-white font-medium text-[13px] transition-colors py-2 px-3"
+                className="contact-secondary inline-flex items-center gap-1.5 text-white/80 hover:text-white font-medium text-[12px] sm:text-[13px] whitespace-nowrap transition-colors py-2 px-1 sm:px-3"
               >
                 <span>Explore the platform</span>
                 <ArrowRight className="size-3.5" />
@@ -257,7 +257,7 @@ function ContactSection() {
         >
           <div className="relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-4 sm:p-5 shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
             {/* FAQ Card Header */}
-            <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="relative flex size-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gov-accent opacity-75" />
