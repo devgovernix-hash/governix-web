@@ -656,6 +656,10 @@ button { font: inherit; }
   .bento-tile--feature, .bento-tile--highlight { grid-column: auto; grid-row: auto; }
   .bento-tile--feature { min-height: 380px; }
   .bento-tile { min-height: 180px; }
+  .spotlight-copy { align-items: center; text-align: center; }
+  .spotlight-copy p { margin-right: auto; margin-left: auto; }
+  .spotlight-link { justify-content: center; }
+  .spotlight-controls { justify-content: center; }
   .spotlight-sheet { inset: 24px 14px 20px 10px; }
   .spotlight-visual { min-height: 380px; }
 }
