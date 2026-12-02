@@ -29,12 +29,12 @@ function Footer() {
     <footer className="w-full border-t border-gov-border bg-white text-gov-text">
       <div className="mx-auto w-[min(calc(100%_-_64px),1380px)] mobile:w-[calc(100%_-_40px)] phone:w-[calc(100%_-_32px)] py-8 sm:py-10">
         {/* Main Row: Brand on Left, Navigation & CTA on Right */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
+        <div className="flex flex-col items-center text-center sm:items-stretch sm:text-left lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
           {/* Brand & Description */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <div className="flex flex-col items-center sm:flex-row sm:items-center gap-4 sm:gap-6">
             <Link
               to="/"
-              className="inline-flex items-center gap-3 shrink-0 group"
+              className="inline-flex items-center justify-center sm:justify-start gap-3 shrink-0 group"
             >
               <div className="size-9 rounded-lg bg-gov-accent/10 border border-gov-accent/20 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
                 <img
@@ -55,17 +55,17 @@ function Footer() {
 
             <span className="hidden sm:block h-7 w-px bg-gov-border shrink-0" />
 
-            <p className="text-[12.5px] text-gov-secondary leading-relaxed max-w-md font-normal">
+            <p className="text-[12.5px] text-gov-secondary leading-relaxed max-w-md font-normal text-center sm:text-left">
               Enterprise policy grounding, automated compliance verification,
               and immutable audit trails for tier-1 financial institutions.
             </p>
           </div>
 
           {/* Navigation Links & Action */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-8 shrink-0">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 lg:gap-8 shrink-0">
             <nav
               aria-label="Footer Navigation"
-              className="flex items-center gap-5 sm:gap-7"
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-7"
             >
               {navLinks.map(({ label, href }) => {
                 const active = isActive(href);
