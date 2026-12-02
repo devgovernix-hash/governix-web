@@ -50,7 +50,7 @@ function HeroSection() {
               BANKING KNOWLEDGE, CONNECTED
             </motion.span>
             <motion.h1
-              className="mx-auto !max-w-[920px] text-center text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
+              className="mx-auto !max-w-[920px] text-center text-[clamp(30px,8.5vw,38px)] sm:text-[46px] lg:text-[54px] leading-[1.16] tracking-tight font-medium"
               style={{
                 fontFamily: "Sora, sans-serif",
                 fontWeight: 500,
