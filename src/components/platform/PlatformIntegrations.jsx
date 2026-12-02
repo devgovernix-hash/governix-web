@@ -1,8 +1,11 @@
+import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
   BookOpen,
   Building2,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   HelpCircle,
   Landmark,
@@ -58,7 +61,32 @@ const OPERATIONS_CARDS = [
 const HEADLINE_LINE1 = ["Designed", "around"];
 const HEADLINE_LINE2 = ["real", "banking", "operations."];
 
-export default function PlatformIntegrations() {
+function PlatformIntegrations() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselRef = useRef(null);
+
+  const goToSlide = (index) => {
+    const clamped = (index + OPERATIONS_CARDS.length) % OPERATIONS_CARDS.length;
+    setActiveSlide(clamped);
+    const el = carouselRef.current;
+    if (el) {
+      el.scrollTo({ left: clamped * el.clientWidth, behavior: "smooth" });
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || !el.clientWidth) return;
+    const nextIndex = Math.round(el.scrollLeft / el.clientWidth);
+    if (
+      nextIndex !== activeSlide &&
+      nextIndex >= 0 &&
+      nextIndex < OPERATIONS_CARDS.length
+    ) {
+      setActiveSlide(nextIndex);
+    }
+  };
+
   return (
     <section
       id="integrations"
@@ -191,9 +219,91 @@ export default function PlatformIntegrations() {
         </div>
 
         {/* ============================================================ */}
-        {/* 6-CARD GRID (Seamless Hairline Grid with Staggered Entrance) */}
+        {/* MOBILE CAROUSEL (< md)                                       */}
         {/* ============================================================ */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-gov-border/70">
+        <div className="md:hidden">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth border border-gov-border/70 rounded-2xl bg-white"
+            role="region"
+            aria-label="Banking operations capabilities carousel"
+          >
+            {OPERATIONS_CARDS.map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={idx}
+                  className="w-full shrink-0 snap-center p-6 text-left flex flex-col justify-between min-h-[215px] relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="flex size-10 items-center justify-center rounded-xl border border-gov-accent/25 bg-[#fff8f5] text-gov-accent">
+                      <Icon className="size-4.5" />
+                    </span>
+                    <ArrowUpRight className="size-4 text-neutral-400" />
+                  </div>
+
+                  <div>
+                    <span className="font-mono text-[10.5px] font-bold tracking-[1.5px] text-neutral-400 uppercase block mb-1.5">
+                      {card.category}
+                    </span>
+                    <h3
+                      style={{ fontFamily: "Sora, sans-serif" }}
+                      className="text-[17px] font-medium text-gov-text tracking-tight"
+                    >
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] text-gov-secondary leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile Carousel Controls */}
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => goToSlide(activeSlide - 1)}
+              aria-label="Previous card"
+              className="grid size-9 place-items-center rounded-full border border-gov-border bg-white text-gov-text hover:border-gov-accent hover:text-gov-accent transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {OPERATIONS_CARDS.map((card, idx) => (
+                <button
+                  key={card.title}
+                  type="button"
+                  onClick={() => goToSlide(idx)}
+                  aria-label={`Go to ${card.title}`}
+                  className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                    idx === activeSlide
+                      ? "w-6 bg-gov-accent"
+                      : "w-1.5 bg-gov-border"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToSlide(activeSlide + 1)}
+              aria-label="Next card"
+              className="grid size-9 place-items-center rounded-full border border-gov-border bg-white text-gov-text hover:border-gov-accent hover:text-gov-accent transition-colors cursor-pointer"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* ============================================================ */}
+        {/* 6-CARD GRID (Tablet & Laptop: >= md, unchanged)              */}
+        {/* ============================================================ */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 border-t border-l border-gov-border/70">
           {OPERATIONS_CARDS.map((card, idx) => {
             const Icon = card.icon;
             return (
@@ -264,3 +374,5 @@ export default function PlatformIntegrations() {
     </section>
   );
 }
+
+export default PlatformIntegrations;
