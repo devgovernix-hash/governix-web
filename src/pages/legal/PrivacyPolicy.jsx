@@ -84,15 +84,6 @@ export default function PrivacyPolicy() {
               documents, and institutional privacy under a strict zero-retention
               architecture.
             </p>
-
-            <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 text-[11.5px] sm:text-[12px] font-mono text-gray-500">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-3.5 text-gov-accent" />
-                <span>Last updated: November 2026</span>
-              </span>
-              <span className="text-gray-300">·</span>
-              <span>Version 3.0</span>
-            </div>
           </motion.div>
         </div>
       </section>
@@ -171,7 +162,7 @@ export default function PrivacyPolicy() {
                     to="/terms-conditions"
                     className="inline-flex items-center gap-1 text-gov-accent font-medium hover:underline"
                   >
-                    <span>Terms of Service</span>
+                    <span>Terms &amp; Conditions</span>
                     <ArrowRight className="size-3" />
                   </Link>
                 </div>

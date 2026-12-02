@@ -127,7 +127,7 @@ function Footer() {
               to="/terms-conditions"
               className="text-gov-secondary hover:text-gov-accent transition-colors outline-none focus:outline-none focus-visible:text-gov-accent"
             >
-              Terms of Service
+              Terms &amp; Conditions
             </Link>
           </div>
 
