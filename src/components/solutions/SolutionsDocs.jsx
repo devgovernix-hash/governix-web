@@ -1,4 +1,12 @@
-import { FileCheck2, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+import { useRef, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  FileCheck2,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
 import { motion } from "motion/react";
 
 const PLATFORM_MODULES = [
@@ -29,6 +37,31 @@ const PLATFORM_MODULES = [
 ];
 
 export default function SolutionsDocs() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselRef = useRef(null);
+
+  const goToSlide = (index) => {
+    const clamped = (index + PLATFORM_MODULES.length) % PLATFORM_MODULES.length;
+    setActiveSlide(clamped);
+    const el = carouselRef.current;
+    if (el) {
+      el.scrollTo({ left: clamped * el.clientWidth, behavior: "smooth" });
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || !el.clientWidth) return;
+    const nextIndex = Math.round(el.scrollLeft / el.clientWidth);
+    if (
+      nextIndex !== activeSlide &&
+      nextIndex >= 0 &&
+      nextIndex < PLATFORM_MODULES.length
+    ) {
+      setActiveSlide(nextIndex);
+    }
+  };
+
   return (
     <section className="relative pt-8 sm:pt-12 pb-16 sm:pb-24 bg-white text-gov-text border-b border-gov-border overflow-hidden">
       {/* Background Subtle Grid Pattern */}
@@ -101,9 +134,85 @@ export default function SolutionsDocs() {
         </div>
 
         {/* ============================================================ */}
-        {/* 4-COLUMN HORIZONTAL CARDS (Pure Platform Content)            */}
+        {/* MOBILE CAROUSEL (< sm)                                       */}
         {/* ============================================================ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div className="sm:hidden">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth"
+            role="region"
+            aria-label="Regulated banking operations carousel"
+          >
+            {PLATFORM_MODULES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="w-full shrink-0 snap-center px-0.5"
+                >
+                  <div className="flex flex-col justify-between rounded-2xl border border-gov-border bg-white p-6 shadow-xs text-left h-full">
+                    <div>
+                      <span className="flex size-9 items-center justify-center rounded-xl bg-gov-soft text-gov-accent mb-5">
+                        <Icon className="size-4.5" />
+                      </span>
+                      <h3
+                        style={{ fontFamily: "Sora, sans-serif" }}
+                        className="text-[17px] font-semibold text-gov-text tracking-tight mb-2"
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="text-[13px] text-gov-secondary leading-relaxed font-normal">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => goToSlide(activeSlide - 1)}
+              aria-label="Previous module"
+              className="grid size-9 place-items-center rounded-full border border-gov-border bg-white text-gov-text hover:border-gov-accent hover:text-gov-accent transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {PLATFORM_MODULES.map((item, idx) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => goToSlide(idx)}
+                  aria-label={`Go to ${item.title}`}
+                  className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                    idx === activeSlide
+                      ? "w-6 bg-gov-accent"
+                      : "w-1.5 bg-gov-border"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToSlide(activeSlide + 1)}
+              aria-label="Next module"
+              className="grid size-9 place-items-center rounded-full border border-gov-border bg-white text-gov-text hover:border-gov-accent hover:text-gov-accent transition-colors cursor-pointer"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* ============================================================ */}
+        {/* 4-COLUMN HORIZONTAL CARDS (Tablet & Laptop: >= sm)           */}
+        {/* ============================================================ */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {PLATFORM_MODULES.map((item, index) => {
             const Icon = item.icon;
 
