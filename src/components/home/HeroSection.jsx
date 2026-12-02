@@ -14,8 +14,6 @@ import { motion, useScroll, useTransform, useSpring } from "motion/react";
 
 function HeroSection() {
   const containerRef = useRef(null);
-
-  // Scroll-linked animation matching Morphy AI: as you scroll into the hero, the chat UI tilts and rolls up smoothly
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "center center"],
