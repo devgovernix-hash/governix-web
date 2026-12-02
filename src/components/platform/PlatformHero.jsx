@@ -32,12 +32,12 @@ function PlatformHero() {
 
       <div className="relative mx-auto w-[min(calc(100%_-_40px),1380px)] px-2 sm:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 flex flex-col items-start text-left">
+          <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase"
+              className="flex items-center justify-center lg:justify-start gap-2 text-[11px] font-mono font-bold tracking-widest text-gov-accent uppercase"
             >
               <span className="size-1.5 rounded-full bg-gov-accent" />
               <span>The Governix Platform</span>
@@ -113,7 +113,7 @@ function PlatformHero() {
                 delay: 0.16,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-4 font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[540px]"
+              className="mt-4 font-sans text-[15px] sm:text-[16px] leading-relaxed text-gov-secondary max-w-[540px] mx-auto lg:mx-0"
             >
               Connect institutional circulars, internal credit manuals, and
               branch SOPs into a single connected knowledge base. Empower your
@@ -130,22 +130,22 @@ function PlatformHero() {
                 delay: 0.24,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-7 flex flex-wrap items-center gap-4"
+              className="mt-7 w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4"
             >
               <Button
                 asChild
-                className="group relative h-11 overflow-hidden rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-6 text-[13px] font-semibold !text-white shadow-sm transition-all hover:shadow-md cursor-pointer"
+                className="group relative h-11 w-full sm:w-auto overflow-hidden rounded-xl bg-gov-accent hover:bg-gov-accent/90 px-3 sm:px-6 text-[12px] sm:text-[13px] font-semibold !text-white shadow-sm transition-all hover:shadow-md cursor-pointer"
               >
                 <Link
                   to="/#capabilities"
-                  className="inline-flex items-center gap-2 !text-white"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 !text-white whitespace-nowrap"
                   style={{ color: "#ffffff" }}
                 >
                   <span className="!text-white" style={{ color: "#ffffff" }}>
                     Explore Capabilities
                   </span>
                   <ArrowRight
-                    className="size-3.5 text-white transition-transform group-hover:translate-x-1"
+                    className="size-3.5 shrink-0 text-white transition-transform group-hover:translate-x-1"
                     style={{ color: "#ffffff" }}
                   />
                 </Link>
@@ -153,15 +153,15 @@ function PlatformHero() {
 
               <Link
                 to="/#contact"
-                className="group inline-flex h-11 items-center gap-2 rounded-xl bg-gov-text hover:bg-black px-5 text-[13px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer"
+                className="group inline-flex h-11 w-full sm:w-auto items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-gov-text hover:bg-black px-3 sm:px-5 text-[12px] sm:text-[13px] font-semibold !text-white shadow-xs transition-all hover:shadow-md cursor-pointer whitespace-nowrap"
                 style={{ color: "#ffffff" }}
               >
-                <Calendar className="size-3.5 text-gov-accent" />
+                <Calendar className="size-3.5 shrink-0 text-gov-accent" />
                 <span className="!text-white" style={{ color: "#ffffff" }}>
                   Book a Demo
                 </span>
                 <ArrowUpRight
-                  className="size-3.5 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="size-3.5 shrink-0 text-white/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   style={{ color: "#ffffff" }}
                 />
               </Link>
@@ -172,31 +172,31 @@ function PlatformHero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.34 }}
-              className="mt-6 pt-5 border-t border-gov-border/70 flex flex-wrap items-center gap-6 sm:gap-8"
+              className="mt-6 pt-5 border-t border-gov-border/70 w-full grid grid-cols-3 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-8"
             >
               <div>
-                <b className="font-display text-[22px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
+                <b className="font-display text-[20px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
                   4
                 </b>
-                <span className="text-[11.5px] sm:text-[12px] text-gov-muted mt-0.5 block">
+                <span className="text-[11px] sm:text-[12px] text-gov-muted mt-0.5 block">
                   connected modules
                 </span>
               </div>
-              <div className="h-6 w-px bg-gov-border/70" />
+              <div className="hidden sm:block h-6 w-px bg-gov-border/70" />
               <div>
-                <b className="font-display text-[22px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
+                <b className="font-display text-[20px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
                   100%
                 </b>
-                <span className="text-[11.5px] sm:text-[12px] text-gov-muted mt-0.5 block">
+                <span className="text-[11px] sm:text-[12px] text-gov-muted mt-0.5 block">
                   source-cited answers
                 </span>
               </div>
-              <div className="h-6 w-px bg-gov-border/70" />
+              <div className="hidden sm:block h-6 w-px bg-gov-border/70" />
               <div>
-                <b className="font-display text-[22px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
+                <b className="font-display text-[20px] sm:text-[24px] text-gov-text font-semibold tracking-tight block leading-tight">
                   4 wks
                 </b>
-                <span className="text-[11.5px] sm:text-[12px] text-gov-muted mt-0.5 block">
+                <span className="text-[11px] sm:text-[12px] text-gov-muted mt-0.5 block">
                   typical time to go live
                 </span>
               </div>
