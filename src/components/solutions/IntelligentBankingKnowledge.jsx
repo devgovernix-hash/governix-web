@@ -171,17 +171,17 @@ export default function IntelligentBankingKnowledge() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.35 }}
-                  className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 h-auto p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-xs flex items-center justify-between pointer-events-auto"
+                  className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 h-auto p-2.5 sm:p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/60 shadow-xs flex flex-wrap items-center justify-between gap-2 pointer-events-auto"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-6 items-center justify-center rounded-md bg-emerald-100 text-emerald-800">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-100 text-emerald-800">
                       <Sparkles className="size-3.5" />
                     </span>
-                    <span className="text-[11.5px] font-semibold text-gov-text font-mono">
+                    <span className="text-[11px] sm:text-[11.5px] font-semibold text-gov-text font-mono truncate">
                       Grounded Banking Copilot
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <div className="shrink-0 whitespace-nowrap flex items-center gap-1.5 text-[9.5px] sm:text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Online · Grounded</span>
                   </div>
@@ -217,14 +217,14 @@ export default function IntelligentBankingKnowledge() {
                       transition: { duration: 0.2, ease: "easeOut" },
                     }}
                     onClick={() => setActiveItem(idx)}
-                    className={`group flex items-start gap-4 text-left p-3.5 rounded-2xl transition-all duration-200 cursor-pointer border ${
+                    className={`group flex items-start gap-3 sm:gap-4 text-left p-3 sm:p-3.5 rounded-2xl transition-all duration-200 cursor-pointer border ${
                       isSelected
                         ? "bg-white border-gov-accent/40 shadow-xs"
                         : "bg-transparent hover:bg-white border-transparent hover:border-gov-border/80 shadow-none hover:shadow-2xs"
                     }`}
                   >
                     <span
-                      className={`flex size-9.5 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 mt-0.5 ${
+                      className={`flex size-9 sm:size-9.5 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 mt-0.5 ${
                         isSelected
                           ? "bg-gov-soft text-gov-accent border-gov-accent/40 scale-105"
                           : "bg-white border-gov-border text-gov-secondary group-hover:text-gov-accent group-hover:border-gov-accent/40 group-hover:bg-gov-soft/60 group-hover:scale-105 shadow-2xs"
@@ -233,8 +233,8 @@ export default function IntelligentBankingKnowledge() {
                       <Icon className="size-4.5" />
                     </span>
 
-                    <div className="space-y-1 flex-1">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="space-y-1.5 sm:space-y-1 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-start sm:items-center justify-between gap-1.5 sm:gap-2">
                         <h3
                           style={{ fontFamily: "Sora, sans-serif" }}
                           className={`text-[15px] sm:text-[16px] font-semibold tracking-tight transition-colors ${
@@ -246,7 +246,7 @@ export default function IntelligentBankingKnowledge() {
                           {item.title}
                         </h3>
                         <span
-                          className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border transition-colors ${
+                          className={`shrink-0 whitespace-nowrap text-[10px] font-mono font-semibold px-2 py-0.5 rounded border transition-colors ${
                             isSelected
                               ? "bg-gov-soft text-gov-accent border-gov-accent/30"
                               : "bg-gov-background border-gov-border text-gov-muted group-hover:border-gov-accent/30 group-hover:text-gov-accent"
