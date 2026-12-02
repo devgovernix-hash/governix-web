@@ -66,14 +66,14 @@ export default function AboutStatsSection() {
           {/* ------------------------------------------------------------ */}
           {/* TOP ROW: STAT 1 (LEFT) & STAT 2 (RIGHT)                      */}
           {/* ------------------------------------------------------------ */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-baseline">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-4 sm:gap-8 md:gap-12 items-start md:items-baseline">
             {/* STAT 1: 150k+ (Left Aligned) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.08 }}
-              className="md:col-span-5 text-left group cursor-default"
+              className="md:col-span-5 text-left group cursor-default min-w-0"
             >
               <div
                 style={{
@@ -81,16 +81,16 @@ export default function AboutStatsSection() {
                   fontWeight: 500,
                   letterSpacing: "-1.5px",
                 }}
-                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[34px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 150k+
               </div>
-              <div className="mt-3 flex flex-col items-start gap-1">
-                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+              <div className="mt-2.5 sm:mt-3 flex flex-col items-start gap-1">
+                <span className="text-[13px] sm:text-[16px] text-[#111215] font-medium tracking-tight leading-snug">
                   Active Banking Operators
                 </span>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-50/80 border border-gov-accent/20 text-[11px] font-mono text-gov-accent mt-0.5">
-                  <span className="size-1 rounded-full bg-gov-accent" />
+                <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full bg-orange-50/80 border border-gov-accent/20 text-[9.5px] sm:text-[11px] font-mono text-gov-accent mt-0.5 leading-tight">
+                  <span className="size-1 shrink-0 rounded-full bg-gov-accent" />
                   <span>Branch managers & credit desks</span>
                 </div>
               </div>
@@ -105,7 +105,7 @@ export default function AboutStatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="md:col-span-6 text-left group cursor-default"
+              className="md:col-span-6 text-left group cursor-default min-w-0"
             >
               <div
                 style={{
@@ -113,16 +113,16 @@ export default function AboutStatsSection() {
                   fontWeight: 500,
                   letterSpacing: "-1.5px",
                 }}
-                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[34px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 148k+
               </div>
-              <div className="mt-3 flex flex-col items-start gap-1">
-                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+              <div className="mt-2.5 sm:mt-3 flex flex-col items-start gap-1">
+                <span className="text-[13px] sm:text-[16px] text-[#111215] font-medium tracking-tight leading-snug">
                   Grounded Policy Clauses
                 </span>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50/80 border border-emerald-200 text-[11px] font-mono text-emerald-700 mt-0.5">
-                  <span className="size-1 rounded-full bg-emerald-600" />
+                <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full bg-emerald-50/80 border border-emerald-200 text-[9.5px] sm:text-[11px] font-mono text-emerald-700 mt-0.5 leading-tight">
+                  <span className="size-1 shrink-0 rounded-full bg-emerald-600" />
                   <span>148,200+ indexed directives</span>
                 </div>
               </div>
@@ -177,7 +177,7 @@ export default function AboutStatsSection() {
           {/* ------------------------------------------------------------ */}
           {/* BOTTOM ROW: STAT 3 (CENTER OFFSET) & STAT 4 (FAR RIGHT)     */}
           {/* ------------------------------------------------------------ */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-baseline">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-4 sm:gap-8 md:gap-12 items-start md:items-baseline">
             {/* Stepped Offset Spacer on Desktop */}
             <div className="hidden md:block md:col-span-3" />
 
@@ -187,7 +187,7 @@ export default function AboutStatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.24 }}
-              className="md:col-span-4 text-left group cursor-default"
+              className="md:col-span-4 text-left group cursor-default min-w-0"
             >
               <div
                 style={{
@@ -195,16 +195,16 @@ export default function AboutStatsSection() {
                   fontWeight: 500,
                   letterSpacing: "-1.5px",
                 }}
-                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[34px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 98%
               </div>
-              <div className="mt-3 flex flex-col items-start gap-1">
-                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+              <div className="mt-2.5 sm:mt-3 flex flex-col items-start gap-1">
+                <span className="text-[13px] sm:text-[16px] text-[#111215] font-medium tracking-tight leading-snug">
                   Regulatory Concordance Rate
                 </span>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50/80 border border-blue-200 text-[11px] font-mono text-blue-700 mt-0.5">
-                  <span className="size-1 rounded-full bg-blue-600" />
+                <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full bg-blue-50/80 border border-blue-200 text-[9.5px] sm:text-[11px] font-mono text-blue-700 mt-0.5 leading-tight">
+                  <span className="size-1 shrink-0 rounded-full bg-blue-600" />
                   <span>Zero hallucination certainty</span>
                 </div>
               </div>
@@ -219,7 +219,7 @@ export default function AboutStatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="md:col-span-4 text-left group cursor-default"
+              className="md:col-span-4 text-left group cursor-default min-w-0"
             >
               <div
                 style={{
@@ -227,16 +227,16 @@ export default function AboutStatsSection() {
                   fontWeight: 500,
                   letterSpacing: "-1.5px",
                 }}
-                className="text-[50px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
+                className="text-[34px] sm:text-[64px] lg:text-[74px] text-[#17181a] group-hover:text-gov-accent transition-colors duration-300 leading-none"
               >
                 99.98%
               </div>
-              <div className="mt-3 flex flex-col items-start gap-1">
-                <span className="text-[15px] sm:text-[16px] text-[#111215] font-medium tracking-tight">
+              <div className="mt-2.5 sm:mt-3 flex flex-col items-start gap-1">
+                <span className="text-[13px] sm:text-[16px] text-[#111215] font-medium tracking-tight leading-snug">
                   CBS System Synchronization
                 </span>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50/80 border border-amber-200 text-[11px] font-mono text-amber-700 mt-0.5">
-                  <span className="size-1 rounded-full bg-amber-600" />
+                <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full bg-amber-50/80 border border-amber-200 text-[9.5px] sm:text-[11px] font-mono text-amber-700 mt-0.5 leading-tight">
+                  <span className="size-1 shrink-0 rounded-full bg-amber-600" />
                   <span>High availability CBS connectors</span>
                 </div>
               </div>
