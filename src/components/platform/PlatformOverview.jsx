@@ -280,26 +280,26 @@ export default function PlatformOverview() {
               delay: 0.25,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="lg:col-span-7 rounded-2xl border border-gov-border bg-gov-surface p-6 sm:p-7 flex flex-col justify-between shadow-xs relative overflow-hidden"
+            className="lg:col-span-7 rounded-2xl border border-gov-border bg-gov-surface p-4 sm:p-7 flex flex-col justify-between shadow-xs relative overflow-hidden"
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-gov-border/70">
-              <div className="flex items-center gap-2">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-gov-accent/10 text-gov-accent">
+            <div className="flex flex-wrap items-start sm:items-center justify-between gap-2.5 pb-3.5 border-b border-gov-border/70">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <span className="flex size-8 sm:size-7 shrink-0 items-center justify-center rounded-lg bg-gov-accent/10 text-gov-accent">
                   <Cpu className="size-3.5" />
                 </span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <b className="text-[12.5px] font-semibold text-gov-text block leading-tight">
                     {selectedLayer.visual.title}
                   </b>
-                  <span className="text-[10px] font-mono text-gov-muted block">
+                  <span className="text-[10px] font-mono text-gov-muted block mt-0.5">
                     Governix Operating System · Layer {selectedLayer.number}{" "}
                     Active
                   </span>
                 </div>
               </div>
 
-              <span className="font-mono text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-semibold">
+              <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 font-semibold">
                 {selectedLayer.visual.badgeText}
               </span>
             </div>
@@ -319,19 +319,19 @@ export default function PlatformOverview() {
                 </p>
 
                 {/* KPI Metrics */}
-                <div className="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-gov-background border border-gov-border/70">
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 p-2.5 sm:p-3 rounded-xl bg-gov-background border border-gov-border/70">
                   {selectedLayer.visual.kpis.map((kpi, idx) => (
                     <motion.div
                       key={idx}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.08 * idx, duration: 0.3 }}
-                      className="text-left"
+                      className="text-left min-w-0"
                     >
-                      <span className="text-[9.5px] font-mono uppercase text-gov-muted block">
+                      <span className="text-[9px] sm:text-[9.5px] font-mono uppercase text-gov-muted block leading-snug">
                         {kpi.label}
                       </span>
-                      <b className="text-[12px] sm:text-[13px] font-mono font-semibold text-gov-text block mt-0.5">
+                      <b className="text-[11.5px] sm:text-[13px] font-mono font-semibold text-gov-text block mt-0.5">
                         {kpi.val}
                       </b>
                     </motion.div>
@@ -339,25 +339,25 @@ export default function PlatformOverview() {
                 </div>
 
                 {/* Live Telemetry Feed */}
-                <div className="p-3.5 rounded-xl border border-gov-border/80 bg-gov-soft/40 space-y-1.5 font-mono text-[11px]">
+                <div className="p-3 sm:p-3.5 rounded-xl border border-gov-border/80 bg-gov-soft/40 space-y-2 sm:space-y-1.5 font-mono text-[10.5px] sm:text-[11px]">
                   <span className="text-[10px] font-bold text-gov-muted tracking-wider block">
                     {selectedLayer.visual.sample.header}
                   </span>
-                  <div className="flex items-center gap-2 text-gov-text">
-                    <span className="size-1 rounded-full bg-gov-accent shrink-0 animate-pulse" />
-                    <span className="truncate">
+                  <div className="flex items-start sm:items-center gap-2 text-gov-text">
+                    <span className="size-1 rounded-full bg-gov-accent shrink-0 mt-1.5 sm:mt-0 animate-pulse" />
+                    <span className="break-words sm:truncate min-w-0">
                       {selectedLayer.visual.sample.item1}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-gov-secondary">
-                    <span className="size-1 rounded-full bg-emerald-500 shrink-0" />
-                    <span className="truncate">
+                  <div className="flex items-start sm:items-center gap-2 text-gov-secondary">
+                    <span className="size-1 rounded-full bg-emerald-500 shrink-0 mt-1.5 sm:mt-0" />
+                    <span className="break-words sm:truncate min-w-0">
                       {selectedLayer.visual.sample.item2}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-gov-muted">
-                    <span className="size-1 rounded-full bg-gov-border shrink-0" />
-                    <span className="truncate">
+                  <div className="flex items-start sm:items-center gap-2 text-gov-muted">
+                    <span className="size-1 rounded-full bg-gov-border shrink-0 mt-1.5 sm:mt-0" />
+                    <span className="break-words sm:truncate min-w-0">
                       {selectedLayer.visual.sample.item3}
                     </span>
                   </div>
@@ -366,7 +366,7 @@ export default function PlatformOverview() {
             </AnimatePresence>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-gov-border/60 flex items-center justify-between text-[11px] font-mono text-gov-muted">
+            <div className="pt-3 border-t border-gov-border/60 flex flex-wrap items-center justify-between gap-2 text-[10.5px] sm:text-[11px] font-mono text-gov-muted">
               <span>GOVERNED END-TO-END</span>
               <span className="text-gov-accent font-semibold flex items-center gap-1">
                 Deterministic Policy Flow <ChevronRight className="size-3" />
