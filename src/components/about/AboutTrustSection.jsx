@@ -206,31 +206,31 @@ export default function AboutTrustSection() {
             {/* INTERACTIVE AI BANKING CHATBOT INTERFACE                   */}
             {/* ========================================================== */}
             <div className="relative w-full flex items-center justify-center pt-2 sm:pt-4 pb-2">
-              <div className="relative w-full max-w-[560px] lg:max-w-[600px] bg-white rounded-[28px] sm:rounded-[32px] border-2 border-gray-200/90 shadow-[0_20px_45px_rgba(0,0,0,0.06)] p-5 sm:p-6 text-left overflow-visible">
+              <div className="relative w-full max-w-[560px] lg:max-w-[600px] bg-white rounded-[24px] sm:rounded-[32px] border-2 border-gray-200/90 shadow-[0_20px_45px_rgba(0,0,0,0.06)] p-4 sm:p-6 text-left overflow-hidden">
                 {/* Chatbot Top Header Bar with Official Governix Logo */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-gray-100 mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-xl bg-white border border-gov-border/80 p-1.5 flex items-center justify-center shadow-xs shrink-0">
+                <div className="flex flex-wrap items-start sm:items-center justify-between gap-2 pb-3.5 border-b border-gray-100 mb-4">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                    <div className="size-8 sm:size-9 rounded-xl bg-white border border-gov-border/80 p-1.5 flex items-center justify-center shadow-xs shrink-0">
                       <img
                         src={logoImg}
                         alt="Governix"
-                        className="size-6 object-contain"
+                        className="size-5 sm:size-6 object-contain"
                       />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[13.5px] sm:text-[14px] font-bold text-gray-900 leading-tight">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="text-[13px] sm:text-[14px] font-bold text-gray-900 leading-tight truncate">
                           Governix Core Copilot
                         </span>
-                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="size-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
                       </div>
-                      <span className="text-[10.5px] sm:text-[11px] font-mono text-gray-400 block mt-0.5">
+                      <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 block mt-0.5 truncate">
                         RBI Master Directions · CBS Active Connector
                       </span>
                     </div>
                   </div>
 
-                  <span className="text-[10.5px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/90 px-3 py-1 rounded-full">
+                  <span className="shrink-0 whitespace-nowrap text-[10px] sm:text-[10.5px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/90 px-2.5 sm:px-3 py-1 rounded-full">
                     Live Grounded
                   </span>
                 </div>
@@ -247,7 +247,7 @@ export default function AboutTrustSection() {
                   >
                     {/* 1. Banker / User Message Bubble */}
                     <div className="flex flex-col items-end">
-                      <div className="flex items-center gap-1.5 mb-1.5 text-[10.5px] font-mono text-gray-400">
+                      <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5 mb-1.5 text-[10px] sm:text-[10.5px] font-mono text-gray-400">
                         <Users className="size-3 text-gov-accent" />
                         <span>{activeSession.desk}</span>
                         <span>·</span>
@@ -267,12 +267,12 @@ export default function AboutTrustSection() {
                           className="size-4.5 object-contain"
                         />
                       </div>
-                      <div className="w-full bg-orange-50/50 border border-orange-100 rounded-2xl rounded-tl-xs p-4 space-y-3 text-left shadow-2xs">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-gov-accent">
+                      <div className="flex-1 min-w-0 bg-orange-50/50 border border-orange-100 rounded-2xl rounded-tl-xs p-3.5 sm:p-4 space-y-3 text-left shadow-2xs">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                          <span className="text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider text-gov-accent">
                             Grounded Policy Answer
                           </span>
-                          <span className="text-[10.5px] font-mono text-emerald-700 font-bold flex items-center gap-1.5 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80">
+                          <span className="shrink-0 whitespace-nowrap text-[9.5px] sm:text-[10.5px] font-mono text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80">
                             <Check className="size-3" /> 100% Deterministic
                           </span>
                         </div>
@@ -291,14 +291,14 @@ export default function AboutTrustSection() {
                               {activeSession.statutoryNote}
                             </p>
                           )}
-                          <div className="text-[10.5px] sm:text-[11px] text-gray-600 bg-white/95 p-2 sm:p-2.5 rounded-xl border border-orange-100/90 flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5">
+                          <div className="text-[10.5px] sm:text-[11px] text-gray-600 bg-white/95 p-2.5 rounded-xl border border-orange-100/90 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 min-w-0 flex-1">
                               <FileText className="size-3.5 text-gov-accent shrink-0" />
-                              <span className="font-mono">
+                              <span className="font-mono break-words">
                                 {activeSession.citation}
                               </span>
                             </div>
-                            <span className="text-[10px] font-mono font-bold text-gov-accent bg-orange-50 px-2 py-0.5 rounded border border-gov-accent/20">
+                            <span className="shrink-0 whitespace-nowrap text-[10px] font-mono font-bold text-gov-accent bg-orange-50 px-2 py-0.5 rounded border border-gov-accent/20">
                               {activeSession.verificationTag}
                             </span>
                           </div>
@@ -309,8 +309,8 @@ export default function AboutTrustSection() {
                 </AnimatePresence>
 
                 {/* Chat Input Bar */}
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2.5">
-                  <div className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-[12px] sm:text-[12.5px] text-gray-500">
+                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2 sm:gap-2.5">
+                  <div className="flex-1 min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-3 sm:px-3.5 py-2.5 flex items-center justify-between text-[11.5px] sm:text-[12.5px] text-gray-500">
                     <span className="truncate">
                       Ask RBI circulars, CBS policies, KYC/AML norms...
                     </span>
