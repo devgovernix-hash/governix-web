@@ -645,6 +645,13 @@ button { font: inherit; }
   .spotlight-visual { min-height: 300px; }
 }
 @media (max-width: 560px) {
+  .role-card { gap: 14px; padding: 16px 14px; }
+  .role-card-head { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; }
+  .role-card-head > span:nth-child(2) { flex: 1 1 calc(100% - 52px); }
+  .role-card-head b { font-size: 16px; line-height: 1.3; }
+  .role-card-head small { font-size: 12px; line-height: 1.45; }
+  .role-card-count { flex-basis: 100%; padding-left: 52px; font-size: 15px; color: color-mix(in oklab, var(--gov-accent) 82%, var(--gov-surface)); }
+  .role-access-list li { gap: 8px; padding: 10px 0; font-size: 12px; }
   .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .bento-tile--feature, .bento-tile--highlight { grid-column: auto; grid-row: auto; }
   .bento-tile--feature { min-height: 380px; }
