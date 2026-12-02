@@ -117,7 +117,7 @@ export default function Contact() {
             {/* ============================================================ */}
             {/* LEFT COLUMN: FAQ ACCORDION                                   */}
             {/* ============================================================ */}
-            <div className="lg:col-span-6 flex flex-col space-y-5 text-left">
+            <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col space-y-5 text-left">
               {/* 5 FAQs Stacked Accordion */}
               <div className="space-y-3">
                 {BANKING_FAQS.map((faq, idx) => {
@@ -194,7 +194,7 @@ export default function Contact() {
             {/* ============================================================ */}
             {/* RIGHT COLUMN: CONTACT FORM                                   */}
             {/* ============================================================ */}
-            <div className="lg:col-span-6">
+            <div className="order-1 lg:order-2 lg:col-span-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
