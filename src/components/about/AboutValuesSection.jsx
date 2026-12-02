@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   ShieldCheck,
@@ -6,6 +6,8 @@ import {
   FileSearch,
   Database,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Lock,
   ArrowRight,
   Zap,
@@ -56,6 +58,31 @@ const CORE_VALUES = [
 ];
 
 export default function AboutValuesSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselRef = useRef(null);
+
+  const goToSlide = (index) => {
+    const clamped = (index + CORE_VALUES.length) % CORE_VALUES.length;
+    setActiveSlide(clamped);
+    const el = carouselRef.current;
+    if (el) {
+      el.scrollTo({ left: clamped * el.clientWidth, behavior: "smooth" });
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || !el.clientWidth) return;
+    const nextIndex = Math.round(el.scrollLeft / el.clientWidth);
+    if (
+      nextIndex !== activeSlide &&
+      nextIndex >= 0 &&
+      nextIndex < CORE_VALUES.length
+    ) {
+      setActiveSlide(nextIndex);
+    }
+  };
+
   return (
     <section
       id="values"
@@ -99,9 +126,105 @@ export default function AboutValuesSection() {
         </div>
 
         {/* ============================================================== */}
-        {/* FOUR VALUES IN A HORIZONTAL LAYOUT (4-COLUMN GRID)             */}
+        {/* MOBILE CAROUSEL (< sm)                                         */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+        <div className="sm:hidden">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth"
+            role="region"
+            aria-label="Our core values carousel"
+          >
+            {CORE_VALUES.map((val) => {
+              const Icon = val.icon;
+              return (
+                <div key={val.id} className="w-full shrink-0 snap-center px-0.5">
+                  <div className="rounded-3xl bg-white border border-gov-border/80 p-6 shadow-[0_12px_32px_rgba(0,0,0,0.03)] flex flex-col justify-between text-left h-full">
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="size-12 rounded-2xl bg-orange-50 text-gov-accent flex items-center justify-center border border-gov-accent/20 shadow-xs">
+                          <Icon className="size-5" />
+                        </div>
+                        <span className="text-[11px] font-mono font-bold text-gray-400">
+                          {val.step}
+                        </span>
+                      </div>
+
+                      <h3
+                        style={{
+                          fontFamily: "Sora, sans-serif",
+                          fontWeight: 600,
+                          letterSpacing: "-0.5px",
+                        }}
+                        className="text-[20px] text-[#17181a] tracking-tight leading-snug"
+                      >
+                        {val.title}
+                      </h3>
+
+                      <span className="inline-block text-[11px] font-mono font-semibold text-gov-accent mt-1">
+                        {val.subtitle}
+                      </span>
+
+                      <p className="text-[13px] text-gov-secondary leading-relaxed font-normal mt-3">
+                        {val.desc}
+                      </p>
+                    </div>
+
+                    <div className="pt-4 mt-6 border-t border-gray-100 flex items-center justify-between text-[11px] font-mono text-gray-500">
+                      <span className="flex items-center gap-1.5 text-emerald-700 font-medium truncate">
+                        <CheckCircle2 className="size-3 text-emerald-600 shrink-0" />
+                        <span className="truncate">{val.proof}</span>
+                      </span>
+                      <span className="size-1.5 rounded-full bg-gov-accent animate-pulse shrink-0 ml-1" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => goToSlide(activeSlide - 1)}
+              aria-label="Previous value"
+              className="grid size-9 place-items-center rounded-full border border-gov-border bg-white text-gov-text hover:border-gov-accent hover:text-gov-accent transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {CORE_VALUES.map((val, idx) => (
+                <button
+                  key={val.id}
+                  type="button"
+                  onClick={() => goToSlide(idx)}
+                  aria-label={`Go to ${val.title}`}
+                  className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                    idx === activeSlide
+                      ? "w-6 bg-gov-accent"
+                      : "w-1.5 bg-gov-border"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToSlide(activeSlide + 1)}
+              aria-label="Next value"
+              className="grid size-9 place-items-center rounded-full border border-gov-border bg-white text-gov-text hover:border-gov-accent hover:text-gov-accent transition-colors cursor-pointer"
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* ============================================================== */}
+        {/* FOUR VALUES IN A HORIZONTAL LAYOUT (Tablet & Laptop: >= sm)    */}
+        {/* ============================================================== */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
           {CORE_VALUES.map((val, idx) => {
             const Icon = val.icon;
 
